@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-01 10:00 — [Consola Registro Info] Sin la ventana «Completado con advertencias» (v10.4.06)
+
+- Petición de Víctor: «pienso que este aviso ya no es necesario, las nuevas versiones tienen info y ventanas mucho más informativas».
+- Al generar o reprocesar una TARIFA con duplicados o artículos sin descripción ya no sale esa ventana: el resumen va a la consola (lo que hay que revisar, en amarillo), la ventana de SAP faltantes se abre sola y la Acción 4 se enciende.
+- 396 pruebas; manual regenerado. Sale en la v10.4.06.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/62
+
+---
+
 ## 2026-11-30 08:00 — [Chat] Chat web para iPhone (y cualquier navegador), con notificaciones (v1.10.0)
 
 **Petición de Víctor (30 nov 2026):** «¿sería posible la aplicación móvil para iPhone?». Decisión: en vez de una app de la App Store (habría que hacerla de nuevo, cuesta una cuenta de Apple de unos 99 € al año y Apple revisa cada versión), un chat web que se añade a la pantalla de inicio y funciona como una app.

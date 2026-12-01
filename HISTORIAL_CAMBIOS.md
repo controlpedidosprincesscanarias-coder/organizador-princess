@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-01 21:00 — [Consola Registro Info] Acción 7: RINFO exprés, ofertas y correcciones de precio (v10.4.06)
+
+- Petición de Víctor: «crear RINFO pero de solo uno o varios materiales de un mismo proveedor, para cargar ofertas puntuales y/o corregir precios mal cargados sin tener que cargar todo el RINFO».
+- Botón 7: se escriben los códigos SAP, la Consola los busca en el Purchasing más reciente de TARIFAS y enseña una línea de tiempo por hotel con lo que hay ahora en SAP y cómo quedará. Tres modos (oferta puntual, corregir un precio, precio nuevo desde una fecha); un precio para todos los hoteles o uno distinto en alguno.
+- El archivo «RINFO EXPRES <PROVEEDOR> [fecha].xlsx» lleva solo esos materiales, con las fechas explícitas: al acabar la oferta vuelve el precio anterior hasta su fin. Sin Purchasing, se ofrece descargarlo de SAP o crear el Registro Info desde cero.
+- Corregido: el RINFO escribía «OC ISLAS CANANARIAS»; SAP la llama «OC ISLAS CANARIAS».
+- 422 pruebas; manual regenerado. Queda importar en SAP un exprés de un solo material antes de usarlo de verdad.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/63
+
+---
+
 ## 2026-12-01 21:00 — [Catálogo Asignaciones] Las asignaciones locales caducan por fecha y borrado completo por hotel (v1.20.83, Activo Operacional v1.18.6)
 
 - Petición de Víctor: «Necesito que caduquen por fecha; si no se carga una nueva, el usuario volvería a ver lo que corresponde por asignaciones de catálogo y rutómetro», con botón de borrado completo por centro, y que las cargas de la Consola no interfieran con las asignaciones locales.

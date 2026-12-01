@@ -51,6 +51,24 @@
 
 ---
 
+## 2026-11-30 08:00 — [Chat] Chat web para iPhone (y cualquier navegador), con notificaciones (v1.10.0)
+
+**Petición de Víctor (30 nov 2026):** «¿sería posible la aplicación móvil para iPhone?». Decisión: en vez de una app de la App Store (habría que hacerla de nuevo, cuesta una cuenta de Apple de unos 99 € al año y Apple revisa cada versión), un chat web que se añade a la pantalla de inicio y funciona como una app.
+
+- **Dirección:** `https://proxy-chat.controlpedidosprincess-canarias.workers.dev/movil/`, por el mismo Worker del chat. En el iPhone: Safari → Compartir → «Añadir a pantalla de inicio». Funciona también en Android y en el ordenador.
+- **Qué tiene:**
+  - General y Control Pedidos fijos arriba, como en Android;
+  - privados y grupos en tiempo real, no leídos;
+  - fotos, documentos, vídeos y voz (escuchar); enviar fotos y documentos;
+  - responder, copiar y eliminar; conversación nueva;
+  - notificaciones con el chat cerrado (iOS 16.4 o posterior).
+  - Crear grupos, reenviar, grabar voz y los sonidos se siguen haciendo desde el Organizador o Android.
+- **Entrar:** con el usuario y la contraseña de Control de Pedidos. El chat los comprueba con `/api/bridge/login` (el del Organizador y Android) y no guarda la contraseña. «Recordar en este dispositivo» vale 30 días; deja de valer antes si cambia la contraseña o se desactiva el usuario.
+- **Notificaciones:** Web Push, solo a los servicios de Apple, Google, Mozilla y Microsoft. Necesitan las claves `CHAT_VAPID_PUBLICA` y `CHAT_VAPID_PRIVADA` en Render (se generan con `herramientas/generar_claves_push.py`); sin ellas, el chat web va sin notificaciones.
+- **Lo demás no cambia:** Control Pedidos, el Organizador y la app de Android siguen igual. En el chat solo se añaden rutas, dos tablas (migración automática e idempotente) y un evento.
+- **Pruebas:** `tests/test_chat.py` entero (153), nueva `tests/test_web.py` (82, cifrado comprobado con la librería de referencia) y nueva `tests/e2e_web.py` (dos personas en un navegador del tamaño de un iPhone). Queda por probar en un iPhone real y con Control de Pedidos de verdad.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-chat/pull/18
+
 ## 2026-11-25 23:58 — [Catálogo Asignaciones] Enlace firmado del PDF de documentación faltante (v1.20.80)
 
 **Petición de Víctor (25 nov 2026):** «¿Catálogo Asignaciones y Activo Operacional están bien?», dentro de la revisión de seguridad de las cuatro web.

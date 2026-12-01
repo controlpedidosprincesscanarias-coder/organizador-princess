@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-01 22:30 — [Consola Registro Info] Copiar y pegar con el botón derecho en toda la Consola (v10.4.10)
+
+- Petición de Víctor: «copiar los códigos y el texto de los materiales simplemente pulsando el botón derecho del ratón, como ya ocurre en Catálogo Asignaciones; si es una celda vacía, entonces a la inversa».
+- En todas las ventanas: sobre una celda o campo con contenido, copia; sobre un campo vacío donde se puede escribir, pega. En la consola de mensajes copia el código pulsado o la línea. Aviso «✔ Copiado / Pegado» junto al ratón; las contraseñas no se copian. En la Acción 5, el menú para copiar la fila entera pasa a Mayús + clic derecho.
+- 430 pruebas; manual regenerado. Sale en la v10.4.10.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/66
+
+---
+
 ## 2026-12-01 22:00 — [Consola Registro Info] RINFO exprés: se ve el aviso «sin Purchasing» con «Crear desde cero» (v10.4.10)
 
 - Víctor, con una captura de la v10.4.08: sin Purchasing para el material, la ventana no dejaba avanzar.

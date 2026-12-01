@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-01 22:00 — [Consola Registro Info] RINFO exprés: se ve el aviso «sin Purchasing» con «Crear desde cero» (v10.4.10)
+
+- Víctor, con una captura de la v10.4.08: sin Purchasing para el material, la ventana no dejaba avanzar.
+- El aviso con «Descargar el Purchasing de SAP» y «Crear desde cero» quedaba escondido debajo del pie: la ventana no crecía. Ahora se agranda y se ve; «Crear desde cero» crea el RINFO del material con el catálogo, Proveedores.xlsx y el Purchasing original de RECURSOS, como el RINFO de siempre.
+- 422 pruebas. Sale en la v10.4.10.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/65
+
+---
+
 ## 2026-12-01 21:30 — [Consola Registro Info] «OC ISLAS CANANARIAS» se queda como estaba (v10.4.08)
 
 - Víctor: «esto no es un error, estaba correcto así como estaba». Se deshace el cambio de la entrada anterior: el RINFO sigue escribiendo «OC ISLAS CANANARIAS» en la descripción de la organización de compras, como siempre. La v10.4.06 ya estaba compilada con el cambio: sale en la v10.4.08.

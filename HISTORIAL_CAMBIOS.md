@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-01 13:00 — [Catálogo Asignaciones] Clic derecho para copiar códigos y artículos (v1.20.82)
+
+- Petición de Víctor: «¿Es posible que cuando se pulse con el botón derecho del ratón sobre los códigos o artículos se copie para poder pegar donde sea necesario?».
+- En la tabla del catálogo, el clic derecho sobre el código DALI, el código SAP, el código del proveedor o el nombre del artículo lo copia tal como se ve y muestra «Copiado» junto al ratón. En esas casillas no sale el menú del navegador ni se abre la ficha; las casillas con «—» siguen como antes. Para todos los usuarios y en las vistas DALI y SAP.
+- Manual de hotel regenerado (datos inventados) con el recuadro «Copiar un código o un artículo».
+- Probado en Chromium en modo demo (hotel y administración); 93 pruebas del backend y 26 del frontend. Queda por probar en Windows con Edge o Chrome.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/28
+
+---
+
 ## 2026-12-01 12:00 — [Catálogo Asignaciones] Soltar el Excel arrastrándolo en «Importar asignación local» (v1.20.81)
 
 - Petición de Víctor: «Necesito reconfigurar, en el apartado Administración · Importar asignación local, la carga arrastrando archivo, que no funciona».

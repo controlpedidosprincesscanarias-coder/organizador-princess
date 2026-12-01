@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-01 23:00 — [Consola Registro Info] RINFO exprés desde cero: proveedor, teléfono y hoteles (v10.4.10)
+
+- Víctor preguntó si, creando desde cero solo con los códigos SAP, la Consola recaba todo y pregunta lo necesario. Faltaba: el proveedor no se preguntaba, el teléfono salía vacío y los hoteles sin marcar.
+- Ahora el proveedor SAP se ve en la ventana (si hay varios parecidos en Proveedores.xlsx, se elige; sin elegir no se genera), el teléfono sale de la última TARIFA del proveedor y salen los 10 hoteles marcados, que se pueden desmarcar (decisión de Víctor). El resto, del catálogo y del RINFO de siempre; periodo y precio, en la ventana.
+- 433 pruebas; manual al día. Sale en la v10.4.10.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/67
+
+---
+
 ## 2026-12-01 22:30 — [Consola Registro Info] Copiar y pegar con el botón derecho en toda la Consola (v10.4.10)
 
 - Petición de Víctor: «copiar los códigos y el texto de los materiales simplemente pulsando el botón derecho del ratón, como ya ocurre en Catálogo Asignaciones; si es una celda vacía, entonces a la inversa».

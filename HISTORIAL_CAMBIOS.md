@@ -51,6 +51,13 @@
 
 ---
 
+## 2026-12-01 21:30 — [Consola Registro Info] «OC ISLAS CANANARIAS» se queda como estaba (v10.4.08)
+
+- Víctor: «esto no es un error, estaba correcto así como estaba». Se deshace el cambio de la entrada anterior: el RINFO sigue escribiendo «OC ISLAS CANANARIAS» en la descripción de la organización de compras, como siempre. La v10.4.06 ya estaba compilada con el cambio: sale en la v10.4.08.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/64
+
+---
+
 ## 2026-12-01 21:00 — [Consola Registro Info] Acción 7: RINFO exprés, ofertas y correcciones de precio (v10.4.06)
 
 - Petición de Víctor: «crear RINFO pero de solo uno o varios materiales de un mismo proveedor, para cargar ofertas puntuales y/o corregir precios mal cargados sin tener que cargar todo el RINFO».

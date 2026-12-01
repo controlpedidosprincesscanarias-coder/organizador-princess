@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-01 12:00 — [Catálogo Asignaciones] Soltar el Excel arrastrándolo en «Importar asignación local» (v1.20.81)
+
+- Petición de Víctor: «Necesito reconfigurar, en el apartado Administración · Importar asignación local, la carga arrastrando archivo, que no funciona».
+- Causa: el recuadro «Tarifa del proveedor local» solo se podía pulsar; no recibía archivos arrastrados, así que la tarifa no quedaba cargada y «Importar» seguía en gris. «Importar Excel» tenía el mismo fallo.
+- Ahora las dos pantallas usan una pieza común: el archivo soltado queda cargado igual que el elegido, se acepta por la extensión (.xlsx o .xls), el recuadro se marca al pasar por encima y avisa si no es un Excel o si son varios archivos. La zona de imagen y PDF de la ficha avisa también si se sueltan varios.
+- Probado en Chromium en modo demo con un Excel inventado; 93 pruebas del backend y 22 del frontend. Queda por probar arrastrando desde el Explorador de Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/27
+
+---
+
 ## 2026-12-01 10:00 — [Consola Registro Info] Sin la ventana «Completado con advertencias» (v10.4.06)
 
 - Petición de Víctor: «pienso que este aviso ya no es necesario, las nuevas versiones tienen info y ventanas mucho más informativas».

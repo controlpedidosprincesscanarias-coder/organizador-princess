@@ -51,6 +51,19 @@
 
 ---
 
+## 2026-12-01 21:00 — [Catálogo Asignaciones] Las asignaciones locales caducan por fecha y borrado completo por hotel (v1.20.83, Activo Operacional v1.18.6)
+
+- Petición de Víctor: «Necesito que caduquen por fecha; si no se carga una nueva, el usuario volvería a ver lo que corresponde por asignaciones de catálogo y rutómetro», con botón de borrado completo por centro, y que las cargas de la Consola no interfieran con las asignaciones locales.
+- Al importar una tarifa local se elige «Válida hasta» (propuesta desde el «Periodo:» del Excel). Desde el día siguiente el hotel vuelve a ver el proveedor general y su Rutómetro; la asignación sale como CADUCADA y a los 30 días se borra sola. Las ya cargadas valen hasta el 31/12/2026 (decisiones de Víctor).
+- En «Asignaciones locales»: columna «Válida hasta», filtro de estado y botón «Borrar todas las de {hotel}» (o solo un proveedor en ese hotel).
+- Comprobado sin cambios: la Consola solo cambia el proveedor y el precio generales, y en los hoteles con asignación local sigue mandando la local; un artículo inactivo no se ve en ningún hotel.
+- Activo Operacional aplica la misma caducidad en el dossier de cada hotel.
+- ⚠️ Migración `2026-12-01_asignaciones_locales_caducidad.sql` a aplicar a mano en Supabase antes de fusionar (pone el 31/12/2026 a las asignaciones ya cargadas).
+- Manual de administración regenerado (datos inventados). Probado con pruebas automáticas (105 del backend y 29 del frontend en Catálogo, 13 en Activo Operacional) y en Chromium con datos inventados; queda por probar con la base de datos real.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/29 y https://github.com/controlpedidosprincesscanarias-coder/activo-operacional-princess/pull/7
+
+---
+
 ## 2026-12-01 13:00 — [Catálogo Asignaciones] Clic derecho para copiar códigos y artículos (v1.20.82)
 
 - Petición de Víctor: «¿Es posible que cuando se pulse con el botón derecho del ratón sobre los códigos o artículos se copie para poder pegar donde sea necesario?».

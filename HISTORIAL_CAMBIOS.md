@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-02 22:00 — [Consola Registro Info] La barra se pone en marcha al empezar la Acción 2 (v10.4.26)
+Petición de Víctor: después de la guía de los listados de SAP, la Acción 2 empezaba con la barra todavía en verde mientras traía lo cambiado en Catálogo Asignaciones, y parecía trabada. Ahora la barra se pone en amarillo y en marcha antes de empezar, como la Acción 3. Probado: la prueba nueva (falla sin el cambio) y las 476 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/77
+
+---
+
 ## 2026-12-02 21:45 — [Catálogo Asignaciones] Asignaciones locales: filtros encadenados (v1.20.85)
 Petición de Víctor: «que los filtros actúen entre sí». En «Asignaciones locales», con un hotel elegido, «Proveedor local» solo ofrece los proveedores de ese hotel, y con un proveedor, «Hotel» solo ofrece sus hoteles. El estado y la búsqueda también recortan las dos listas; lo ya elegido se conserva para poder quitarlo. Probado: pruebas del frontend y del backend y `vite build`. Sin probar: en la web desplegada con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/31
 

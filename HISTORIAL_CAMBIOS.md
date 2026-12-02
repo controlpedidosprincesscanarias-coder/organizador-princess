@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 18:00 — [Consola Registro Info] «Materiales a reactivar»: guía paso a paso con imágenes y códigos copiables (v10.4.18)
+
+Petición de Víctor: explicar mejor cómo reactivar en SAP un registro info marcado para borrado, con imágenes y también en el manual, y poder copiar los códigos y los registros info con el botón derecho.
+
+- La ventana explica cuatro pasos, cada uno con su imagen: buscar «Borrar registro info de compras»; en la primera pantalla, proveedor y material e Intro; desmarcar las dos casillas de borrado; comprobarlo.
+- Enseña el proveedor SAP. El código, el registro info y el proveedor se copian con el botón derecho.
+- Imágenes dibujadas con datos inventados. Manual regenerado. 460 pruebas. Pendiente: probarlo en Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/73
+
+---
+
 ## 2026-12-02 17:00 — [Consola Registro Info] RINFO exprés desde cero: nombre y teléfono del proveedor elegido (v10.4.16)
 
 Caso real de Víctor con la v10.4.14: al cambiar el proveedor SAP propuesto por otro, el RINFO se creaba con el nombre del propuesto (dentro del archivo sí iba el elegido).

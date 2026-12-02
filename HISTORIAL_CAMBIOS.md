@@ -55,7 +55,7 @@
 
 Petición de Víctor: explicar mejor cómo reactivar en SAP un registro info marcado para borrado, con imágenes y también en el manual, y poder copiar los códigos y los registros info con el botón derecho.
 
-- La ventana explica cuatro pasos, cada uno con su imagen: buscar «Borrar registro info de compras»; en la primera pantalla, proveedor y material e Intro; desmarcar las dos casillas de borrado; comprobarlo.
+- La ventana explica cuatro pasos, con imágenes: buscar «Borrar registro info de compras»; en la primera pantalla, proveedor o registro info, material, org. compras y un centro, e Intro; desmarcar las peticiones de borrado y pulsar Grabar; repetir por cada centro.
 - Enseña el proveedor SAP. El código, el registro info y el proveedor se copian con el botón derecho.
 - Imágenes dibujadas con datos inventados. Manual regenerado. 460 pruebas. Pendiente: probarlo en Windows.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/73

@@ -56,7 +56,8 @@
 Caso real de Víctor: las tarifas de los fruteros de cada isla, cargadas el día anterior, no salían en «Asignaciones locales» (ni filtrando por hotel).
 
 - Causa: la pantalla pedía la lista de una vez y la base de datos devuelve como mucho 1000 filas; al cargar otra tarifa, las anteriores quedaban fuera de la lista. No se perdió nada y los hoteles las seguían viendo.
-- Ahora la lista se lee de 1000 en 1000 hasta el final. 109 pruebas del backend. Se despliega solo al fusionar.
+- Ahora la lista se lee de 1000 en 1000 hasta el final. «Buscar artículo» busca también por código SAP y por proveedor, sin acentos, y cada fila enseña su código SAP.
+- 109 pruebas del backend y 31 del frontend. Se despliega solo al fusionar.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/30
 
 ---

@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 19:00 — [Consola Registro Info] Varias Consolas a la vez y número de tarifas [INCOMPLETO] en el botón 4 (v10.4.20)
+
+Petición de Víctor: trabajar varios compañeros a la vez con la misma carpeta del proyecto sin pisarse el catálogo, y ver junto a la Acción 4 cuántas tarifas quedan por revisar.
+
+- Mientras una Consola escribe catalogo-dali-completo.xlsx deja una marca en RECURSOS (quién, en qué PC y desde cuándo). Las demás esperan, lo dicen en su consola y siguen solas en cuanto termina. Si una Consola se cierra de golpe, su marca caduca a los 15 minutos.
+- El botón 4 muestra en rojo el número de tarifas [INCOMPLETO].
+- Manual regenerado. 468 pruebas. Pendiente: probarlo en Windows con dos PCs.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/74
+
+---
+
 ## 2026-12-02 18:00 — [Consola Registro Info] «Materiales a reactivar»: guía paso a paso con imágenes y códigos copiables (v10.4.18)
 
 Petición de Víctor: explicar mejor cómo reactivar en SAP un registro info marcado para borrado, con imágenes y también en el manual, y poder copiar los códigos y los registros info con el botón derecho.

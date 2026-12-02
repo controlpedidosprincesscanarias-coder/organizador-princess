@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 17:00 — [Consola Registro Info] RINFO exprés desde cero: el archivo con el nombre del proveedor elegido (v10.4.16)
+
+Caso real de Víctor con la v10.4.14: al cambiar el proveedor SAP propuesto por otro, el RINFO se creaba con el nombre del propuesto (dentro del archivo sí iba el elegido).
+
+- El nombre del archivo es ahora el del proveedor SAP elegido.
+- Si el elegido no es el proveedor asignado en DALI, el precio del catálogo no se cambia y la consola lo avisa.
+- 456 pruebas. Pendiente: probarlo en Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/72
+
+---
+
 ## 2026-12-02 16:00 — [Consola Registro Info] RINFO exprés desde cero: el proveedor SAP también por su código (v10.4.14)
 
 Petición de Víctor: además del proveedor que se propone, poder asignarlo por su código SAP, comprobado en el Excel de Proveedores de RECURSOS.

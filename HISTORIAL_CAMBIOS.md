@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-02 06:45 — [Control Pedidos] Ficha del proveedor: no se cierra al pulsar fuera, y botón derecho para copiar o pegar (v12.34.46)
+
+Petición de Víctor: «que la ventana ficha proveedor no se cierre sola si pulsas fuera de la misma por error; también que los códigos, los nombres de proveedor y toda la info de contactos se puedan copiar solo con pulsar el botón derecho del ratón y, si la celda está vacía, que sea pegar. Como funciona actualmente en Catálogo Asignaciones y en la Consola Registro Info».
+
+- La ficha del proveedor ya no se cierra al pulsar fuera. Se cierra con ✕, «Cancelar», Esc o al guardar.
+- Botón derecho en la ficha: sobre un campo con texto (nombre, códigos, contactos, teléfonos, correos, observaciones…) lo copia; sobre un campo vacío, pega lo copiado. En la tabla de Proveedores (todos los roles) copia el código SAP, el código DALI, el nombre y cada dato de los contactos. Aviso «✔ Copiado / Pegado» junto al ratón; con Mayús + botón derecho sale el menú normal del navegador, como en la Consola.
+- Errores antiguos corregidos, cada uno en su commit: los contactos de la tabla de Proveedores se pintaban como HTML (un nombre con «<» o «&» se veía mal); un proveedor con comillas dobles en el nombre no se podía elegir en la lista del proveedor de la ficha del pedido; y los datos de demostración de los manuales tenían la fecha fija de noviembre, por lo que en diciembre la captura del techo de gastos salía incompleta.
+- Manuales de Comprador y Hotel con el botón derecho explicado; los tres regenerados con datos inventados.
+- Pruebas en local: e2e en navegador con los tres roles (70 pasos, con un paso nuevo para la ficha y la tabla de Proveedores) y huellas sin cambios. Queda por comprobar en Render tras desplegar.
+
+---
+
 ## 2026-12-01 23:00 — [Consola Registro Info] RINFO exprés desde cero: proveedor, teléfono y hoteles (v10.4.10)
 
 - Víctor preguntó si, creando desde cero solo con los códigos SAP, la Consola recaba todo y pregunta lo necesario. Faltaba: el proveedor no se preguntaba, el teléfono salía vacío y los hoteles sin marcar.

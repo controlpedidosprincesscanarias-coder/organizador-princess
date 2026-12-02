@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-02 21:00 — [Consola Registro Info] Los códigos del proveedor, completos y sin «E+12» (v10.4.24)
+
+Caso real de Víctor con la tarifa de UNILEVER: los códigos del proveedor (EAN de 13 cifras) salían en la tarifa nueva como «8,71052E+12».
+
+- La Consola los escribe ahora como texto, con todas sus cifras, en la columna «CODIGO PROVEEDOR» de la TARIFA final y en «Código Proveedor» del catálogo.
+- 475 pruebas. Probado con el archivo real en una carpeta temporal. Pendiente: verlo en Excel en Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/76
+
+---
+
 ## 2026-12-02 20:00 — [Consola Registro Info] El aviso de versión nueva, siempre por delante (v10.4.22)
 
 Petición de Víctor: que el aviso de actualización prevalezca sobre cualquier otra ventana y que la ventana de elegir tarifa no salga mientras haya una versión nueva.

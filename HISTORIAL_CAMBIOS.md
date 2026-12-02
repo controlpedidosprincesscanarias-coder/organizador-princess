@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-02 21:45 — [Catálogo Asignaciones] Asignaciones locales: filtros encadenados (v1.20.85)
+Petición de Víctor: «que los filtros actúen entre sí». En «Asignaciones locales», con un hotel elegido, «Proveedor local» solo ofrece los proveedores de ese hotel, y con un proveedor, «Hotel» solo ofrece sus hoteles. El estado y la búsqueda también recortan las dos listas; lo ya elegido se conserva para poder quitarlo. Probado: pruebas del frontend y del backend y `vite build`. Sin probar: en la web desplegada con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/31
+
+---
+
 ## 2026-12-02 21:30 — [Catálogo Asignaciones] La pantalla de asignaciones locales enseña todas, no solo 1000 (v1.20.84)
 
 Caso real de Víctor: las tarifas de los fruteros de cada isla, cargadas el día anterior, no salían en «Asignaciones locales» (ni filtrando por hotel).

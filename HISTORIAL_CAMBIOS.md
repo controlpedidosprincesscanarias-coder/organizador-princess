@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-02 21:30 — [Catálogo Asignaciones] La pantalla de asignaciones locales enseña todas, no solo 1000 (v1.20.84)
+
+Caso real de Víctor: las tarifas de los fruteros de cada isla, cargadas el día anterior, no salían en «Asignaciones locales» (ni filtrando por hotel).
+
+- Causa: la pantalla pedía la lista de una vez y la base de datos devuelve como mucho 1000 filas; al cargar otra tarifa, las anteriores quedaban fuera de la lista. No se perdió nada y los hoteles las seguían viendo.
+- Ahora la lista se lee de 1000 en 1000 hasta el final. 109 pruebas del backend. Se despliega solo al fusionar.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/30
+
+---
+
 ## 2026-12-02 21:00 — [Consola Registro Info] Los códigos del proveedor, completos y sin «E+12» (v10.4.24)
 
 Caso real de Víctor con la tarifa de UNILEVER: los códigos del proveedor (EAN de 13 cifras) salían en la tarifa nueva como «8,71052E+12».

@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-02 16:00 — [Consola Registro Info] RINFO exprés desde cero: el proveedor SAP también por su código (v10.4.14)
+
+Petición de Víctor: además del proveedor que se propone, poder asignarlo por su código SAP, comprobado en el Excel de Proveedores de RECURSOS.
+
+- Junto a «Proveedor SAP», el campo «o código SAP». Si el código está en Proveedores.xlsx se elige ese proveedor; si no, no queda ninguno elegido y no se genera.
+- Manual regenerado. 454 pruebas. Pendiente: probarlo en Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/71
+
+---
+
 ## 2026-12-02 14:00 — [Consola Registro Info] RINFO exprés: precio al catálogo y a Catálogo Asignaciones, y precio 0 (v10.4.12)
 
 Peticiones de Víctor sobre la Acción 7: que el precio llegue a Catálogo Asignaciones y que un precio 0 sea válido («puede que lo que se necesite sea marcar el artículo para borrado o desactivar»).

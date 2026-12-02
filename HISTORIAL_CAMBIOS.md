@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 20:00 — [Consola Registro Info] El aviso de versión nueva, siempre por delante (v10.4.22)
+
+Petición de Víctor: que el aviso de actualización prevalezca sobre cualquier otra ventana y que la ventana de elegir tarifa no salga mientras haya una versión nueva.
+
+- El aviso sale siempre delante y no deja usar las demás ventanas hasta elegir. Con «Más tarde» se vuelve a lo que se estaba haciendo.
+- La ventana «TARIFA.xls no encontrada» espera a que se cierre el aviso; si ya estaba abierta, se cierra y vuelve a salir después.
+- Manual regenerado. 473 pruebas. Pendiente: probarlo en Windows.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/75
+
+---
+
 ## 2026-12-02 19:00 — [Consola Registro Info] Varias Consolas a la vez y número de tarifas [INCOMPLETO] en el botón 4 (v10.4.20)
 
 Petición de Víctor: trabajar varios compañeros a la vez con la misma carpeta del proyecto sin pisarse el catálogo, y ver junto a la Acción 4 cuántas tarifas quedan por revisar.

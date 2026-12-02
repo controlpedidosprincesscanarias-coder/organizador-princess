@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 14:00 — [Consola Registro Info] RINFO exprés: precio al catálogo y a Catálogo Asignaciones, y precio 0 (v10.4.12)
+
+Peticiones de Víctor sobre la Acción 7: que el precio llegue a Catálogo Asignaciones y que un precio 0 sea válido («puede que lo que se necesite sea marcar el artículo para borrado o desactivar»).
+
+- «Corregir un precio» y «Precio nuevo desde» pasan el precio al catálogo y a Catálogo Asignaciones, solo en los artículos con ese proveedor asignado; la oferta puntual no (al acabar vuelve el precio anterior).
+- Precio 0: la ventana pregunta cada vez si es para **marcar el material para borrado en SAP** (como el RINFO completo; en la hoja 1 solo si son todos sus hoteles) o un **precio 0,00 €**. El catálogo y la web quedan a 0.
+- Manual regenerado. 452 pruebas. Pendiente: probarlo en Windows e importar en SAP un exprés con borrado.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/70
+
+---
+
 ## 2026-12-02 12:30 — [Consola Registro Info] Acción 2 sombreada hasta que los dos listados de SAP sean nuevos (v10.4.12)
 
 Petición de Víctor: que el botón 2 («Actualizar listado materiales SAP») esté sombreado y solo se active cuando los archivos de materiales sean más recientes que los cargados. Decisiones: hacen falta los dos (Productos.xlsx y Listas de productos.xlsx) y solo cuentan los archivos nuevos.

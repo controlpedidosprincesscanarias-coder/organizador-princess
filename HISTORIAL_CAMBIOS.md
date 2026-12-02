@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-02 12:30 — [Consola Registro Info] Acción 2 sombreada hasta que los dos listados de SAP sean nuevos (v10.4.12)
+
+Petición de Víctor: que el botón 2 («Actualizar listado materiales SAP») esté sombreado y solo se active cuando los archivos de materiales sean más recientes que los cargados. Decisiones: hacen falta los dos (Productos.xlsx y Listas de productos.xlsx) y solo cuentan los archivos nuevos.
+
+- Al terminar bien la Acción 2 se guardan las fechas de los dos listados en `RECURSOS/consola_listados_cargados.json` (en la carpeta del proyecto, para que todos vean lo mismo).
+- El botón se comprueba al cambiar de proyecto y cada 10 s. La guía de los listados (Acciones 4 y 5) sigue lanzando la acción directamente.
+- Manual regenerado. 440 pruebas. Pendiente: probarlo en Windows con la carpeta en G:.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/69
+
+---
+
 ## 2026-12-02 09:00 — [Consola Registro Info] RINFO exprés: botones legibles y aviso de código fuera del catálogo (v10.4.12)
 
 - Víctor, con una captura de la v10.4.10: «los botones verdes no se leen». En Windows, un botón desactivado pinta el texto gris sobre el verde. Ahora, desactivados, salen grises con el texto oscuro.

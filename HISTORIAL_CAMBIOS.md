@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-02 09:00 — [Consola Registro Info] RINFO exprés: botones legibles y aviso de código fuera del catálogo (v10.4.12)
+
+- Víctor, con una captura de la v10.4.10: «los botones verdes no se leen». En Windows, un botón desactivado pinta el texto gris sobre el verde. Ahora, desactivados, salen grises con el texto oscuro.
+- «Crear desde cero» estaba desactivado porque el código (10104161) no está asignado a ningún artículo DALI del catálogo, de donde salen el IGIC y el grupo de compras que pide SAP. El aviso ahora lo explica: asignarlo con la Acción 5 (o en Catálogo Asignaciones) y volver a buscar.
+- 434 pruebas. Sale en la v10.4.12.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/68
+
+---
+
 ## 2026-12-02 06:45 — [Control Pedidos] Ficha del proveedor: no se cierra al pulsar fuera, y botón derecho para copiar o pegar (v12.34.46)
 
 Petición de Víctor: «que la ventana ficha proveedor no se cierre sola si pulsas fuera de la misma por error; también que los códigos, los nombres de proveedor y toda la info de contactos se puedan copiar solo con pulsar el botón derecho del ratón y, si la celda está vacía, que sea pegar. Como funciona actualmente en Catálogo Asignaciones y en la Consola Registro Info».

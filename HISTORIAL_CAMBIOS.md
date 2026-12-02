@@ -60,6 +60,7 @@ Petición de Víctor: «que la ventana ficha proveedor no se cierre sola si puls
 - Errores antiguos corregidos, cada uno en su commit: los contactos de la tabla de Proveedores se pintaban como HTML (un nombre con «<» o «&» se veía mal); un proveedor con comillas dobles en el nombre no se podía elegir en la lista del proveedor de la ficha del pedido; y los datos de demostración de los manuales tenían la fecha fija de noviembre, por lo que en diciembre la captura del techo de gastos salía incompleta.
 - Manuales de Comprador y Hotel con el botón derecho explicado; los tres regenerados con datos inventados.
 - Pruebas en local: e2e en navegador con los tres roles (70 pasos, con un paso nuevo para la ficha y la tabla de Proveedores) y huellas sin cambios. Queda por comprobar en Render tras desplegar.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/131 (historial en https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/123)
 
 ---
 

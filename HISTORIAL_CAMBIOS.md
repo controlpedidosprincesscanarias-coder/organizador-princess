@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-03 11:00 — [Organizador] Cierre automático a las 22:00 con aviso para reiniciar el equipo (v4.18.84)
+
+**Petición de Víctor (3 dic 2026):** «que el Organizador de escritorio se cierre solo todos los días a las 22:00, pero que primero lance un mensaje bonito que quede en la pantalla sobre cualquier otra aplicación indicando que debería reiniciar el equipo».
+
+- **Cómo funciona:** a las 22:00 el Organizador abre el aviso «Fin de la jornada: reinicia el equipo» como un proceso aparte (el mismo programa con `--aviso-reinicio`) y se cierra como con la ✕, guardando la agenda. El aviso queda siempre encima y sigue en pantalla sin el Organizador, con «🔄 Reiniciar ahora» (reinicia Windows en 1 minuto) y «Entendido».
+- **El texto del aviso** da motivos reales para reiniciar: memoria y recursos, actualizaciones de Windows y del antivirus pendientes, conexiones y sesiones abiertas, y lo que hace el Organizador al arrancar (versión nueva, sincronizar la agenda, conectarse al chat y a los avisos).
+- **Cuándo cierra:** solo si estaba abierto a esa hora; abierto después de las 22:00, sigue hasta el día siguiente. Tras una suspensión, se cierra al despertar como mucho 2 horas después. En `config.json` → `cierre_diario` se puede desactivar o cambiar la hora en un equipo.
+- **Archivos:** `app/services/cierre_diario.py`, `app/ui/aviso_reinicio.py`, `main_agenda.py` (la copia del aviso sale antes de cargar nada) y `main.spec`. El manual consultable y la fuente del manual de usuario llevan el apartado nuevo.
+- **Pruebas:** `test_cierre_diario.py` (34 comprobaciones, añadida a la compilación) y el resto, todas bien. Además, el Organizador real en Linux con la hora a un minuto vista: se cerró solo y el aviso quedó en pantalla. Queda verlo en Windows.
+- Va después de la v4.18.82, en la misma compilación. PR: https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/137
+
 ## 2026-12-03 10:00 — [Organizador] «Actualizar ahora» sin el aviso de «no se puede borrar» el anterior (v4.18.82)
 
 **Petición de Víctor (3 dic 2026):** al instalar la versión nueva con «Actualizar ahora» salía que no se podía borrar la anterior.

@@ -127,6 +127,14 @@ APARTADOS = [
         "Al pulsar el número de versión se ven sus novedades.",
         "Actualizar o desinstalar no borra tus datos. Para empezar de cero: Admin → ♻ Borrado completo.",
     ]),
+    ("🌙", "Cierre automático a las 22:00", [
+        "Cada día a las 22:00 el Organizador guarda tu agenda y se cierra solo.",
+        "Antes deja en pantalla, por encima de todo, el aviso «Fin de la jornada: reinicia el equipo», que explica "
+        "por qué conviene reiniciar: libera memoria, aplica las actualizaciones de Windows y empieza mañana con "
+        "conexiones limpias.",
+        "🔄 Reiniciar ahora reinicia Windows en 1 minuto (guarda antes lo que tengas abierto). Entendido cierra el aviso.",
+        "Si lo abres después de las 22:00, ya no se cierra hasta las 22:00 del día siguiente.",
+    ]),
     ("💼", "Versión portátil", [
         "Para los PC donde no se puede instalar: OrganizadorPrincess_Portatil_v….zip. Descomprímelo y abre "
         "OrganizadorPrincess.exe.",

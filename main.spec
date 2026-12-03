@@ -66,6 +66,8 @@ hiddenimports += [
     'services.reinicio_limpio',    # v4.18.62: borrado completo y reinicio limpio (Administración)
     'services.sincro_agenda',      # v4.18.66: agenda sincronizada con el usuario de Control Pedidos
     'services.sonidos_chat',       # v4.18.76: sonido de los mensajes del chat, uno por chat o grupo
+    'services.cierre_diario',      # v4.18.84: cierre diario a las 22:00 con aviso para reiniciar
+    'ui.aviso_reinicio',           # v4.18.84: ventana «Fin de la jornada: reinicia el equipo»
     'ui.primer_arranque_portatil',  # v4.18.54: carpeta, arranque con Windows y escritorio de la portátil
     'services.admin_auth',   # ANTI-REGRESION: nuevo — sistema de login Admin sin hardcode
     'ui.assets',

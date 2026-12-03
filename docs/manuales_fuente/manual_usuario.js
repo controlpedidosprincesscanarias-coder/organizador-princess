@@ -301,6 +301,10 @@ s.push(...leyenda([[1, "**Solo actualizar versión**: mantiene tu configuración
   [2, "**Instalación desde cero**: borra la configuración y la agenda."], [3, "Con «desde cero», puedes hacer antes una **copia de seguridad** de la agenda (vacaciones y festivos incluidos) en la carpeta que elijas."],
   [4, "**Confirmar**."]]));
 s.push(...recuadro("importante", "Elige «Solo actualizar versión»", ["La instalación desde cero es una restauración completa: úsala solo si te lo pide quien administra el Organizador."]));
+s.push(h2("Cierre automático a las 22:00"));
+s.push(p("Cada día a las **22:00** el Organizador guarda tu agenda y se cierra solo. Antes deja en pantalla, por encima de las demás ventanas, el aviso **«Fin de la jornada: reinicia el equipo»**, que se queda aunque el Organizador ya esté cerrado y explica por qué conviene reiniciar: libera la memoria, aplica las actualizaciones de Windows que esperan un reinicio y mañana se empieza con las conexiones limpias."));
+s.push(p("**Reiniciar ahora** reinicia Windows en 1 minuto (guarda antes lo que tengas abierto). **Entendido** cierra el aviso sin reiniciar."));
+s.push(p("Si abres el Organizador después de las 22:00, ya no se cierra hasta las 22:00 del día siguiente. Si el PC estaba en suspensión a esa hora y se despierta poco después, se cierra al despertar."));
 s.push(...recuadro("nota", "Una sola ventana a la vez", ["Solo puede haber un Organizador abierto. Si lo arrancas por segunda vez, se cierra el anterior y continúa el nuevo, para evitar avisos duplicados."]));
 
 s.push(h2("Novedades de cada versión"));

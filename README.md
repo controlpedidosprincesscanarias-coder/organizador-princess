@@ -11,6 +11,8 @@ Aplicación de escritorio desarrollada en **Python + ttkbootstrap**, que combina
 
 - 📅 Agenda con eventos, avisos recurrentes y calendario con colores, imprimible por día/semana/mes.
 - 🏖 Gestión de Vacaciones y Festivos.
+- 🌙 (v4.18.84) Cierre automático cada día a las 22:00 (`app/services/cierre_diario.py`): antes de cerrarse deja en pantalla, por encima de todo, el aviso «Fin de la jornada: reinicia el equipo» (`app/ui/aviso_reinicio.py`, el mismo programa con `--aviso-reinicio`), con «Reiniciar ahora» y «Entendido». Se desactiva o cambia la hora en `config.json` → `cierre_diario`.
+- 🔄 (v4.18.82) «Actualizar ahora» sin el aviso de «no se puede borrar» el anterior: el instalador lo libera justo antes de copiar y el Organizador se cierra solo al empezar a instalarse.
 - 🔒 (v4.18.80) Los adjuntos del chat se guardan con la marca de Internet (`app/utils/marca_internet.py`): Office los abre en Vista protegida y Windows avisa antes de ejecutar nada. Los vídeos adjuntos se abren con el reproductor.
 - 👤 (v4.18.78) «Mi Usuario» se rellena solo al entrar en Admin con la cuenta de Control de Pedidos (siempre editable), y con la cuenta guardada Admin pide la contraseña una vez al día (`services/admin_auth.py`: `completar_credenciales`, `acceso_admin_de_hoy`).
 - 🔔 (v4.18.76) Sonidos del chat a gusto de cada persona: uno general y otro para cada chat o grupo (8 tonos incluidos, un `.wav` propio o «🔕 Silencio»), desde el menú ⋮ de la conversación, el 🔔 de la burbuja o Administración → «🔔 Sonidos del chat». Se guarda en `config.json` de ese equipo (`app/services/sonidos_chat.py`, `app/ui/sonidos_chat.py`).

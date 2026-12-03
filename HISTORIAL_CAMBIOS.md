@@ -51,7 +51,7 @@
 
 ---
 
-## 2026-12-03 19:58 — [Control Pedidos] Prueba del hotel de pruebas al día con los datos de prueba del proveedor (v12.34.50)
+## 2026-12-03 20:17 — [Control Pedidos] Prueba del hotel de pruebas al día con los datos de prueba del proveedor (v12.34.52)
 
 **Petición de Víctor (3 dic 2026):** `tests/test_hotel_pruebas.py` fallaba en `main` con 2 de 21 comprobaciones: el correo al proveedor y la propuesta de alertas de un pedido del hotel GC iban a `ana@proveedor.invalid, proveedor.real@example.com` en vez de solo al proveedor «real».
 
@@ -59,6 +59,22 @@
 - **Corregido (solo la prueba):** antes de crear su contacto «Real», quita la marca de principal a los contactos sembrados del proveedor.
 - **Pruebas** (Postgres local): `test_hotel_pruebas` 21 de 21, `test_flujo` 85, `huella_app` y `huella_bd` idénticas.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/154
+
+## 2026-12-03 20:30 — [Control Pedidos / Infra] Scripts del PC de Central en el repositorio, con la copia diaria corregida (v12.34.50)
+
+**Petición de Víctor (3 dic 2026):** «guárdalos en el repositorio».
+
+- **Origen confirmado del «solo lectura» de las 17:10:** `backup_pedidos.py` (copia diaria del PC de Central, 17:00) se conectaba con `set_session(readonly=True, autocommit=True)`. Eso deja **toda la conexión** en solo lectura y, por el puerto 6543 de Supabase (conexiones compartidas), se contagiaba a Control Pedidos.
+- **Nueva carpeta `scripts_pc/`** (copia de referencia de lo que se ejecuta en el PC, con su README):
+  - `backup_pedidos.py` corregido: el solo lectura es de la propia transacción (`BEGIN READ ONLY`) y no deja nada en la conexión; si falla una tabla, sigue con las demás.
+  - `backup_pedidos.bat` y `restore_agent.bat` **sin la contraseña** y por el puerto **5432** (conexión propia mientras dura el script).
+  - `restore_agent.py` revisado (no contamina conexiones) e instrucciones de la copia (`INSTRUCCIONES_BACKUP.md`).
+- **Pruebas:** nueva `tests/test_scripts_pc.py` (23 comprobaciones, sin BD): sin contraseñas, puerto 5432 y sin solo lectura de toda la conexión; detecta la versión antigua. Comprobado con Postgres local que la línea antigua deja el ajuste en la conexión y la nueva no.
+- **Pendiente en el PC de Central:**
+  1. Sustituir `backup_pedidos.py`.
+  2. Cambiar `:6543/` por `:5432/` en los dos `.bat`.
+  3. Cambiar la contraseña de la base (se compartió en una conversación).
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/153
 
 ## 2026-12-03 18:30 — [Control Pedidos / Infra] Conexiones en solo lectura: protección, limpieza de los avisos del Organizador y errores con detalle (v12.34.48)
 

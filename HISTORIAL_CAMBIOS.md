@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-03 20:40 — [Consola Registro Info] Manual regenerado con las capturas al día (v10.4.40)
+Petición de Víctor: «regenerar» el manual de la Consola (el texto de la columna «Conversión DALI - SAP» estaba corregido, pero el PDF no se había podido regenerar). Las 32 capturas se han rehecho con datos inventados; se ha revisado el manual frente al código actual y se ha añadido que la ventana principal se queda como estaba al terminar un RINFO; PDF e índice de «Consultar el manual» copiados dentro de la app. Probado: el PDF página a página, la consulta del manual y las 501 pruebas de la Consola. Sin probar: abrirlo desde el `.exe` en Windows (llega con la próxima compilación). PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/83
+
 ## 2026-12-03 20:17 — [Control Pedidos] Prueba del hotel de pruebas al día con los datos de prueba del proveedor (v12.34.52)
 
 **Petición de Víctor (3 dic 2026):** `tests/test_hotel_pruebas.py` fallaba en `main` con 2 de 21 comprobaciones: el correo al proveedor y la propuesta de alertas de un pedido del hotel GC iban a `ana@proveedor.invalid, proveedor.real@example.com` en vez de solo al proveedor «real».

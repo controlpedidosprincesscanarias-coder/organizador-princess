@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-03 20:45 — [Consola Registro Info] «Códigos SAP faltantes» con DALI repetidos: una casilla y un formato por fila (v10.4.36)
+Petición de Víctor: si la tarifa del proveedor trae un DALI repetido, cada fila sale con su propio formato y su propia casilla (antes compartían la casilla y salía el mismo formato en las dos). Se pone el código SAP en la fila que se quiere conservar y las filas de ese DALI que quedan sin código se quitan de la tarifa; si no se pone en ninguna, no se quita ninguna. Manual regenerado. Probado: pruebas nuevas de punta a punta con una tarifa inventada (fallan sin el cambio) y las 493 de la Consola. Sin probar: en Windows con la tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/82
+
+---
+
 ## 2026-12-03 20:30 — [Control Pedidos / Infra] Scripts del PC de Central en el repositorio, con la copia diaria corregida (v12.34.50)
 
 **Petición de Víctor (3 dic 2026):** «guárdalos en el repositorio».

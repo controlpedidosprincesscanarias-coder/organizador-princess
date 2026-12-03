@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-03 15:15 — [Consola Registro Info] Calendario para las fechas del RINFO exprés (v10.4.32)
+Petición de Víctor: en el RINFO exprés, las fechas «Desde» y «hasta» se eligen con un calendario, con el botón 📅 o pulsando en la casilla. Se puede seguir escribiéndolas a mano o usar los atajos. Manual regenerado. Probado: pruebas nuevas (fallan sin el cambio) y las 485 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/81
+
+---
+
 ## 2026-12-03 15:00 — [Catálogo Asignaciones] Equivalencias automáticas al guardar el Excel de la carpeta de red (v1.20.87)
 
 - Petición de Víctor: «¿Podría ser que la última columna del catálogo completo se mantenga también siempre actualizada? Es decir, que cuando hago cambios manuales en el Excel, estos se suban a la web… sin tener que ir a Administración → Importar Excel».

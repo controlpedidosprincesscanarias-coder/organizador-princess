@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-03 10:45 — [Catálogo Asignaciones] «Asignaciones locales» carga mucho más rápido (v1.20.86)
+
+- Aviso de Víctor: «¿Es normal que tarde mucho esta opción en aparecer la info?» (la pantalla se quedaba en «Cargando…»).
+- Causa: las asignaciones se pedían a la base de datos de 1.000 en 1.000 una detrás de otra, tras esperar a la limpieza de caducadas, y la tabla pintaba todas las filas de golpe.
+- Ahora se piden de 4 en 4 a la vez, la limpieza se hace como mucho cada 10 minutos y la tabla pinta 200 filas con «Mostrar más» (los filtros buscan en todas). El log de Render dice cuántas filas y cuánto tarda cada carga.
+- Probado con 6.000 asignaciones inventadas: la tabla aparece en 0,3 s (antes 1,9 s). Queda por comprobar con los datos reales.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/32
+
+---
+
 ## 2026-12-03 11:15 — [Consola Registro Info] La Consola no se oculta al terminar un RINFO (v10.4.28)
 Petición de Víctor: al terminar un RINFO, por cualquier camino, la ventana de la Consola se minimizaba. Desde «Purchasing encontrado» el RINFO ocultaba la propia ventana principal al acabar (también al cancelar o fallar). Ahora la Consola sigue como estaba y la ventana de finalización sale encima de ella; si la Consola estaba minimizada, vuelve a verse. Probado: pruebas nuevas (fallan sin el cambio) y las 480 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/78
 

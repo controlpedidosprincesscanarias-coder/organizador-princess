@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-03 18:30 — [Control Pedidos / Infra] Base de Supabase en solo lectura: limpieza de los avisos del Organizador y sin bloqueos (v12.34.48)
+
+**Petición de Víctor (3 dic 2026):** al guardar un proveedor salía «Error inesperado (ref. 6493d1)».
+
+- **Causa:** desde las 17:10 Supabase tenía la base de Control Pedidos en **solo lectura**, porque el disco estaba casi lleno: 171 MB de datos más 320 MB de registro de cambios interno (WAL), cerca de los 500 MB del plan gratuito. No se podía guardar nada en Control Pedidos y fallaban también las anotaciones de los Organizadores. La tabla más grande era `bridge_notificaciones` (65 MB, avisos emergentes del Organizador), que no se limpiaba nunca.
+- **Corregido:** si fallaba la escritura que caduca los avisos de días anteriores, la transacción se quedaba abortada y la lectura de los avisos fallaba también. Ahora se deshace y los Organizadores siguen recibiendo los avisos que se pueden leer.
+- **Añadido:** limpieza diaria (04:10) de los avisos del Organizador **ya leídos de hace más de 7 días**, por tandas de 2.000. Los leídos solo sirven para no repetir un aviso el mismo día; nunca se toca uno sin leer.
+- ⚠️ **Borra datos en producción:** la primera noche quita los avisos leídos acumulados, hasta 100.000; si hay más, sigue las noches siguientes. Se puede repetir sin problema.
+- **Pruebas:** nueva `tests/test_avisos_organizador.py` (9 comprobaciones; la del bloqueo falla sin el arreglo), `huella_app.py` regenerada, y `huella_bd.py`, `test_organizador.py` y `test_agenda_organizador.py` bien. Queda por comprobar que Supabase sale del solo lectura y que la limpieza de la primera noche baja el tamaño.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/152
+
 ## 2026-12-03 15:15 — [Consola Registro Info] Calendario para las fechas del RINFO exprés (v10.4.32)
 Petición de Víctor: en el RINFO exprés, las fechas «Desde» y «hasta» se eligen con un calendario, con el botón 📅 o pulsando en la casilla. Se puede seguir escribiéndolas a mano o usar los atajos. Manual regenerado. Probado: pruebas nuevas (fallan sin el cambio) y las 485 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/81
 

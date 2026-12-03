@@ -93,6 +93,26 @@ Petición de Víctor: si la tarifa del proveedor trae un DALI repetido, cada fil
 - **Pruebas:** `tests/test_avisos_organizador.py` (13 comprobaciones) y las de siempre con base local, bien. `test_hotel_pruebas` falla 2 comprobaciones igual que en `main` (fallo anterior, aparte). Queda revisar `backup_pedidos.py` en el PC de Central.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/152
 
+## 2026-12-03 16:30 — [Catálogo Asignaciones] La Consola junta las equivalencias de su Excel con las de la web (v1.20.89, Consola v10.4.38)
+
+- Petición de Víctor: la Consola no borra la columna «Conversión DALI - SAP» (la conserva de su Excel al regenerar), pero «como regenera el Excel catálogo completo en cualquier PC cuando se instala la Consola, esta última columna también la debería actualizar, complementando la info existente en la web con la del Excel y al contrario».
+- En cada envío a la web, la Consola baja a su Excel las equivalencias de la web y sube las que solo tiene el Excel. Si un artículo tiene un valor distinto en cada lado, manda la web (decisión de Víctor); la web solo rellena las vacías. Un vacío no borra nada.
+- Web: dos rutas nuevas para la Consola (`GET /admin/catalogo/equivalencias` y `POST /admin/catalogo/equivalencias/completar`). Consola: `app/comun/equivalencias_web.py`.
+- Probado con pruebas automáticas (129 del backend, 491 de la Consola). Queda: probarlo en Windows con la web real y regenerar el PDF del manual de la Consola (el texto ya está cambiado).
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/35 y https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/80
+
+---
+
+## 2026-12-03 15:45 — [Catálogo Asignaciones] «Pegar equivalencias» desde cualquier PC (v1.20.88)
+
+- Petición de Víctor: poder copiar la columna «Conversión DALI - SAP» entera y actualizarla desde cualquier PC, sin depender del de la oficina; «si pego siempre empezaría por el código 1 y terminaría en el último sin saltos; si se pegan menos valores que códigos existentes, daría error».
+- Nuevo cuadro «Pegar equivalencias» en Administración → Importar Excel. La columna pegada va en el orden del catálogo completo (por código DALI) y tiene que traer un valor por artículo: si faltan o sobran, error y no se guarda nada. Con dos columnas (código y valor) va por código. Primero «Comprobar» (cuántas cambian y una muestra) y luego «Guardar» (solo las que cambian).
+- La Consola no borra esa columna al regenerar el catálogo completo: la conserva del archivo anterior.
+- Manual de administración regenerado (datos inventados). 126 pruebas del backend y 35 del frontend; probado en Chromium con el modo demo.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/34
+
+---
+
 ## 2026-12-03 15:15 — [Consola Registro Info] Calendario para las fechas del RINFO exprés (v10.4.32)
 Petición de Víctor: en el RINFO exprés, las fechas «Desde» y «hasta» se eligen con un calendario, con el botón 📅 o pulsando en la casilla. Se puede seguir escribiéndolas a mano o usar los atajos. Manual regenerado. Probado: pruebas nuevas (fallan sin el cambio) y las 485 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/81
 

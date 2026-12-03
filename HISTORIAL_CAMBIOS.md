@@ -51,7 +51,49 @@
 
 ---
 
-## 2026-12-03 16:30 — [Catálogo Asignaciones] La Consola junta las equivalencias de su Excel con las de la web (v1.20.89, Consola v10.4.32)
+## 2026-12-03 20:17 — [Control Pedidos] Prueba del hotel de pruebas al día con los datos de prueba del proveedor (v12.34.52)
+
+**Petición de Víctor (3 dic 2026):** `tests/test_hotel_pruebas.py` fallaba en `main` con 2 de 21 comprobaciones: el correo al proveedor y la propuesta de alertas de un pedido del hotel GC iban a `ana@proveedor.invalid, proveedor.real@example.com` en vez de solo al proveedor «real».
+
+- **Causa:** la prueba había quedado desfasada; la aplicación funciona bien. Desde v12.34.46 los datos de prueba comunes (`sembrar_e2e`) dan a «Proveedor Prueba» un contacto principal propio («Ana Contacto», para el botón derecho de la ficha). Como **todos** los contactos principales reciben el correo como «Para:» (`_get_proveedor_emails_principales`, comportamiento de siempre), al añadir la prueba su contacto «Real» salían los dos. No intervienen `_redirigir_correo_pruebas` ni los contactos por hotel.
+- **Corregido (solo la prueba):** antes de crear su contacto «Real», quita la marca de principal a los contactos sembrados del proveedor.
+- **Pruebas** (Postgres local): `test_hotel_pruebas` 21 de 21, `test_flujo` 85, `huella_app` y `huella_bd` idénticas.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/154
+
+## 2026-12-03 20:45 — [Consola Registro Info] «Códigos SAP faltantes» con DALI repetidos: una casilla y un formato por fila (v10.4.36)
+Petición de Víctor: si la tarifa del proveedor trae un DALI repetido, cada fila sale con su propio formato y su propia casilla (antes compartían la casilla y salía el mismo formato en las dos). Se pone el código SAP en la fila que se quiere conservar y las filas de ese DALI que quedan sin código se quitan de la tarifa; si no se pone en ninguna, no se quita ninguna. Manual regenerado. Probado: pruebas nuevas de punta a punta con una tarifa inventada (fallan sin el cambio) y las 493 de la Consola. Sin probar: en Windows con la tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/82
+
+---
+
+## 2026-12-03 20:30 — [Control Pedidos / Infra] Scripts del PC de Central en el repositorio, con la copia diaria corregida (v12.34.50)
+
+**Petición de Víctor (3 dic 2026):** «guárdalos en el repositorio».
+
+- **Origen confirmado del «solo lectura» de las 17:10:** `backup_pedidos.py` (copia diaria del PC de Central, 17:00) se conectaba con `set_session(readonly=True, autocommit=True)`. Eso deja **toda la conexión** en solo lectura y, por el puerto 6543 de Supabase (conexiones compartidas), se contagiaba a Control Pedidos.
+- **Nueva carpeta `scripts_pc/`** (copia de referencia de lo que se ejecuta en el PC, con su README):
+  - `backup_pedidos.py` corregido: el solo lectura es de la propia transacción (`BEGIN READ ONLY`) y no deja nada en la conexión; si falla una tabla, sigue con las demás.
+  - `backup_pedidos.bat` y `restore_agent.bat` **sin la contraseña** y por el puerto **5432** (conexión propia mientras dura el script).
+  - `restore_agent.py` revisado (no contamina conexiones) e instrucciones de la copia (`INSTRUCCIONES_BACKUP.md`).
+- **Pruebas:** nueva `tests/test_scripts_pc.py` (23 comprobaciones, sin BD): sin contraseñas, puerto 5432 y sin solo lectura de toda la conexión; detecta la versión antigua. Comprobado con Postgres local que la línea antigua deja el ajuste en la conexión y la nueva no.
+- **Pendiente en el PC de Central:**
+  1. Sustituir `backup_pedidos.py`.
+  2. Cambiar `:6543/` por `:5432/` en los dos `.bat`.
+  3. Cambiar la contraseña de la base (se compartió en una conversación).
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/153
+
+## 2026-12-03 18:30 — [Control Pedidos / Infra] Conexiones en solo lectura: protección, limpieza de los avisos del Organizador y errores con detalle (v12.34.48)
+
+**Petición de Víctor (3 dic 2026):** al guardar un proveedor salía «Error inesperado (ref. 6493d1)».
+
+- **Causa (probable, pendiente de confirmar con el script):** desde las 17:10 fallaba todo lo que escribía en Control Pedidos («cannot execute UPDATE in a read-only transaction»), pero la base admitía escrituras (`SHOW default_transaction_read_only` = off; 195 MB de 500). Coincide con la copia diaria de las 17:00 del PC de Central (`backup_pedidos.py`): si un programa deja su conexión compartida de Supabase en solo lectura, la siguiente petición que la recibe no puede escribir. Ya pasó el 12 nov y en v12.32.03.
+- **Protección:** si una escritura llega a una conexión en solo lectura por un ajuste de sesión, se repara, se repite y esa conexión no se reutiliza. Si es la base entera la que está en solo lectura (p. ej. disco lleno), no se toca.
+- **Corregido:** tras un fallo de escritura, la lectura de los avisos del Organizador ya no falla («current transaction is aborted»); y el registro de un error no capturado lleva el detalle (antes salía vacío).
+- **Añadido:** limpieza diaria (04:10) de los avisos del Organizador **ya leídos de hace más de 7 días**, por tandas (`bridge_notificaciones`, 65 MB, no se limpiaba nunca).
+- ⚠️ **Borra datos en producción:** la primera noche, los avisos leídos acumulados (hasta 100.000; si hay más, las noches siguientes). Se puede repetir sin problema.
+- **Pruebas:** `tests/test_avisos_organizador.py` (13 comprobaciones) y las de siempre con base local, bien. `test_hotel_pruebas` falla 2 comprobaciones igual que en `main` (fallo anterior, aparte). Queda revisar `backup_pedidos.py` en el PC de Central.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/152
+
+## 2026-12-03 16:30 — [Catálogo Asignaciones] La Consola junta las equivalencias de su Excel con las de la web (v1.20.89, Consola v10.4.38)
 
 - Petición de Víctor: la Consola no borra la columna «Conversión DALI - SAP» (la conserva de su Excel al regenerar), pero «como regenera el Excel catálogo completo en cualquier PC cuando se instala la Consola, esta última columna también la debería actualizar, complementando la info existente en la web con la del Excel y al contrario».
 - En cada envío a la web, la Consola baja a su Excel las equivalencias de la web y sube las que solo tiene el Excel. Si un artículo tiene un valor distinto en cada lado, manda la web (decisión de Víctor); la web solo rellena las vacías. Un vacío no borra nada.
@@ -68,6 +110,11 @@
 - La Consola no borra esa columna al regenerar el catálogo completo: la conserva del archivo anterior.
 - Manual de administración regenerado (datos inventados). 126 pruebas del backend y 35 del frontend; probado en Chromium con el modo demo.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/34
+
+---
+
+## 2026-12-03 15:15 — [Consola Registro Info] Calendario para las fechas del RINFO exprés (v10.4.32)
+Petición de Víctor: en el RINFO exprés, las fechas «Desde» y «hasta» se eligen con un calendario, con el botón 📅 o pulsando en la casilla. Se puede seguir escribiéndolas a mano o usar los atajos. Manual regenerado. Probado: pruebas nuevas (fallan sin el cambio) y las 485 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/81
 
 ---
 

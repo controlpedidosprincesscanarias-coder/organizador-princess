@@ -58,14 +58,13 @@
 - **Origen confirmado del «solo lectura» de las 17:10:** `backup_pedidos.py` (copia diaria del PC de Central, 17:00) se conectaba con `set_session(readonly=True, autocommit=True)`. Eso deja **toda la conexión** en solo lectura y, por el puerto 6543 de Supabase (conexiones compartidas), se contagiaba a Control Pedidos.
 - **Nueva carpeta `scripts_pc/`** (copia de referencia de lo que se ejecuta en el PC, con su README):
   - `backup_pedidos.py` corregido: el solo lectura es de la propia transacción (`BEGIN READ ONLY`) y no deja nada en la conexión; si falla una tabla, sigue con las demás.
-  - `restore_agent.bat` **sin la contraseña** y por el puerto **5432** (conexión propia mientras dura el script).
-  - `backup_pedidos.bat` y `restore_agent.py` siguen solo en el PC.
-- **Pruebas:** nueva `tests/test_scripts_pc.py` (12 comprobaciones, sin BD): sin contraseñas, puerto 5432 y sin solo lectura de toda la conexión; detecta la versión antigua. Comprobado con Postgres local que la línea antigua deja el ajuste en la conexión y la nueva no.
+  - `backup_pedidos.bat` y `restore_agent.bat` **sin la contraseña** y por el puerto **5432** (conexión propia mientras dura el script).
+  - `restore_agent.py` revisado (no contamina conexiones) e instrucciones de la copia (`INSTRUCCIONES_BACKUP.md`).
+- **Pruebas:** nueva `tests/test_scripts_pc.py` (23 comprobaciones, sin BD): sin contraseñas, puerto 5432 y sin solo lectura de toda la conexión; detecta la versión antigua. Comprobado con Postgres local que la línea antigua deja el ajuste en la conexión y la nueva no.
 - **Pendiente en el PC de Central:**
   1. Sustituir `backup_pedidos.py`.
   2. Cambiar `:6543/` por `:5432/` en los dos `.bat`.
-  3. Revisar `restore_agent.py`.
-  4. Cambiar la contraseña de la base (se compartió en una conversación).
+  3. Cambiar la contraseña de la base (se compartió en una conversación).
 - PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/153
 
 ## 2026-12-03 18:30 — [Control Pedidos / Infra] Conexiones en solo lectura: protección, limpieza de los avisos del Organizador y errores con detalle (v12.34.48)

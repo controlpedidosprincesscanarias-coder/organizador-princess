@@ -1,18 +1,25 @@
-✨ Organizador Princess v4.18.82
+✨ Organizador Princess v4.18.84
 ================================================================
+
+🌙 CIERRE AUTOMÁTICO A LAS 22:00
+
+• Cada día a las 22:00 el Organizador guarda tu agenda y se
+  cierra solo.
+• Antes deja en pantalla, por encima de todo, el aviso «Fin de
+  la jornada: reinicia el equipo», que explica por qué conviene
+  reiniciar el PC antes de irte: libera la memoria, aplica las
+  actualizaciones de Windows y mañana empieza con las conexiones
+  limpias.
+• «Reiniciar ahora» reinicia Windows en 1 minuto y «Entendido»
+  cierra el aviso.
+• Si lo abres después de las 22:00, sigue abierto hasta las
+  22:00 del día siguiente.
 
 🔄 ACTUALIZAR SIN ERRORES
 
-• Al pulsar «Actualizar ahora» podía salir un aviso de que no se
-  podía borrar la versión anterior: Windows aún no la había
-  soltado cuando el instalador iba a copiar la nueva.
-• Ahora el instalador comprueba justo antes de copiar que la
-  versión anterior está cerrada, la vuelve a cerrar si hace falta
-  y, si aun así sigue ocupada, la aparta para poner la nueva en
-  su sitio. Tus datos no se tocan.
-• Además, a partir de la próxima actualización el Organizador se
-  cierra solo, guardando la agenda, en cuanto empieza a instalarse
-  la versión nueva.
+• Ya no sale que no se puede borrar la versión anterior al pulsar
+  «Actualizar ahora»: el instalador comprueba justo antes de
+  copiar que está cerrada y, si hace falta, la aparta.
 
 ================================================================
 La idea y el desarrollo de la aplicación Organizador Princess son de

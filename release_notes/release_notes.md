@@ -1,3 +1,22 @@
+# ✨ Organizador Princess v4.18.84
+
+## 🌙 Cierre automático a las 22:00 con aviso para reiniciar el equipo
+
+Petición de Víctor (3 dic 2026): «que el Organizador de escritorio se cierre solo todos los días a las 22:00, pero que primero lance un mensaje bonito que quede en la pantalla sobre cualquier otra aplicación indicando que debería reiniciar el equipo».
+
+- **A las 22:00** el Organizador guarda tu agenda y se cierra solo, como al pulsar la ✕.
+- **Antes**, deja en pantalla el aviso **«Fin de la jornada: reinicia el equipo»**. Queda por encima de cualquier otra ventana y sigue ahí aunque el Organizador ya esté cerrado. Explica por qué conviene reiniciar, con motivos reales:
+  - libera la memoria y los recursos acumulados durante el día;
+  - aplica las actualizaciones de Windows y del antivirus que esperan un reinicio;
+  - cierra las conexiones y sesiones abiertas;
+  - al volver a abrirse, el Organizador busca versión nueva, sincroniza la agenda y se conecta otra vez al chat y a los avisos de pedidos.
+- **Botones:** «🔄 Reiniciar ahora» pregunta y reinicia Windows en 1 minuto (Windows avisa; guarda antes lo que tengas abierto). «Entendido» cierra el aviso.
+- **Solo si estaba abierto a esa hora:** si lo abres después de las 22:00, sigue abierto hasta las 22:00 del día siguiente. Si el PC estaba en suspensión y se despierta antes de las 0:00, se cierra al despertar; si se despierta más tarde (por la mañana), no.
+- **Para un equipo concreto:** en `config.json` se puede desactivar (`"cierre_diario": {"activo": false}`) o cambiar la hora (`"cierre_diario": {"hora": "21:30"}`).
+- Funciona igual en la versión instalada y en la portátil.
+
+---
+
 # ✨ Organizador Princess v4.18.82
 
 ## 🔄 «Actualizar ahora» sin el aviso de «no se puede borrar»

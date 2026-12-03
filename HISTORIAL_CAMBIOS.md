@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-03 10:00 — [Organizador] «Actualizar ahora» sin el aviso de «no se puede borrar» el anterior (v4.18.82)
+
+**Petición de Víctor (3 dic 2026):** al instalar la versión nueva con «Actualizar ahora» salía que no se podía borrar la anterior.
+
+- **Causa:** el instalador cerraba el Organizador al empezar, pero no comprobaba que Windows hubiera soltado `OrganizadorPrincess.exe` cuando iba a copiar el nuevo (antivirus revisándolo, otra sesión de Windows con el Organizador abierto o un cierre lento).
+- **Instalador (`.iss`, se nota ya en esta actualización):** justo antes de copiar (`PrepareToInstall`) comprueba si el programa anterior sigue en uso y lo vuelve a cerrar, hasta ~12 s. Si Windows no lo suelta, lo aparta como `OrganizadorPrincess.exe.anterior1` (un programa abierto se puede renombrar, no borrar) y la versión nueva se copia en su sitio. Lo apartado se borra al terminar o en la siguiente instalación.
+- **Organizador (`update_service.py`, se nota a partir de la actualización siguiente):** con el instalador ya lanzado, se cierra solo como con la ✕ (guarda la agenda) en vez de esperar a que lo cierren a la fuerza.
+- **Lo demás no cambia:** ni los datos, ni la configuración, ni la copia portátil.
+- **Pruebas:** `test_actualizacion.py` (34 comprobaciones, 8 nuevas) y el resto de pruebas del Organizador, todas bien. Queda probar en Windows: compilar el instalador (Inno Setup solo funciona allí) y actualizar con «Actualizar ahora».
+- PR: https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/136
+
 ## 2026-12-02 22:00 — [Consola Registro Info] La barra se pone en marcha al empezar la Acción 2 (v10.4.26)
 Petición de Víctor: después de la guía de los listados de SAP, la Acción 2 empezaba con la barra todavía en verde mientras traía lo cambiado en Catálogo Asignaciones, y parecía trabada. Ahora la barra se pone en amarillo y en marcha antes de empezar, como la Acción 3. Probado: la prueba nueva (falla sin el cambio) y las 476 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/77
 

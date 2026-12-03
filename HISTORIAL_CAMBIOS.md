@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-03 16:30 — [Catálogo Asignaciones] La Consola junta las equivalencias de su Excel con las de la web (v1.20.89, Consola v10.4.32)
+
+- Petición de Víctor: la Consola no borra la columna «Conversión DALI - SAP» (la conserva de su Excel al regenerar), pero «como regenera el Excel catálogo completo en cualquier PC cuando se instala la Consola, esta última columna también la debería actualizar, complementando la info existente en la web con la del Excel y al contrario».
+- En cada envío a la web, la Consola baja a su Excel las equivalencias de la web y sube las que solo tiene el Excel. Si un artículo tiene un valor distinto en cada lado, manda la web (decisión de Víctor); la web solo rellena las vacías. Un vacío no borra nada.
+- Web: dos rutas nuevas para la Consola (`GET /admin/catalogo/equivalencias` y `POST /admin/catalogo/equivalencias/completar`). Consola: `app/comun/equivalencias_web.py`.
+- Probado con pruebas automáticas (129 del backend, 491 de la Consola). Queda: probarlo en Windows con la web real y regenerar el PDF del manual de la Consola (el texto ya está cambiado).
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/35 y https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/80
+
+---
+
 ## 2026-12-03 15:45 — [Catálogo Asignaciones] «Pegar equivalencias» desde cualquier PC (v1.20.88)
 
 - Petición de Víctor: poder copiar la columna «Conversión DALI - SAP» entera y actualizarla desde cualquier PC, sin depender del de la oficina; «si pego siempre empezaría por el código 1 y terminaría en el último sin saltos; si se pegan menos valores que códigos existentes, daría error».

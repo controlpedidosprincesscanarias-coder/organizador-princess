@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-03 20:17 — [Control Pedidos] Prueba del hotel de pruebas al día con los datos de prueba del proveedor (v12.34.52)
+
+**Petición de Víctor (3 dic 2026):** `tests/test_hotel_pruebas.py` fallaba en `main` con 2 de 21 comprobaciones: el correo al proveedor y la propuesta de alertas de un pedido del hotel GC iban a `ana@proveedor.invalid, proveedor.real@example.com` en vez de solo al proveedor «real».
+
+- **Causa:** la prueba había quedado desfasada; la aplicación funciona bien. Desde v12.34.46 los datos de prueba comunes (`sembrar_e2e`) dan a «Proveedor Prueba» un contacto principal propio («Ana Contacto», para el botón derecho de la ficha). Como **todos** los contactos principales reciben el correo como «Para:» (`_get_proveedor_emails_principales`, comportamiento de siempre), al añadir la prueba su contacto «Real» salían los dos. No intervienen `_redirigir_correo_pruebas` ni los contactos por hotel.
+- **Corregido (solo la prueba):** antes de crear su contacto «Real», quita la marca de principal a los contactos sembrados del proveedor.
+- **Pruebas** (Postgres local): `test_hotel_pruebas` 21 de 21, `test_flujo` 85, `huella_app` y `huella_bd` idénticas.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/154
+
 ## 2026-12-03 20:45 — [Consola Registro Info] «Códigos SAP faltantes» con DALI repetidos: una casilla y un formato por fila (v10.4.36)
 Petición de Víctor: si la tarifa del proveedor trae un DALI repetido, cada fila sale con su propio formato y su propia casilla (antes compartían la casilla y salía el mismo formato en las dos). Se pone el código SAP en la fila que se quiere conservar y las filas de ese DALI que quedan sin código se quitan de la tarifa; si no se pone en ninguna, no se quita ninguna. Manual regenerado. Probado: pruebas nuevas de punta a punta con una tarifa inventada (fallan sin el cambio) y las 493 de la Consola. Sin probar: en Windows con la tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/82
 

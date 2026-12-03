@@ -5,7 +5,7 @@
 ; ================================================================
 
 #define MyAppName    "Organizador Princess"
-#define MyAppVersion "4.18.80"
+#define MyAppVersion "4.18.82"
 #define MyAppExe     "OrganizadorPrincess.exe"
 #define MyAppID      "OrganizadorPrincess"
 #define MyAssets     SourcePath + "assets"
@@ -90,6 +90,14 @@ ConfirmUninstall=¿Confirmas que deseas desinstalar {#MyAppName}?
 
 ButtonInstall=Instalar
 ButtonFinish=Finalizar
+
+; ----------------------------------------------------------------
+;  (v4.18.82) Restos de una actualización anterior: el programa viejo que PrepareToInstall tuvo que
+;  apartar porque Windows no lo soltaba («.anterior1», «.anterior2»…). Si sigue en uso no se puede
+;  borrar y se queda para la próxima vez, sin dar error.
+; ----------------------------------------------------------------
+[InstallDelete]
+Type: files; Name: "{app}\{#MyAppExe}.anterior*"
 
 ; ----------------------------------------------------------------
 ;  Archivos
@@ -189,6 +197,66 @@ begin
   Exec('taskkill.exe', '/F /IM OrganizadorPrincess.exe', '', SW_HIDE,
        ewWaitUntilTerminated, ResultCode);
   Sleep(2000);
+end;
+
+{ ── (v4.18.82) Que el programa anterior esté libre justo antes de copiar el nuevo ────────────────── }
+{ Con «Actualizar ahora» salía «no se puede borrar» el OrganizadorPrincess.exe anterior: se cerraba al
+  empezar (InitializeSetup), pero al copiar los archivos Windows aún no lo había soltado (el antivirus
+  revisándolo, otra sesión de Windows con el Organizador abierto o un cierre lento). Ahora, justo antes
+  de copiar: se comprueba si sigue en uso, se vuelve a cerrar hasta ~12 s y, si aun así no lo suelta,
+  se aparta con otro nombre (Windows deja RENOMBRAR un programa abierto aunque no deje borrarlo) para
+  que la versión nueva se copie en su sitio. }
+function ExeEnUso(const Ruta: String): Boolean;
+var
+  F: TFileStream;
+begin
+  Result := False;
+  if not FileExists(Ruta) then
+    Exit;
+  try
+    { Un .exe que se está ejecutando no se puede abrir para escribir }
+    F := TFileStream.Create(Ruta, fmOpenReadWrite or fmShareExclusive);
+    F.Free;
+  except
+    Result := True;
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Exe, Apartado: String;
+  Intento, ResultCode: Integer;
+begin
+  Result := '';
+  Exe := ExpandConstant('{app}\{#MyAppExe}');
+  for Intento := 1 to 8 do
+  begin
+    if not ExeEnUso(Exe) then
+      Exit;
+    Log('El programa anterior sigue en uso (intento ' + IntToStr(Intento) + '): se vuelve a cerrar');
+    Exec('taskkill.exe', '/F /IM OrganizadorPrincess.exe', '', SW_HIDE,
+         ewWaitUntilTerminated, ResultCode);
+    Sleep(1500);
+  end;
+  Intento := 0;
+  repeat
+    Intento := Intento + 1;
+    Apartado := Exe + '.anterior' + IntToStr(Intento);
+  until (not FileExists(Apartado)) or DeleteFile(Apartado) or (Intento >= 20);
+  if RenameFile(Exe, Apartado) then
+    Log('Programa anterior apartado como ' + Apartado + ' (se borra al terminar o en la próxima instalación)')
+  else
+    Log('No se pudo apartar el programa anterior: se intenta instalar igualmente');
+end;
+
+{ Al terminar, borrar lo apartado (si el proceso viejo ya lo soltó; si no, en la próxima instalación) }
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  i: Integer;
+begin
+  if CurStep = ssPostInstall then
+    for i := 1 to 20 do
+      DeleteFile(ExpandConstant('{app}\{#MyAppExe}.anterior' + IntToStr(i)));
 end;
 
 { Genera un identificador único combinando nombre de equipo + usuario }

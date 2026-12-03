@@ -145,5 +145,49 @@ ok("en la primera vez se aplica «Solo actualizar versión» (nunca «desde cero
    and "_aplicar_instalacion_desde_cero" not in _main[_i:_i + 400]
    and _i < _main.index("if _nueva_version_detectada:\n    def _dialogo_nueva_version"))
 
+# (v4.18.82) «No se puede borrar» el programa anterior al instalar con «Actualizar ahora»
+_i_prep = iss.find("function PrepareToInstall(")
+_prep = iss[_i_prep:iss.find("\nend;", _i_prep)] if _i_prep >= 0 else ""
+ok("el instalador comprueba justo antes de copiar que el programa anterior está libre (PrepareToInstall)",
+   "ExeEnUso(Exe)" in _prep and "taskkill.exe" in _prep and "/F /IM OrganizadorPrincess.exe" in _prep, _prep[:200])
+ok("si Windows no lo suelta, lo aparta con otro nombre en vez de fallar",
+   "RenameFile(Exe, Apartado)" in _prep and "'.anterior'" in _prep)
+ok("«en uso» se mira abriéndolo para escribir en exclusiva (un .exe abierto no se deja)",
+   "fmOpenReadWrite or fmShareExclusive" in iss)
+ok("lo apartado se borra al terminar y en la próxima instalación",
+   "ssPostInstall" in iss and "[InstallDelete]" in iss and '{app}\\{#MyAppExe}.anterior*' in iss)
+ok("el .iss sigue cerrando también al empezar (InitializeSetup)", "KillOrganizador();" in iss)
+
+
+class _RaizFalsa:
+    def __init__(self, con_cierre=True):
+        self.esperas, self.llamadas, self.destruida = [], [], False
+        self._orden = "123_on_close_app" if con_cierre else ""
+        self.tk = mock.MagicMock()
+        self.tk.call.side_effect = lambda *a: self.llamadas.append(a)
+
+    def protocol(self, nombre):
+        return self._orden if nombre == "WM_DELETE_WINDOW" else ""
+
+    def after(self, ms, f):
+        self.esperas.append(ms)
+        f()
+
+    def destroy(self):
+        self.destruida = True
+
+
+_r = _RaizFalsa()
+us._cerrar_para_instalar(_r)
+ok("tras lanzar el instalador, el Organizador se cierra solo como con la ✕ (guarda la agenda)",
+   _r.llamadas == [("123_on_close_app",)] and not _r.destruida and _r.esperas == [1500], (_r.llamadas, _r.esperas))
+_r = _RaizFalsa(con_cierre=False)
+us._cerrar_para_instalar(_r)
+ok("sin manejador de cierre, se cierra la ventana igualmente", _r.destruida)
+_us_src = open(os.path.join(RAIZ, "app", "services", "update_service.py"), encoding="utf-8").read()
+ok("«Actualizar ahora» y «Instalar» de nuevo se cierran solo si el instalador se lanzó",
+   _us_src.count("else:\n                            _cerrar_para_instalar(app_root)") == 1
+   and _us_src.count("else:\n                                _cerrar_para_instalar(app_root)") == 1)
+
 print(f"\n{'Todas las comprobaciones OK.' if not fallos else str(len(fallos)) + ' fallo(s)'}")
 sys.exit(1 if fallos else 0)

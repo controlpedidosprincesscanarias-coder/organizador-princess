@@ -681,6 +681,8 @@ def _check_update_github(app_root, _es_reintento_gracia: bool = False):
                         error = _instalar_ya(dest_path, tag_remoto)
                         if error:
                             _ofrecer_manual(f"⚠  {error}")
+                        else:
+                            _cerrar_para_instalar(app_root)
 
                     def _ofrecer_manual(texto):
                         """Si no se puede instalar sola (permiso de Windows denegado…), queda como
@@ -699,6 +701,8 @@ def _check_update_github(app_root, _es_reintento_gracia: bool = False):
                             error = _instalar_ya(dest_path, tag_remoto)
                             if error:
                                 lbl_prog.configure(text=f"⚠  {error}\nInstalador guardado en:\n{dest_path}")
+                            else:
+                                _cerrar_para_instalar(app_root)
 
                         btn_instalar.configure(text="🔁  Instalar", state="normal", command=_reintentar)
                         btn_despues.configure(text="📂  Abrir carpeta", state="normal", command=_abrir_carpeta)
@@ -889,6 +893,33 @@ def _instalar_ya(ruta_instalador, version):
         return f"No se pudo abrir el instalador: {e}"
     except Exception as e:  # noqa: BLE001
         return f"No se pudo abrir el instalador: {e}"
+
+
+def _cerrar_para_instalar(app_root, espera_ms=1500):
+    """(v4.18.82) Con el instalador ya lanzado, el Organizador se cierra solo como al pulsar la ✕
+    (guarda la agenda, para la conexión con Control de Pedidos y libera la instancia).
+
+    Antes se quedaba abierto hasta que el instalador lo cerraba (taskkill, y a los 4 s a la fuerza), y a
+    veces Windows aún no había soltado OrganizadorPrincess.exe al copiar la versión nueva: «no se puede
+    borrar» el anterior (petición de Víctor, 3 dic 2026). El instalador también lo comprueba ahora justo
+    antes de copiar (PrepareToInstall del .iss). Esta parte la ejecuta la versión INSTALADA: se nota a
+    partir de la actualización siguiente a la que la trae."""
+    def _cerrar():
+        try:
+            orden = app_root.protocol("WM_DELETE_WINDOW")
+            if orden:
+                app_root.tk.call(orden)
+            else:
+                app_root.destroy()
+        except Exception:  # noqa: BLE001
+            try:
+                app_root.destroy()
+            except Exception:  # noqa: BLE001
+                pass
+    try:
+        app_root.after(espera_ms, _cerrar)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def actualizacion_automatica_aplicada(version_anterior):

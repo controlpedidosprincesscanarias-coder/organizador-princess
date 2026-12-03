@@ -1,19 +1,18 @@
-✨ Organizador Princess v4.18.80
+✨ Organizador Princess v4.18.82
 ================================================================
 
-🔒 CHAT MÁS SEGURO
+🔄 ACTUALIZAR SIN ERRORES
 
-• Los archivos que llegan por el chat se guardan con la marca
-  «descargado de Internet», como hacen los navegadores.
-  Word, Excel y PowerPoint los abren en «Vista protegida» y no
-  ejecutan macros sin preguntar. Si confías en quien lo envió,
-  pulsa «Habilitar edición».
-
-🎬 VÍDEOS
-
-• Los vídeos enviados como archivo se abren ya con el
-  reproductor de Windows al pulsarlos (antes solo se enseñaban
-  en la carpeta Descargas).
+• Al pulsar «Actualizar ahora» podía salir un aviso de que no se
+  podía borrar la versión anterior: Windows aún no la había
+  soltado cuando el instalador iba a copiar la nueva.
+• Ahora el instalador comprueba justo antes de copiar que la
+  versión anterior está cerrada, la vuelve a cerrar si hace falta
+  y, si aun así sigue ocupada, la aparta para poner la nueva en
+  su sitio. Tus datos no se tocan.
+• Además, a partir de la próxima actualización el Organizador se
+  cierra solo, guardando la agenda, en cuanto empieza a instalarse
+  la versión nueva.
 
 ================================================================
 La idea y el desarrollo de la aplicación Organizador Princess son de

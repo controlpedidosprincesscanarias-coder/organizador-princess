@@ -1,3 +1,16 @@
+# ✨ Organizador Princess v4.18.82
+
+## 🔄 «Actualizar ahora» sin el aviso de «no se puede borrar»
+
+Petición de Víctor (3 dic 2026): al instalar la versión nueva con «Actualizar ahora» salía que no se podía borrar la anterior.
+
+- **Por qué pasaba:** el instalador cerraba el Organizador al empezar, pero no comprobaba que Windows hubiera soltado el programa anterior cuando iba a copiar el nuevo. Si seguía ocupado (el antivirus revisándolo, otra sesión de Windows con el Organizador abierto o un cierre lento), no se podía sustituir.
+- **En el instalador** (se nota ya en esta actualización): justo antes de copiar, comprueba si el programa anterior sigue en uso y lo vuelve a cerrar, hasta unos 12 segundos. Si aun así Windows no lo suelta, lo aparta con otro nombre (`OrganizadorPrincess.exe.anterior1`), porque Windows deja renombrar un programa abierto aunque no deje borrarlo, y la versión nueva se copia en su sitio. Lo apartado se borra al terminar o en la siguiente instalación.
+- **En el Organizador** (se nota a partir de la actualización siguiente, porque «Actualizar ahora» lo ejecuta la versión que ya estaba instalada): en cuanto el instalador arranca, el Organizador se cierra solo como al pulsar la ✕, guardando la agenda, en vez de esperar a que el instalador lo cierre a la fuerza.
+- No cambia nada de tus datos, la configuración ni la copia portátil.
+
+---
+
 # ✨ Organizador Princess v4.18.80
 
 ## 🔒 Chat más seguro

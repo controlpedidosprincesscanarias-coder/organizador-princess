@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-03 11:45 — [Consola Registro Info] Las líneas con precio 0 de origen no pasan a la TARIFA final (v10.4.30)
+Petición de Víctor: si la tarifa del proveedor trae una línea con precio 0, ya no pasa a la TARIFA final; la consola las lista en naranja. Las que quedan a 0 por un descuento se mantienen, en rojo como siempre, y un precio vacío no se toca. Manual regenerado. Probado: pruebas de punta a punta con una tarifa inventada (fallan sin el cambio) y las 483 de la Consola. Sin probar: en Windows con una tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/79
+
+---
+
 ## 2026-12-03 11:30 — [Catálogo Asignaciones] «Asignaciones locales» carga mucho más rápido (v1.20.86)
 
 - Aviso de Víctor: «¿Es normal que tarde mucho esta opción en aparecer la info?» (la pantalla se quedaba en «Cargando…»).

@@ -51,7 +51,7 @@
 
 ---
 
-## 2026-12-03 09:59 — [Consola Registro Info] La Consola no se oculta al terminar un RINFO (v10.4.28)
+## 2026-12-03 11:15 — [Consola Registro Info] La Consola no se oculta al terminar un RINFO (v10.4.28)
 Petición de Víctor: al terminar un RINFO, por cualquier camino, la ventana de la Consola se minimizaba. Desde «Purchasing encontrado» el RINFO ocultaba la propia ventana principal al acabar (también al cancelar o fallar). Ahora la Consola sigue como estaba y la ventana de finalización sale encima de ella; si la Consola estaba minimizada, vuelve a verse. Probado: pruebas nuevas (fallan sin el cambio) y las 480 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/78
 
 ---

@@ -1,6 +1,18 @@
 import os
 import sys
 import logging
+
+# ── (v4.18.84) Aviso «Fin de la jornada: reinicia el equipo» ─────────────────────────────────────────────
+# A las 22:00 el Organizador se abre a sí mismo con «--aviso-reinicio» (services/cierre_diario.py) y se cierra:
+# esta copia SOLO enseña el aviso y termina. Va antes de todo lo demás (instancia única, configuración, agenda,
+# conexiones) para no tocar nada de la que se acaba de cerrar ni de una nueva que se abra.
+if "--aviso-reinicio" in sys.argv[1:]:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "app"))
+    from services import cierre_diario as _cd_aviso
+    from ui.aviso_reinicio import mostrar as _mostrar_aviso_reinicio
+    _mostrar_aviso_reinicio(_cd_aviso.hora_del_aviso())
+    sys.exit(0)
+
 import threading
 from datetime import datetime
 import ttkbootstrap as ttk
@@ -103,7 +115,7 @@ NOMBRE_USUARIO_ACTUAL = get_nombre_usuario()
 
 GOLD  = "#C9A84C"
 LIGHT = "#D8E8F0"
-APP_VERSION  = "v4.18.82"   # ← actualizar en cada release (debe coincidir con el tag del release en GitHub)
+APP_VERSION  = "v4.18.84"   # ← actualizar en cada release (debe coincidir con el tag del release en GitHub)
 GITHUB_REPO  = "controlpedidosprincesscanarias-coder/organizador-princess"  # repo de releases
 _update_mod.APP_VERSION = APP_VERSION  # propagar a services/update_service.py
 _update_mod.GITHUB_REPO = GITHUB_REPO
@@ -1183,6 +1195,27 @@ app.after(700, poll_chat)
 # Comprobar actualizaciones en GitHub Releases (hilo daemon, no bloquea)
 # Se lanza con retardo para que la ventana principal esté visible primero.
 app.after(3000, lambda: _lanzar_check_update(app))
+
+# ── (v4.18.84) Cierre diario a las 22:00 con el aviso para reiniciar el equipo ────────────────────────────
+# Petición de Víctor (3 dic 2026). Solo si estaba abierto a esa hora; abierto después, sigue hasta el día
+# siguiente. Se desactiva o cambia la hora en config.json → «cierre_diario». Ver services/cierre_diario.py.
+from services import cierre_diario as _cierre_diario
+_cd_activo, _cd_hora = _cierre_diario.ajustes(config)
+if _cd_activo:
+    _cd_vigilante = _cierre_diario.Vigilante(datetime.now(), _cd_hora)
+
+    def _vigilar_cierre_diario():
+        try:
+            if _cd_vigilante.revisar(datetime.now()):
+                logging.getLogger("cierre_diario").info("Cierre diario de las %s", _cierre_diario.texto_hora(_cd_hora))
+                _cierre_diario.lanzar_aviso(_cierre_diario.texto_hora(_cd_hora))
+                app.after(800, _on_close_app)       # como la ✕: guarda la agenda y se cierra
+                return
+        except Exception:  # noqa: BLE001
+            logging.getLogger("cierre_diario").exception("Fallo vigilando el cierre diario")
+        app.after(_cierre_diario.INTERVALO_MS, _vigilar_cierre_diario)
+
+    app.after(_cierre_diario.INTERVALO_MS, _vigilar_cierre_diario)
 
 # ── CIERRE AUTOMÁTICO A LAS 17:00 (DESACTIVADO 2026-07-20) ──────────────────
 # Se desactiva a petición: no había ningún conflicto real que lo justificara

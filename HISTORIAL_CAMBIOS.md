@@ -51,7 +51,7 @@
 
 ---
 
-## 2026-12-03 10:45 — [Catálogo Asignaciones] «Asignaciones locales» carga mucho más rápido (v1.20.86)
+## 2026-12-03 11:30 — [Catálogo Asignaciones] «Asignaciones locales» carga mucho más rápido (v1.20.86)
 
 - Aviso de Víctor: «¿Es normal que tarde mucho esta opción en aparecer la info?» (la pantalla se quedaba en «Cargando…»).
 - Causa: las asignaciones se pedían a la base de datos de 1.000 en 1.000 una detrás de otra, tras esperar a la limpieza de caducadas, y la tabla pintaba todas las filas de golpe.

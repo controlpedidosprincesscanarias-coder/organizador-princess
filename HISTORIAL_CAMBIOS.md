@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-03 15:00 — [Catálogo Asignaciones] Equivalencias automáticas al guardar el Excel de la carpeta de red (v1.20.87)
+
+- Petición de Víctor: «¿Podría ser que la última columna del catálogo completo se mantenga también siempre actualizada? Es decir, que cuando hago cambios manuales en el Excel, estos se suban a la web… sin tener que ir a Administración → Importar Excel».
+- El agente del PC de la oficina mira cada minuto el `catalogo-dali-completo.xlsx` de la carpeta de red. Cuando se guarda un cambio, en uno o dos minutos sube el archivo y la web actualiza solo la columna «Conversión DALI - SAP» (como «Solo EQUIVALENCIAS»). La primera vez solo apunta cómo está el archivo, y lo que escribe el propio agente no se vuelve a subir.
+- «Importar Excel» lo explica y dice cuándo fue la última subida automática. Se apaga en Render con `EQUIVALENCIAS_AUTO=0`.
+- Manual de administración regenerado (datos inventados).
+- Para que funcione hay que copiar el `importar_excel_agente.py` nuevo en el PC de la oficina. Sin migraciones.
+- Probado con pruebas automáticas (118 del backend, 7 del agente, 35 del frontend); queda por probar con la carpeta de red real.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/33
+
+---
+
 ## 2026-12-03 11:45 — [Consola Registro Info] Las líneas con precio 0 de origen no pasan a la TARIFA final (v10.4.30)
 Petición de Víctor: si la tarifa del proveedor trae una línea con precio 0, ya no pasa a la TARIFA final; la consola las lista en naranja. Las que quedan a 0 por un descuento se mantienen, en rojo como siempre, y un precio vacío no se toca. Manual regenerado. Probado: pruebas de punta a punta con una tarifa inventada (fallan sin el cambio) y las 483 de la Consola. Sin probar: en Windows con una tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/79
 

@@ -51,15 +51,16 @@
 
 ---
 
-## 2026-12-03 18:30 — [Control Pedidos / Infra] Base de Supabase en solo lectura: limpieza de los avisos del Organizador y sin bloqueos (v12.34.48)
+## 2026-12-03 18:30 — [Control Pedidos / Infra] Conexiones en solo lectura: protección, limpieza de los avisos del Organizador y errores con detalle (v12.34.48)
 
 **Petición de Víctor (3 dic 2026):** al guardar un proveedor salía «Error inesperado (ref. 6493d1)».
 
-- **Causa:** desde las 17:10 Supabase tenía la base de Control Pedidos en **solo lectura**, porque el disco estaba casi lleno: 171 MB de datos más 320 MB de registro de cambios interno (WAL), cerca de los 500 MB del plan gratuito. No se podía guardar nada en Control Pedidos y fallaban también las anotaciones de los Organizadores. La tabla más grande era `bridge_notificaciones` (65 MB, avisos emergentes del Organizador), que no se limpiaba nunca.
-- **Corregido:** si fallaba la escritura que caduca los avisos de días anteriores, la transacción se quedaba abortada y la lectura de los avisos fallaba también. Ahora se deshace y los Organizadores siguen recibiendo los avisos que se pueden leer.
-- **Añadido:** limpieza diaria (04:10) de los avisos del Organizador **ya leídos de hace más de 7 días**, por tandas de 2.000. Los leídos solo sirven para no repetir un aviso el mismo día; nunca se toca uno sin leer.
-- ⚠️ **Borra datos en producción:** la primera noche quita los avisos leídos acumulados, hasta 100.000; si hay más, sigue las noches siguientes. Se puede repetir sin problema.
-- **Pruebas:** nueva `tests/test_avisos_organizador.py` (9 comprobaciones; la del bloqueo falla sin el arreglo), `huella_app.py` regenerada, y `huella_bd.py`, `test_organizador.py` y `test_agenda_organizador.py` bien. Queda por comprobar que Supabase sale del solo lectura y que la limpieza de la primera noche baja el tamaño.
+- **Causa (probable, pendiente de confirmar con el script):** desde las 17:10 fallaba todo lo que escribía en Control Pedidos («cannot execute UPDATE in a read-only transaction»), pero la base admitía escrituras (`SHOW default_transaction_read_only` = off; 195 MB de 500). Coincide con la copia diaria de las 17:00 del PC de Central (`backup_pedidos.py`): si un programa deja su conexión compartida de Supabase en solo lectura, la siguiente petición que la recibe no puede escribir. Ya pasó el 12 nov y en v12.32.03.
+- **Protección:** si una escritura llega a una conexión en solo lectura por un ajuste de sesión, se repara, se repite y esa conexión no se reutiliza. Si es la base entera la que está en solo lectura (p. ej. disco lleno), no se toca.
+- **Corregido:** tras un fallo de escritura, la lectura de los avisos del Organizador ya no falla («current transaction is aborted»); y el registro de un error no capturado lleva el detalle (antes salía vacío).
+- **Añadido:** limpieza diaria (04:10) de los avisos del Organizador **ya leídos de hace más de 7 días**, por tandas (`bridge_notificaciones`, 65 MB, no se limpiaba nunca).
+- ⚠️ **Borra datos en producción:** la primera noche, los avisos leídos acumulados (hasta 100.000; si hay más, las noches siguientes). Se puede repetir sin problema.
+- **Pruebas:** `tests/test_avisos_organizador.py` (13 comprobaciones) y las de siempre con base local, bien. `test_hotel_pruebas` falla 2 comprobaciones igual que en `main` (fallo anterior, aparte). Queda revisar `backup_pedidos.py` en el PC de Central.
 - PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/152
 
 ## 2026-12-03 15:15 — [Consola Registro Info] Calendario para las fechas del RINFO exprés (v10.4.32)

@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-03 15:45 — [Catálogo Asignaciones] «Pegar equivalencias» desde cualquier PC (v1.20.88)
+
+- Petición de Víctor: poder copiar la columna «Conversión DALI - SAP» entera y actualizarla desde cualquier PC, sin depender del de la oficina; «si pego siempre empezaría por el código 1 y terminaría en el último sin saltos; si se pegan menos valores que códigos existentes, daría error».
+- Nuevo cuadro «Pegar equivalencias» en Administración → Importar Excel. La columna pegada va en el orden del catálogo completo (por código DALI) y tiene que traer un valor por artículo: si faltan o sobran, error y no se guarda nada. Con dos columnas (código y valor) va por código. Primero «Comprobar» (cuántas cambian y una muestra) y luego «Guardar» (solo las que cambian).
+- La Consola no borra esa columna al regenerar el catálogo completo: la conserva del archivo anterior.
+- Manual de administración regenerado (datos inventados). 126 pruebas del backend y 35 del frontend; probado en Chromium con el modo demo.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/34
+
+---
+
 ## 2026-12-03 15:00 — [Catálogo Asignaciones] Equivalencias automáticas al guardar el Excel de la carpeta de red (v1.20.87)
 
 - Petición de Víctor: «¿Podría ser que la última columna del catálogo completo se mantenga también siempre actualizada? Es decir, que cuando hago cambios manuales en el Excel, estos se suban a la web… sin tener que ir a Administración → Importar Excel».

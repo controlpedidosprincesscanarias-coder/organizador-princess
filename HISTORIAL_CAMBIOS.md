@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-04 07:19 — [DALI] Duplicidades de proveedores e imágenes sin mirar uno por uno (v1.20.91)
+
+**Petición de Víctor (4 dic 2026):** «¿Se puede saber si existen duplicidades sin tener que mirar uno por uno?» (en Fusionar proveedores). Pidió las dos opciones que se le ofrecieron.
+
+- **Añadido:** en Administración → Fusionar proveedores, «Buscar proveedores parecidos» (nombres iguales sin tildes, signos ni «S.L.»/«S.A.», o con una letra de diferencia, con los artículos de cada uno, y «Preparar» para rellenar origen y destino) y, en «Reparar imágenes antiguas», «Revisar todos los proveedores» (qué proveedores tienen imágenes repetidas, con cuántos grupos y artículos, y «Ver» para abrirlos). Las dos solo buscan: fusionar y borrar siguen pidiendo confirmación como siempre.
+- **Pruebas:** backend 143 (5 nuevas con base falsa) y frontend 35; manual de administración regenerado con datos inventados. Sin probar: con los proveedores e imágenes reales.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/37
+
 ## 2026-12-04 06:40 — [DALI] La importación del catálogo solo escribe y fecha los artículos que cambian (v1.20.90)
 
 **Petición de Víctor (4 dic 2026):** que «Importar Excel → Catálogo completo» ponga la fecha de actualización solo en los artículos que de verdad cambian, no en todos.

@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-04 07:40 — [DALI] Proveedores parecidos: sin lo que va entre paréntesis (v1.20.92)
+
+**Petición de Víctor (4 dic 2026):** que «Buscar proveedores parecidos» junte también los nombres que solo se diferencian por un añadido entre paréntesis, como marca DALI algunos cambios de nombre («BTV SL (PERSEO)» → «BTV SL»). Era el caso de los 12 artículos que la Consola no podía aplicar en la web porque estaban los dos proveedores.
+
+- **Cambiado:** al comparar nombres ya no cuenta lo que va entre paréntesis. Pantalla y manual de administración al día. Las abreviaturas («PROD.» y «PRODUCTOS») siguen sin juntarse.
+- **Pruebas:** backend 143 y frontend 35; manual regenerado con datos inventados. Sin probar: con los proveedores reales.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/38
+
 ## 2026-12-04 07:19 — [DALI] Duplicidades de proveedores e imágenes sin mirar uno por uno (v1.20.91)
 
 **Petición de Víctor (4 dic 2026):** «¿Se puede saber si existen duplicidades sin tener que mirar uno por uno?» (en Fusionar proveedores). Pidió las dos opciones que se le ofrecieron.

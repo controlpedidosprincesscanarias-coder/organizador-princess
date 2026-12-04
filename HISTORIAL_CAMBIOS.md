@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 11:04 — [Consola Registro Info] Acción 3 sombreada sin tarifas que tratar y con dos números (v10.4.46)
+Petición de Víctor: la Acción 3 sale sombreada mientras no haya tarifas que tratar. A su derecha lleva, en azul, las tarifas del proveedor por generar (los .xls de TARIFAS) y, en rojo, las [INCOMPLETO]: el mismo número y el mismo rojo que en la Acción 4, para saber cuál es cuál. Si hay un .xls sin renombrar, al pulsar la 3 se abre la ventana para elegirlo. Manual regenerado. Probado: pruebas nuevas y las 522 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/87
+
 ## 2026-12-04 10:39 — [Consola Registro Info] RINFO exprés: «Sustituir materiales» en un solo RINFO (v10.4.46)
 Petición de Víctor, con el caso de AHUMADOS CANARIOS SA: «la idea son 4 materiales, 2 nuevos y 2 a retirar, se sustituyen entre sí». Si el RINFO exprés encuentra unos materiales con Registro Info y otros sin él, ofrece «Sustituir materiales». En una ventana se ponen el precio de los nuevos, el día del cambio y los hoteles, y sale **un solo RINFO** con las bajas de los que salen (desde la víspera) y las altas de los que entran (desde ese día). Lo hace el RINFO completo de siempre; el catálogo y la web quedan con los que salen a 0 y los nuevos con su precio. Manual regenerado con la ventana nueva. Probado: pruebas nuevas, también de punta a punta con el generador real y datos inventados, y las 517 de la Consola. Sin probar: en Windows ni importado en SAP. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/86
 

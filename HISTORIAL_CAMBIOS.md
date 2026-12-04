@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 09:45 — [Consola Registro Info] «Siguen distintos de la web» dice cuáles (v10.4.42)
+Petición de Víctor, con el log del día: «Siguen distintos de la web: Datos DALI: 2… ¿CUÁLES?». El aviso solo daba el número. Ahora sale debajo una línea por artículo (hasta 20) con el código DALI, el dato y su valor en la web y en el Excel. Manual regenerado. Probado: pruebas nuevas, también de punta a punta con una web falsa, y las 504 de la Consola. Sin probar: en Windows con la web real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/84
+
 ## 2026-12-04 07:40 — [DALI] Proveedores parecidos: sin lo que va entre paréntesis (v1.20.92)
 
 **Petición de Víctor (4 dic 2026):** que «Buscar proveedores parecidos» junte también los nombres que solo se diferencian por un añadido entre paréntesis, como marca DALI algunos cambios de nombre («BTV SL (PERSEO)» → «BTV SL»). Era el caso de los 12 artículos que la Consola no podía aplicar en la web porque estaban los dos proveedores.

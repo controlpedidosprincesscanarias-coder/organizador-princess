@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 11:09 — [Consola Registro Info] RINFO exprés: los dados de baja con su Registro Info y la guía para quitar la marca (v10.4.48)
+Petición de Víctor, con el caso 10103365 de MILO: en el RINFO exprés, un material dado de baja en SAP sale ahora con su número de Registro Info (se copia con el botón derecho) y los hoteles bloqueados, y el botón «Cómo quitar la marca de borrado en SAP» abre la guía paso a paso. Corregido además un error que ya estaba: un Registro Info marcado entero para borrar salía como «sin Registro Info» y dejaba intentar crearlo desde cero, que SAP rechaza. Manual regenerado. Probado: pruebas nuevas y las 525 de la Consola. Sin probar: en Windows con el Purchasing real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/88
+
 ## 2026-12-04 11:04 — [Consola Registro Info] Acción 3 sombreada sin tarifas que tratar y con dos números (v10.4.46)
 Petición de Víctor: la Acción 3 sale sombreada mientras no haya tarifas que tratar. A su derecha lleva, en azul, las tarifas del proveedor por generar (los .xls de TARIFAS) y, en rojo, las [INCOMPLETO]: el mismo número y el mismo rojo que en la Acción 4, para saber cuál es cuál. Si hay un .xls sin renombrar, al pulsar la 3 se abre la ventana para elegirlo. Manual regenerado. Probado: pruebas nuevas y las 522 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/87
 

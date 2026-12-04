@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 18:50 — [Consola Registro Info] Las equivalencias esperan a los datos SAP y la barra cubre todo el proceso (v10.4.58)
+Petición de Víctor, a raíz del caso de CAVAS CATALANAS SL. La ventana «Equivalencias DALI → SAP» salía mientras la Acción 2 seguía completando los datos SAP, así que los códigos recién asignados aparecían sin nombre ni unidad SAP. Ahora espera a que termine y sale con los datos completos. Al cerrarla, las equivalencias se guardan en el Excel y en la web. La barra sigue en marcha durante todo el proceso y no se pone en verde («TARIFA preparada para crear el Registro Info») hasta el final. Manual regenerado. Probado: las 551 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/95
+
 ## 2026-12-04 17:25 — [Consola Registro Info] Ventana «Equivalencias DALI → SAP» al terminar cada tarifa (v10.4.56)
 Petición y decisión de Víctor. Cuando la tarifa queda lista (sin [INCOMPLETO]) y antes de crear el Registro Info, sale siempre una ventana con cada artículo de la tarifa: código, nombre y unidad en DALI y en SAP, y la equivalencia («Conversión DALI - SAP»), que se puede cambiar. Tiene contadores (con y sin equivalencia), buscador, el filtro de las que faltan y «Poner 1 donde la unidad es la misma». «Guardar y continuar» la escribe en el catálogo y en Catálogo Asignaciones. Si la web no responde, queda pendiente y se envía en el siguiente envío, sin que la web la devuelva al valor antiguo. Manual regenerado. Probado: 547 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/94
 

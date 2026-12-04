@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 13:03 — [Consola Registro Info] Los .xls por renombrar, en «Estado de TARIFA.xls»; en el botón 3, solo las incompletas (v10.4.52)
+Petición y decisión de Víctor: el número azul del botón 3 contaba los .xls pendientes de renombrar a TARIFA.xls. Ahora va en el recuadro «Estado de TARIFA.xls» («N por renombrar», y pulsarlo es como Buscar), y en el botón 3 queda solo el rojo de las tarifas [INCOMPLETO], el mismo que en el botón 4. Manual regenerado. Probado: las 527 pruebas de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/91
+
 ## 2026-12-04 12:30 — [Consola Registro Info] RINFO exprés: aviso claro con el antiguo de baja y el nuevo sin Registro Info (v10.4.50)
 Pregunta de Víctor: «¿por qué no me da la opción de sustitución?» (10100154 y 10104167). El antiguo ya estaba dado de baja en SAP en sus 10 hoteles, así que no había nada que retirar: basta con «Crear desde cero» para el nuevo. El aviso decía «No se encontró Purchasing» y confundía: ahora dice que el nuevo no tiene Registro Info y que el antiguo ya está de baja. La lista de hoteles bloqueados ya no se corta. Probado: pruebas nuevas, las 526 de la Consola y la búsqueda con sus archivos reales en una carpeta temporal. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/90
 

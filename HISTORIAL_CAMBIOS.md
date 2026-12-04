@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 10:21 — [Consola Registro Info] Los «distintos de la web» que no lo eran dejan de salir (v10.4.44)
+Caso real de Víctor con la v10.4.42: DALI 12588 y 13362 salían en cada envío como distintos (proveedor IPS con el nombre antiguo en la web y el nuevo en el Excel). La web ya tenía el nombre nuevo y contestaba «sin cambios»; era la copia de la web que guarda la Consola en el PC la que se había quedado con el antiguo, porque solo se pone al día con los artículos que cambian. Ahora, tras cada envío, lo que la web ya tenía igual se apunta en esa copia. Nada que corregir en la web ni en DALI. Probado: pruebas nuevas, también de punta a punta con una web falsa (falla sin el arreglo), y las 507 de la Consola. Sin probar: en Windows con la web real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/85
+
 ## 2026-12-04 09:45 — [Consola Registro Info] «Siguen distintos de la web» dice cuáles (v10.4.42)
 Petición de Víctor, con el log del día: «Siguen distintos de la web: Datos DALI: 2… ¿CUÁLES?». El aviso solo daba el número. Ahora sale debajo una línea por artículo (hasta 20) con el código DALI, el dato y su valor en la web y en el Excel. Manual regenerado. Probado: pruebas nuevas, también de punta a punta con una web falsa, y las 504 de la Consola. Sin probar: en Windows con la web real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/84
 

@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-04 17:25 — [Consola Registro Info] Ventana «Equivalencias DALI → SAP» al terminar cada tarifa (v10.4.56)
+Petición y decisión de Víctor. Cuando la tarifa queda lista (sin [INCOMPLETO]) y antes de crear el Registro Info, sale siempre una ventana con cada artículo de la tarifa: código, nombre y unidad en DALI y en SAP, y la equivalencia («Conversión DALI - SAP»), que se puede cambiar. Tiene contadores (con y sin equivalencia), buscador, el filtro de las que faltan y «Poner 1 donde la unidad es la misma». «Guardar y continuar» la escribe en el catálogo y en Catálogo Asignaciones. Si la web no responde, queda pendiente y se envía en el siguiente envío, sin que la web la devuelva al valor antiguo. Manual regenerado. Probado: 547 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/94
+
+## 2026-12-04 17:20 — [DALI] Equivalencias desde la Consola; fuera el agente local y «Pegar equivalencias» (v1.20.94)
+Petición y decisión de Víctor. Ruta nueva `POST /admin/catalogo/equivalencias/fijar` para la ventana de equivalencias de la Consola: sustituye la equivalencia de la web, y si se deja vacía, la borra. Se quitan del todo:
+- el agente local de la oficina: «Actualización automática», «Guardar automáticamente…» y las equivalencias automáticas;
+- «Pegar equivalencias».
+
+Queda «Importar Excel» a mano, que sigue preguntando «Catálogo completo» o «Solo EQUIVALENCIAS». Manual de administración regenerado. Probado: 133 pruebas del backend, 34 del frontend y la compilación. A mano, cuando se quiera: quitar la tarea del agente en el PC de la oficina y la variable `IMPORT_EXCEL_AGENTE_TOKEN` de Render. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#40.
+
 ## 2026-12-04 16:42 — [Consola Registro Info] Botón 3 solo con TARIFA.xls (verde) y sin abrir la ventana de renombrar (v10.4.56)
 Petición de Víctor: el botón 3 lleva solo un «1» verde cuando está TARIFA.xls, lista para generar. El rojo de las incompletas queda en el botón 4 y los .xls por renombrar, en «Estado de TARIFA.xls». La 3 sale sombreada si no hay TARIFA.xls ni incompletas, y ya no abre la ventana para renombrar .xls: eso solo desde «Estado de TARIFA.xls». Manual regenerado. Probado: las 534 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con la unidad de red. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/93
 

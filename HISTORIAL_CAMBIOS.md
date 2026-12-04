@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 14:13 — [DALI] Búsqueda del catálogo más rápida (v1.20.93)
+Petición de Víctor: «La búsqueda cada vez es más lenta». Las búsquedas «que contenga» en el código SAP, los códigos de proveedor (que crecen con cada tarifa) y el nombre del proveedor no tenían índice; la migración `2026-12-04_indices_busqueda.sql` (aplicar a mano, no cambia datos) los crea. Además, el servidor lanza a la vez las consultas previas de la búsqueda, el navegador corta la búsqueda anterior al escribir otra letra, y si una búsqueda tarda más de 1,5 s el registro de Render apunta `[BUSQUEDA LENTA]` con lo que tardó cada paso. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#39.
+
 ## 2026-12-04 13:15 — [Consola Registro Info] «Seleccionar proveedor SAP» no respondía; el 100 % se elige solo (v10.4.54)
 Petición de Víctor, caso BIMBO DONUTS CANARIAS SLU. La ventana para elegir el proveedor SAP no respondía al pulsar porque una línea que la colocaba en pantalla daba un error (corregido; el error ya estaba). Ahora, si solo un proveedor coincide al 100 %, se elige sin preguntar, y volver a pulsar «Crear Registro Info» con la ventana abierta la trae delante en vez de abrir otra. Manual regenerado. Probado: pruebas nuevas (una pulsando de verdad el primer proveedor) y las 532 de la Consola, más una compilación de prueba en Windows. Sin probar: en Windows con la tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/92
 

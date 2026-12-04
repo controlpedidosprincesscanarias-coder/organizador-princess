@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-04 21:45 — [Consola Registro Info] Rueda y cursor en la ventana de equivalencias; fecha del Purchasing en «Materiales a reactivar» (v10.4.60)
+Petición de Víctor:
+- **Rueda del ratón:** en las tablas dejaba de funcionar al pasar por encima de las filas. Ya funciona en toda la ventana; corregido también en Asignar SAP y en la guía de los listados de SAP.
+- **Ventana de equivalencias:** ya no aparece primero pequeña en la esquina, y la tabla acompaña al cursor al bajar.
+- **Centros marcados para borrado (caso ALCRUZ CANARIAS SL):** la Consola los leía bien. El Purchasing era anterior a desmarcar algunos centros en SAP. Ahora «Materiales a reactivar» dice de qué fecha es el Purchasing.
+
+Probado: las 557 pruebas de la Consola y los dos Purchasing reales. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/96
+
 ## 2026-12-04 18:50 — [Consola Registro Info] Las equivalencias esperan a los datos SAP y la barra cubre todo el proceso (v10.4.58)
 Petición de Víctor, a raíz del caso de CAVAS CATALANAS SL. La ventana «Equivalencias DALI → SAP» salía mientras la Acción 2 seguía completando los datos SAP, así que los códigos recién asignados aparecían sin nombre ni unidad SAP. Ahora espera a que termine y sale con los datos completos. Al cerrarla, las equivalencias se guardan en el Excel y en la web. La barra sigue en marcha durante todo el proceso y no se pone en verde («TARIFA preparada para crear el Registro Info») hasta el final. Manual regenerado. Probado: las 551 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con datos reales. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/95
 

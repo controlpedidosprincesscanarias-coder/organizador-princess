@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 13:15 — [Consola Registro Info] «Seleccionar proveedor SAP» no respondía; el 100 % se elige solo (v10.4.54)
+Petición de Víctor, caso BIMBO DONUTS CANARIAS SLU. La ventana para elegir el proveedor SAP no respondía al pulsar porque una línea que la colocaba en pantalla daba un error (corregido; el error ya estaba). Ahora, si solo un proveedor coincide al 100 %, se elige sin preguntar, y volver a pulsar «Crear Registro Info» con la ventana abierta la trae delante en vez de abrir otra. Manual regenerado. Probado: pruebas nuevas (una pulsando de verdad el primer proveedor) y las 532 de la Consola, más una compilación de prueba en Windows. Sin probar: en Windows con la tarifa real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/92
+
 ## 2026-12-04 13:03 — [Consola Registro Info] Los .xls por renombrar, en «Estado de TARIFA.xls»; en el botón 3, solo las incompletas (v10.4.52)
 Petición y decisión de Víctor: el número azul del botón 3 contaba los .xls pendientes de renombrar a TARIFA.xls. Ahora va en el recuadro «Estado de TARIFA.xls» («N por renombrar», y pulsarlo es como Buscar), y en el botón 3 queda solo el rojo de las tarifas [INCOMPLETO], el mismo que en el botón 4. Manual regenerado. Probado: las 527 pruebas de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/91
 

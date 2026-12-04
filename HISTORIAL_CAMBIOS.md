@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-04 06:40 — [DALI] La importación del catálogo solo escribe y fecha los artículos que cambian (v1.20.90)
+
+**Petición de Víctor (4 dic 2026):** que «Importar Excel → Catálogo completo» ponga la fecha de actualización solo en los artículos que de verdad cambian, no en todos.
+
+- **Causa:** cada importación fechaba los ~30.000 artículos y reescribía todos los códigos de proveedor. La Consola Registro Info de cada PC volvía a descargarse todo el catálogo al sincronizar (su botón 3 se quedaba sombreado un buen rato) y sus envíos daban choques falsos («editado en la web después de la última sincronización»).
+- **Cambiado:** se compara cada fila del Excel con la de la base, por bloques, en todas las columnas (también la equivalencia), sin contar como cambio vacíos, espacios, números escritos como texto ni decimales de más en el precio. Solo se guardan y fechan los artículos nuevos o que cambian; igual con los códigos de proveedor. «Solo EQUIVALENCIAS» también fecha solo las que cambian. El resultado dice cuántos eran nuevos, cuántos cambiaron y cuántos seguían igual. «Última actualización» sigue contando la importación aunque no cambie nada (la hora se guarda aparte).
+- **Pruebas:** backend 138 (9 nuevas con base falsa: dos importaciones iguales no marcan nada la segunda vez; un precio, un nombre o una equivalencia marcan solo ese artículo y la Consola solo recibe esos) y frontend 35; manual de administración regenerado. Sin probar: con la base real y la Consola en Windows.
+- **Pendiente para Víctor:** aplicar `database/migraciones/2026-12-04_importacion_solo_cambios.sql` en Supabase. Tras desplegar, importar el mismo catálogo dos veces (la segunda debe decir «0 cambiados») y comprobar que la Consola se pone al día en segundos.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/36
+
 ## 2026-12-03 20:40 — [Consola Registro Info] Manual regenerado con las capturas al día (v10.4.40)
 Petición de Víctor: «regenerar» el manual de la Consola (el texto de la columna «Conversión DALI - SAP» estaba corregido, pero el PDF no se había podido regenerar). Las 32 capturas se han rehecho con datos inventados; se ha revisado el manual frente al código actual y se ha añadido que la ventana principal se queda como estaba al terminar un RINFO; PDF e índice de «Consultar el manual» copiados dentro de la app. Probado: el PDF página a página, la consulta del manual y las 501 pruebas de la Consola. Sin probar: abrirlo desde el `.exe` en Windows (llega con la próxima compilación). PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/83
 

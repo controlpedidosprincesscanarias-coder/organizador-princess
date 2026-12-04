@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 16:42 — [Consola Registro Info] Botón 3 solo con TARIFA.xls (verde) y sin abrir la ventana de renombrar (v10.4.56)
+Petición de Víctor: el botón 3 lleva solo un «1» verde cuando está TARIFA.xls, lista para generar. El rojo de las incompletas queda en el botón 4 y los .xls por renombrar, en «Estado de TARIFA.xls». La 3 sale sombreada si no hay TARIFA.xls ni incompletas, y ya no abre la ventana para renombrar .xls: eso solo desde «Estado de TARIFA.xls». Manual regenerado. Probado: las 534 pruebas de la Consola y una compilación de prueba en Windows. Sin probar: en Windows con la unidad de red. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/93
+
 ## 2026-12-04 14:13 — [DALI] Búsqueda del catálogo más rápida (v1.20.93)
 Petición de Víctor: «La búsqueda cada vez es más lenta». Las búsquedas «que contenga» en el código SAP, los códigos de proveedor (que crecen con cada tarifa) y el nombre del proveedor no tenían índice; la migración `2026-12-04_indices_busqueda.sql` (aplicar a mano, no cambia datos) los crea. Además, el servidor lanza a la vez las consultas previas de la búsqueda, el navegador corta la búsqueda anterior al escribir otra letra, y si una búsqueda tarda más de 1,5 s el registro de Render apunta `[BUSQUEDA LENTA]` con lo que tardó cada paso. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#39.
 

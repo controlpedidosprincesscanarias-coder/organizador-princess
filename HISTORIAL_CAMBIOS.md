@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-04 10:39 — [Consola Registro Info] RINFO exprés: «Sustituir materiales» en un solo RINFO (v10.4.46)
+Petición de Víctor, con el caso de AHUMADOS CANARIOS SA: «la idea son 4 materiales, 2 nuevos y 2 a retirar, se sustituyen entre sí». Si el RINFO exprés encuentra unos materiales con Registro Info y otros sin él, ofrece «Sustituir materiales». En una ventana se ponen el precio de los nuevos, el día del cambio y los hoteles, y sale **un solo RINFO** con las bajas de los que salen (desde la víspera) y las altas de los que entran (desde ese día). Lo hace el RINFO completo de siempre; el catálogo y la web quedan con los que salen a 0 y los nuevos con su precio. Manual regenerado con la ventana nueva. Probado: pruebas nuevas, también de punta a punta con el generador real y datos inventados, y las 517 de la Consola. Sin probar: en Windows ni importado en SAP. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/86
+
 ## 2026-12-04 10:21 — [Consola Registro Info] Los «distintos de la web» que no lo eran dejan de salir (v10.4.44)
 Caso real de Víctor con la v10.4.42: DALI 12588 y 13362 salían en cada envío como distintos (proveedor IPS con el nombre antiguo en la web y el nuevo en el Excel). La web ya tenía el nombre nuevo y contestaba «sin cambios»; era la copia de la web que guarda la Consola en el PC la que se había quedado con el antiguo, porque solo se pone al día con los artículos que cambian. Ahora, tras cada envío, lo que la web ya tenía igual se apunta en esa copia. Nada que corregir en la web ni en DALI. Probado: pruebas nuevas, también de punta a punta con una web falsa (falla sin el arreglo), y las 507 de la Consola. Sin probar: en Windows con la web real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/85
 

@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-05 10:30 — [Consola Registro Info] La ventana de equivalencias sale al momento (v10.4.64)
+Petición de Víctor: que la ventana de equivalencias cargue más rápido. Lo que tardaba era leer el catálogo (unos 7 s), no pintar las filas, así que no se ha puesto paginación. Ahora:
+- el catálogo se lee unas cinco veces más rápido, solo con lo que necesita la ventana;
+- la ventana sale enseguida con los artículos de la tarifa y se completa en uno o dos segundos;
+- con tarifas grandes, las filas se pintan por tandas sin congelar la ventana.
+
+Manual regenerado. Probado: las 568 pruebas de la Consola y la lectura con el catálogo real. Sin probar: en Windows con la unidad de red. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/98
+
 ## 2026-12-05 09:00 — [Consola Registro Info] Fórmulas como en Excel en la ventana de equivalencias (v10.4.62)
 Petición de Víctor: la casilla de la equivalencia acepta una fórmula sencilla como en Excel (por ejemplo =1000/12). Al pulsar Intro o salir de la casilla queda su resultado (83,333333), que es lo que se guarda en el catálogo y en la web. Solo se admiten números, + - * / y paréntesis; si la fórmula no vale (por ejemplo, divide entre 0), se queda en rojo, abajo se explica el motivo y no se puede guardar. Manual regenerado. Probado: las 562 pruebas de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/97
 

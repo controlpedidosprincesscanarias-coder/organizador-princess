@@ -88,6 +88,8 @@ hiddenimports += [
     'utils.manual_consulta',  # v4.18.76: contenido y búsqueda de ese manual
     'ui.miniaturas',     # v4.18.44: miniaturas de las imágenes del chat
     'ui.vista_previa',   # v4.18.74: tarjeta de los enlaces de vídeo en el chat
+    'ui.popup_resumen',  # v4.18.86: ventana «Alertas de pedidos» (resumen de Control Pedidos)
+    'utils.resumen_alertas',  # v4.18.86: textos y datos de esa ventana
     'ui.notas_version',  # v4.18.44: notas de la versión al pulsar el número de versión
     'ui.acciones_chat',  # v4.18.46: responder citando, reenviar y eliminar en el chat
     'ui.grupo_info',     # v4.18.48: integrantes y gestión de los grupos del chat

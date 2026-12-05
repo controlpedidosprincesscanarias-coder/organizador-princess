@@ -304,6 +304,9 @@ def _debe_disparar(aviso, ahora):
     return False
 
 
+_AUTOCIERRE_BRIDGE_MIN = 10  # popups de Control de Pedidos (pedidos_agenda_bridge.py); v4.18.04: 30 → 10 min
+
+
 def _procesar_cola_popups():
     """Abre el siguiente popup en cola si no hay ninguno visible ahora mismo.
     Debe llamarse siempre desde el hilo principal de Tkinter.
@@ -579,9 +582,42 @@ def mostrar_alerta(aviso, clave_silencio: str = None):
     # El poller registrado en main_agenda.py procesa la cola desde el hilo principal.
 
 
+def _construir_popup_resumen(aviso):
+    """(v4.18.86) Ventana «Alertas de pedidos» (ui/popup_resumen.py) con todos los pedidos de un resumen de
+    Control Pedidos o de varias alertas a la vez. Misma cola, sonido y cierre automático que las demás."""
+    from ui.popup_resumen import construir
+
+    estado = {"pop": None}
+
+    def _on_close():
+        global _popup_activo
+        _popup_activo = False
+        pop = estado["pop"]
+        if pop is not None and pop.winfo_exists():
+            pop.destroy()
+        app.after(0, _procesar_cola_popups)
+
+    pop = construir(aviso["_resumen"], _on_close, titulo=aviso.get("titulo"))
+    estado["pop"] = pop
+    pop.deiconify()
+    pop.lift()
+    pop.focus_force()
+    pop.grab_set()      # como los demás popups: si otra ventana tiene el grab, este no recibiría eventos
+    _reproducir_sonido_aviso("aviso")
+
+    def _autocierre():
+        if pop.winfo_exists():
+            _log.info("Auto-cierre del resumen de alertas tras %d min sin respuesta", _AUTOCIERRE_BRIDGE_MIN)
+            _on_close()
+    pop.after(_AUTOCIERRE_BRIDGE_MIN * 60 * 1000, _autocierre)
+
+
 def _construir_popup(aviso, clave_silencio: str = None):
     """Construye y muestra un popup. Al cerrarse procesa el siguiente en cola."""
     _log.info("CONSTRUIR popup '%s'", aviso.get("titulo","?"))
+    if aviso.get("_resumen"):
+        _construir_popup_resumen(aviso)
+        return
 
     tipo_popup   = aviso.get("_tipo_popup", "aviso")   # "aviso" | "vacaciones" | "festivo"
     es_vac_fest  = tipo_popup in ("vacaciones", "festivo")
@@ -801,7 +837,6 @@ def _construir_popup(aviso, clave_silencio: str = None):
         "mensual":    1440 * 30,   # aproximado (mes ≈ 30 días)
         "anual":      1440 * 365,
     }
-    _AUTOCIERRE_BRIDGE_MIN = 10  # popups de Control de Pedidos (pedidos_agenda_bridge.py); v4.18.04: 30 → 10 min
 
     if aviso.get("_bridge_gestionado"):
         _autocierre_ms = _AUTOCIERRE_BRIDGE_MIN * 60 * 1000

@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-05 20:50 — [DALI] Exportación a Excel y búsqueda más rápidas (v1.20.95)
+
+- **Exportar Excel / PDF y «Exportar catálogo completo»:** las páginas de 1.000 artículos y los códigos de proveedor se piden de 4 en 4 a la vez, en vez de uno detrás de otro (el catálogo completo pasa de unos 90 viajes seguidos a Supabase a unas 24 esperas).
+- **«Exportar catálogo completo»:** el Excel se genera unas 4 veces más rápido (30.000 artículos: de 4,1 s a 1,1 s en local) con estilos compartidos; el archivo es idéntico.
+- **Búsqueda de los hoteles:** la lista de proveedores con su Rutómetro de Control de Pedidos se guarda un minuto en vez de pedirla por internet en cada búsqueda. La ficha del proveedor lo sigue mostrando al momento.
+- **Corregido (ya estaba):** al leer por páginas con orden solo por nombre, con nombres repetidos, un artículo podía salir dos veces y otro faltar. Ahora desempata el `id`.
+- **Probado:** pruebas del backend (143, dos archivos nuevos con base falsa) y del frontend; compilación; mismo archivo antes y después. **No probado:** con la base real y en Render. Sin migraciones.
+
+---
+
 ## 2026-12-05 20:10 — [Organizador] Ventana «Alertas de pedidos»: todos los pedidos en alerta en una sola ventana (v4.18.86)
 
 - Nueva ventana «Alertas de pedidos» (`app/ui/popup_resumen.py`, textos sin Tk en `app/utils/resumen_alertas.py`), con el aspecto del Organizador (azul marino y dorado): cabecera con el número de pedidos, la fecha y pastillas con urgentes, avisos, supervisión y reclamados hoy; lista por apartados (🔴 Urgentes, 🟡 Avisos, 👁 Supervisión) con una tarjeta por pedido (proveedor, días, hotel, pedido, estado, causa y «📧 Reclamado hoy al proveedor») y «Abrir ↗», que abre ese pedido en Control Pedidos (`?pedido=ID`); pie con «Abrir Control Pedidos» y «Entendido».

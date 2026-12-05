@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-05 21:40 — [DALI] Administración › Artículos con DALI / SAP y copiar; descripción SAP de 40 caracteres (v1.20.96)
+
+- **Administración › Artículos:** selector **DALI / SAP**, el mismo de la pantalla principal (en SAP, primero el código SAP, la descripción SAP y su grupo), y **clic derecho para copiar** códigos, artículo y proveedor, como en el catálogo. La búsqueda de esa pantalla corta la anterior al seguir escribiendo; en el servidor ya era la misma que la del catálogo, con sus mejoras.
+- **Ficha del artículo:** la descripción SAP admite como mucho **40 caracteres** (el máximo de SAP). El campo no deja escribir más y los cuenta; si una ya guardada pasa de 40, no deja guardar hasta acortarla. El servidor también la rechaza.
+- **Corregido (ya estaba):** la casilla «Incluir no activos» se estiraba y su texto se partía en tres líneas.
+- Manual de administración regenerado. **Probado:** pruebas del backend (144) y del frontend; en el navegador con datos inventados. **No probado:** con datos reales. Sin migraciones.
+
+---
+
 ## 2026-12-05 20:50 — [DALI] Exportación a Excel y búsqueda más rápidas (v1.20.95)
 
 - **Exportar Excel / PDF y «Exportar catálogo completo»:** las páginas de 1.000 artículos y los códigos de proveedor se piden de 4 en 4 a la vez, en vez de uno detrás de otro (el catálogo completo pasa de unos 90 viajes seguidos a Supabase a unas 24 esperas).

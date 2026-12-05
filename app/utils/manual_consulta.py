@@ -65,6 +65,8 @@ APARTADOS = [
         "Desactivar evento lo pone en pausa en la Agenda. Entendido cierra la ventana.",
         "Vacaciones y festivos: «Enviar correo» prepara el correo de aviso con el asunto y el texto.",
         "Avisos de tus pedidos: cambios de estado y pedidos sin avance de Control de Pedidos; se cierran con Entendido.",
+        "Alertas de pedidos: los pedidos sin respuesta o con la entrega cerca o pasada llegan todos juntos en la "
+        "ventana «Alertas de pedidos» (urgentes, avisos y supervisión), con «Abrir ↗» para ir a cada pedido.",
     ]),
     ("🌐", "El Organizador y Control de Pedidos en el mismo PC", [
         "La primera vez en cada PC y navegador, pulsa «🖥️ Abrir el Organizador» en el aviso de la web y permite que "

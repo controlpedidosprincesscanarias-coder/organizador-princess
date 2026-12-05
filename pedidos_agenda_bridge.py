@@ -1078,8 +1078,30 @@ def _aviso_para_popup(alerta):
     }
 
 
+def _popup_resumen(datos: dict, titulo: str = None) -> dict:
+    """(v4.18.86) Aviso de la cola de popups que se pinta con la ventana «Alertas de pedidos»
+    (ui/popup_resumen.py) en vez de la ventana de un solo aviso."""
+    from utils import resumen_alertas
+    return {
+        "titulo":             titulo or "🔔 Alertas de pedidos",
+        "mensaje":            "",
+        "_resumen":           datos,
+        "_pedido_id":         None,
+        "_nivel":             resumen_alertas.nivel(datos),
+        "_bridge_gestionado": True,
+        "_push":              True,
+        "repeticion":         "ninguna",
+        "antelacion":         {"dias": 0, "horas": 0, "minutos": 0},
+    }
+
+
 def _popup_desde_push(notif: dict) -> dict:
+    from utils import resumen_alertas
     nivel = notif.get("nivel", "aviso")
+    # (v4.18.86) Control Pedidos v12.34.56 manda el resumen de sus alertas diarias con «datos»: una ventana
+    # con todos los pedidos. Sin «datos» (avisos de siempre o servidor anterior), como antes.
+    if resumen_alertas.es_resumen(notif.get("datos")):
+        return _popup_resumen(notif["datos"], notif.get("titulo"))
     return {
         "titulo":             notif.get("titulo", "Aviso de Control de Pedidos"),
         "mensaje":            notif.get("mensaje", ""),
@@ -1158,7 +1180,18 @@ def _sincronizar_alertas(agenda_data, save_agenda_fn, mostrar_alerta_fn):
     global _descartar_alertas_acumuladas
     descartar = _descartar_alertas_acumuladas
     _descartar_alertas_acumuladas = False
-    for alerta in alertas:
+    # (v4.18.86) Varias alertas a la vez: una sola ventana «Alertas de pedidos» con todas, en vez de una
+    # ventana por pedido. Con una sola, la ventana de siempre.
+    if alertas and not descartar and len(alertas) > 1:
+        from utils import resumen_alertas
+        if not _shutdown.is_set():
+            mostrar_alerta_fn(_popup_resumen(resumen_alertas.desde_alertas(alertas)))
+        log.info("Bridge: %d alertas entregadas en un solo resumen (dedup servidor) → pedidos %s",
+                 len(alertas), ", ".join(f"#{a.get('id')}" for a in alertas))
+        alertas_sueltas = []
+    else:
+        alertas_sueltas = alertas
+    for alerta in alertas_sueltas:
         pid   = alerta.get("id")
         nivel = alerta.get("nivel_alerta", "aviso")
         if descartar:

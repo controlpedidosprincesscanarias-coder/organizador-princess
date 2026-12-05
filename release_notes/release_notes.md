@@ -1,3 +1,20 @@
+# ✨ Organizador Princess v4.18.86
+
+## 🔔 Alertas de pedidos en una sola ventana
+
+Control de Pedidos (v12.34.56) agrupa las alertas diarias de pedidos: cada persona recibe un solo mensaje en el chat y un solo aviso en el Organizador con todos sus pedidos, en vez de uno por pedido.
+
+- **Ventana «Alertas de pedidos»**, con el mismo aspecto que el resto del Organizador (azul marino y dorado):
+  - arriba, el número de pedidos y la fecha, y pastillas con los **urgentes**, los **avisos**, los urgentes de otros hoteles que llegan como **supervisión** y los **reclamados hoy** al proveedor por correo;
+  - debajo, los pedidos por apartados (🔴 Urgentes, 🟡 Avisos, 👁 Supervisión), cada uno en una tarjeta con franja de color: proveedor, días, hotel, pedido, estado, la causa de la alerta (días sin respuesta o fecha de entrega) y «📧 Reclamado hoy al proveedor» si se le ha escrito;
+  - **«Abrir ↗»** abre ese pedido en Control de Pedidos y **«Abrir Control Pedidos»**, la web;
+  - con muchos pedidos, la lista se desplaza con la rueda del ratón; **«Entendido»** o Escape la cierran, y se cierra sola a los 10 minutos si nadie la atiende, como los demás avisos de Control de Pedidos.
+- Cuando el Organizador recibe **varias alertas a la vez** (por ejemplo, al abrirlo por la mañana), también salen todas en esta ventana. Una sola alerta sigue saliendo en la ventana de siempre.
+- Los demás avisos (cambios de estado, techo, familias repetidas, agenda, vacaciones y festivos) no cambian.
+- Manual de usuario al día, con la ventana nueva (datos de ejemplo).
+
+---
+
 # ✨ Organizador Princess v4.18.84
 
 ## 🌙 Cierre automático a las 22:00 con aviso para reiniciar el equipo

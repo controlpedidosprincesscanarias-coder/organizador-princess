@@ -1,25 +1,20 @@
-✨ Organizador Princess v4.18.84
+✨ Organizador Princess v4.18.86
 ================================================================
 
-🌙 CIERRE AUTOMÁTICO A LAS 22:00
+🔔 ALERTAS DE PEDIDOS EN UNA SOLA VENTANA
 
-• Cada día a las 22:00 el Organizador guarda tu agenda y se
-  cierra solo.
-• Antes deja en pantalla, por encima de todo, el aviso «Fin de
-  la jornada: reinicia el equipo», que explica por qué conviene
-  reiniciar el PC antes de irte: libera la memoria, aplica las
-  actualizaciones de Windows y mañana empieza con las conexiones
-  limpias.
-• «Reiniciar ahora» reinicia Windows en 1 minuto y «Entendido»
-  cierra el aviso.
-• Si lo abres después de las 22:00, sigue abierto hasta las
-  22:00 del día siguiente.
-
-🔄 ACTUALIZAR SIN ERRORES
-
-• Ya no sale que no se puede borrar la versión anterior al pulsar
-  «Actualizar ahora»: el instalador comprueba justo antes de
-  copiar que está cerrada y, si hace falta, la aparta.
+• Los pedidos que llevan días sin respuesta o con la fecha de
+  entrega cerca o pasada ya no salen en una ventana cada uno:
+  llegan todos juntos en la ventana «Alertas de pedidos».
+• Arriba, cuántos son urgentes, avisos, de supervisión y cuántos
+  se han reclamado hoy al proveedor por correo.
+• Cada pedido en una tarjeta: proveedor, días, hotel, pedido,
+  estado y la causa de la alerta. «Abrir» lo abre en Control
+  de Pedidos.
+• Con muchos pedidos, la lista se desplaza con la rueda del
+  ratón. «Entendido» o Escape la cierran.
+• Es el mismo resumen que llega al chat, en la conversación
+  «Control Pedidos» (un solo mensaje en vez de uno por pedido).
 
 ================================================================
 La idea y el desarrollo de la aplicación Organizador Princess son de

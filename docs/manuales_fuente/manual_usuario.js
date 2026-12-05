@@ -1,7 +1,7 @@
 // Manual de usuario del Organizador Princess. Idea y desarrollo de la aplicación: Víctor Alejandro Martín Andrade.
 const L = require("./lib");
 const { p, vineta, pasos, h1, h2, imagen, leyenda, recuadro, tabla, portada, indice } = L;
-const V = process.env.VERSION || "v4.18.80";
+const V = process.env.VERSION || "v4.18.86";
 
 const s = [];
 s.push(portada({ rol: "Uso diario", subtitulo: "Abre tus accesos, apunta avisos, consulta el calendario y chatea con tus compañeros",
@@ -131,6 +131,13 @@ s.push(...leyenda([[1, "**Asunto**, ya escrito."], [2, "**Cuerpo del correo**: p
 s.push(h2("Avisos de tus pedidos"));
 s.push(...imagen("u_popup_pedidos", 10, "Aviso que llega de Control de Pedidos (ejemplo)."));
 s.push(p("Si has guardado tu usuario y contraseña de Control de Pedidos en **Admin → Mi Usuario**, el Organizador te avisa de lo que pasa con **tus pedidos**: cambios de estado y pedidos que llevan días sin avance (con el pedido, el hotel, el estado, el proveedor, el artículo y los días). Se repiten cada cierto tiempo según lo decida Control de Pedidos y solo se cierran con **Entendido**: no se pueden desactivar desde aquí."));
+s.push(h2("Alertas de pedidos: todas en una ventana"));
+s.push(...imagen("u_popup_resumen", 12, "Resumen de las alertas de pedidos (datos de ejemplo)."));
+s.push(p("Los pedidos que llevan días sin respuesta o con la fecha de entrega cerca o pasada ya no salen de uno en uno: llegan **todos juntos en la ventana «Alertas de pedidos»**, con el mismo resumen que recibes en el chat (conversación «Control Pedidos»)."));
+s.push(...leyenda([[1, "**Recuentos**: urgentes, avisos, los urgentes de otros hoteles que recibes como supervisión y los que hoy se han reclamado al proveedor por correo."],
+  [2, "**Cada pedido**, en su apartado (🔴 Urgentes, 🟡 Avisos, 👁 Supervisión): proveedor, días, hotel, pedido, estado y la causa de la alerta; «📧 Reclamado hoy al proveedor» si se le ha escrito. **Abrir ↗** abre ese pedido en Control de Pedidos."],
+  [3, "**Abrir Control Pedidos** abre la web."],
+  [4, "**Entendido** (o Escape) cierra la ventana. Con muchos pedidos, la lista se desplaza con la rueda del ratón."]]));
 s.push(h2("El Organizador y Control de Pedidos en el mismo PC"));
 s.push(p("Control de Pedidos sabe si tienes el Organizador **abierto en el PC desde el que entras**. Si no lo está, a compras y administración les sale una vez al día en la web una ventana con **«🖥️ Abrir el Organizador»** (o descargarlo e instalarlo, también en versión portátil)."));
 for (const t of ["**La primera vez en cada PC** (y en cada navegador), pulsa **«🖥️ Abrir el Organizador»** aunque ya lo tengas abierto. El navegador pregunta si permites abrir «Organizador Princess»: acepta (puedes marcar que lo recuerde). El Organizador se abre (si ya estaba abierto, se reinicia una vez) y queda **vinculado con ese navegador**.",

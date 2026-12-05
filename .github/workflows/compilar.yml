@@ -124,6 +124,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           python test_cierre_diario.py
           if ($LASTEXITCODE -ne 0) { exit 1 }
+          python test_resumen_alertas.py
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Compilar con PyInstaller
         shell: pwsh

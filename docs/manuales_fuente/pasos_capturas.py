@@ -398,6 +398,33 @@ def aviso_pedidos(c):
     c.g["mostrar_alerta"](av)
 
 
+def aviso_resumen(c):
+    """(v4.18.86) Ventana «Alertas de pedidos»: el resumen de las alertas diarias de Control Pedidos (inventado)."""
+    cerrar_todo(c)
+    guardar_ventanas()
+    br = sys.modules["pedidos_agenda_bridge"]
+
+    def _e(pid, hotel, nombre, pedido, prov, estado, causa, dias, nivel, reclamado=False):
+        return {"pedido_id": pid, "hotel": hotel, "hotel_nombre": nombre, "pedido": pedido, "proveedor": prov,
+                "estado": estado, "causa": causa, "dias": dias, "nivel": nivel, "reclamado": reclamado}
+    datos = {"tipo": "resumen_alertas", "version": 1, "fecha": datetime.now().strftime("%Y-%m-%d"),
+             "totales": {"urgente": 2, "aviso": 1, "supervision": 1, "reclamados": 1},
+             "secciones": [
+                 {"clave": "urgente", "icono": "🔴", "titulo": "Urgentes", "elementos": [
+                     _e(1, "PR", "HOTEL DEMO", "SAP 4500102", "Suministros Atlántico S.L.", "Enviado al proveedor",
+                        "27 días sin respuesta", 27, "urgente", True),
+                     _e(2, "PR", "HOTEL DEMO", "Nº 1031", "Frutas Demo S.A.", "Entrega parcial",
+                        "Entrega prevista superada hace 3 día(s)", 3, "urgente")]},
+                 {"clave": "aviso", "icono": "🟡", "titulo": "Avisos", "elementos": [
+                     _e(3, "PR", "HOTEL DEMO", "SAP 4500117", "Limpieza Insular S.L.", "Enviado al proveedor",
+                        "16 días sin respuesta", 16, "aviso")]},
+                 {"clave": "supervision", "icono": "👁", "titulo": "Supervisión · urgentes de otros hoteles",
+                  "elementos": [_e(4, "DM", "HOTEL MUESTRA", "SAP 4500140", "Bebidas Ejemplo S.L.",
+                                   "Enviado al proveedor", "31 días sin respuesta", 31, "urgente")]}]}
+    av = br._popup_desde_push({"titulo": "🔔 Alertas de pedidos", "nivel": "urgente", "mensaje": "", "datos": datos})
+    c.g["mostrar_alerta"](av)
+
+
 # ── 6. Chat ──────────────────────────────────────────────────────────────────
 def chat(c):
     cerrar_todo(c)
@@ -787,6 +814,9 @@ PASOS = [
     ("popup agenda", popup(AVISO_AGENDA, "HOY:demo"), 2500), ("popup agenda ver", popup_ver("u_popup_aviso", [("Silenciar", 1, "b"), ("Desactivar", 2, "tr"), ("Entendido", 3, "l")]), 1500),
     ("popup vacaciones", popup_vacaciones, 2500), ("popup vacaciones ver", popup_vacaciones_ver, 2500), ("correo ver", correo_ver, 1000),
     ("popup pedidos", aviso_pedidos, 2500), ("popup pedidos ver", popup_ver("u_popup_pedidos"), 1500),
+    ("popup resumen", aviso_resumen, 2500),
+    ("popup resumen ver", popup_ver("u_popup_resumen", [("2 urgentes", 1, "b"), ("Abrir ↗", 2, "l"),
+                                                        ("Abrir Control Pedidos", 3, "t"), ("Entendido", 4, "t")]), 1500),
     ("chat", chat, 2500), ("chat privado", chat_privado, 2500), ("chat ver", chat_ver, 1500), ("chat emoticonos", chat_emoticonos, 2000), ("chat móvil", chat_movil_ver, 2000), ("chat nueva", chat_nueva_ver, 1500),
     ("chat avisos", chat_avisos, 2500), ("chat avisos elegir", chat_avisos_elegir, 2500), ("chat avisos ver", chat_avisos_ver, 2000),
     ("grupo", grupo_info, 2500), ("grupo ver", grupo_info_ver, 1000),

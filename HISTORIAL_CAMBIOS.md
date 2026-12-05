@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-05 19:20 — [Infra] Activo Operacional: la revisión de seguridad de las PR solo para avisos graves o críticos (v1.18.7)
+
+- Un aviso moderado nuevo en `glob` (GHSA-c6wh-w8c3-cv3g), al que se llega por `exceljs` → `archiver`, dejaba en rojo todas las PR de Activo Operacional aunque las pruebas pasaran. No afecta a la aplicación, que solo crea Excel en memoria; la corrección que propone npm bajaría `exceljs` a una versión antigua y rompería la exportación a Excel.
+- `npm audit` de las PR (backend y frontend) solo deja la PR en rojo con avisos graves o críticos; los moderados se siguen viendo en el registro. La aplicación no cambia.
+- Pendiente: volver a la comprobación completa cuando `exceljs` o `archiver` publiquen la corrección.
+- Probado en local: pruebas sin base de datos, compilación del frontend y la revisión con el nivel nuevo.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/activo-operacional-princess/pull/9
+
+---
+
 ## 2026-12-05 19:15 — [Infra] CHANGELOG e historiales: solo la actualización realizada
 
 - Regla nueva en la sección común de los siete `CLAUDE.md`: las entradas de CHANGELOG, historiales y notas de versión describen solo la actualización (qué cambia, la causa si la hay, lo probado y lo no probado), sin «Víctor pide», «Víctor dice», «petición de Víctor» ni citas. Las entradas anteriores no se reescriben.

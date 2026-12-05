@@ -51,6 +51,20 @@
 
 ---
 
+## 2026-12-05 10:40 — [Control Pedidos] Correos en cola: los envía el servidor si nadie lo ha hecho en 10 minutos (v12.34.54)
+
+Petición de Víctor: «¿Es posible que cuando llega al chat la comunicación de correos en cola, se adjunte un botón en el que se pueda abrir en el móvil la web solo para permitir los envíos? Sin tener que ir a un PC para esto».
+
+- Hasta ahora, los correos automáticos de la cola (envíos y reclamaciones a proveedores, cambios de estado, solicitudes de acceso…) solo salían desde el navegador de alguien de compras o admin con la web abierta. Si nadie la abría, esperaban y el chat avisaba.
+- Se le propusieron tres opciones (un enlace para abrir la web en el móvil, un botón en el chat que los envía, o que el servidor los envíe solo) y Víctor eligió la tercera: el servidor ya sabía mandar correos por EmailJS, así salen los códigos de acceso.
+- Ahora, de lunes a viernes de 7:00 a 21:00, cada 10 minutos, el servidor envía los correos que llevan más de 10 minutos en cola, igual que lo haría el navegador: mismas copias, mismo «Responder a» y mismas casillas de comunicado en el pedido. Fuera de ese horario todo sigue como antes: no salen correos de madrugada ni en fin de semana.
+- El navegador sigue enviando como siempre; el servidor solo coge lo que nadie ha enviado. El aviso del chat queda solo para lo que no haya podido salir, con el motivo (por ejemplo, cupo de EmailJS agotado o una cuenta sin Private Key).
+- Manuales de Administrador y Comprador al día (ya no hace falta dejar la web abierta) y regenerados con datos inventados.
+- Pruebas en local: prueba nueva de la cola (24 comprobaciones, con EmailJS simulado), las pruebas de flujo, avisos, hotel de pruebas, rotación de EmailJS y migraciones, las huellas y el e2e en navegador. Queda por comprobar en Render que las cuentas de EmailJS tienen la Private Key y que sale un correo real.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/175 (historial en https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/168)
+
+---
+
 ## 2026-12-05 10:30 — [Consola Registro Info] La ventana de equivalencias sale al momento (v10.4.64)
 Petición de Víctor: que la ventana de equivalencias cargue más rápido. Lo que tardaba era leer el catálogo (unos 7 s), no pintar las filas, así que no se ha puesto paginación. Ahora:
 - el catálogo se lee unas cinco veces más rápido, solo con lo que necesita la ventana;

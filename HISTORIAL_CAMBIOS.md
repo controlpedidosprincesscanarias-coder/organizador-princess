@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-05 09:00 — [Consola Registro Info] Fórmulas como en Excel en la ventana de equivalencias (v10.4.62)
+Petición de Víctor: la casilla de la equivalencia acepta una fórmula sencilla como en Excel (por ejemplo =1000/12). Al pulsar Intro o salir de la casilla queda su resultado (83,333333), que es lo que se guarda en el catálogo y en la web. Solo se admiten números, + - * / y paréntesis; si la fórmula no vale (por ejemplo, divide entre 0), se queda en rojo, abajo se explica el motivo y no se puede guardar. Manual regenerado. Probado: las 562 pruebas de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/97
+
 ## 2026-12-04 21:45 — [Consola Registro Info] Rueda y cursor en la ventana de equivalencias; fecha del Purchasing en «Materiales a reactivar» (v10.4.60)
 Petición de Víctor:
 - **Rueda del ratón:** en las tablas dejaba de funcionar al pasar por encima de las filas. Ya funciona en toda la ventana; corregido también en Asignar SAP y en la guía de los listados de SAP.

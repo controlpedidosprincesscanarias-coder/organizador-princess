@@ -51,6 +51,27 @@
 
 ---
 
+## 2026-12-05 20:10 — [Organizador] Ventana «Alertas de pedidos»: todos los pedidos en alerta en una sola ventana (v4.18.86)
+
+- Nueva ventana «Alertas de pedidos» (`app/ui/popup_resumen.py`, textos sin Tk en `app/utils/resumen_alertas.py`), con el aspecto del Organizador (azul marino y dorado): cabecera con el número de pedidos, la fecha y pastillas con urgentes, avisos, supervisión y reclamados hoy; lista por apartados (🔴 Urgentes, 🟡 Avisos, 👁 Supervisión) con una tarjeta por pedido (proveedor, días, hotel, pedido, estado, causa y «📧 Reclamado hoy al proveedor») y «Abrir ↗», que abre ese pedido en Control Pedidos (`?pedido=ID`); pie con «Abrir Control Pedidos» y «Entendido».
+- La pinta el aviso que Control Pedidos v12.34.56 manda con `datos` (resumen de las alertas diarias). Si `/api/bridge/alertas` trae varias alertas a la vez, también salen en esta ventana; una sola, en la de siempre. Misma cola, sonido y cierre automático a los 10 minutos que los demás avisos de Control Pedidos. Sin `datos` (Control Pedidos anterior), como antes.
+- Manual de usuario regenerado con la ventana nueva (datos de ejemplo) y resumen del manual consultable al día.
+- Probado en local: `test_resumen_alertas.py` (nuevo: textos, puente y la ventana con pantalla virtual: apartados, tarjetas, «Abrir ↗», Escape, alto máximo y rueda del ratón) y el resto de pruebas del Organizador. No probado: en Windows (aspecto con Segoe UI, emoticonos de un color, escalado, navegador predeterminado).
+- PR: https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/171
+
+---
+
+## 2026-12-05 20:00 — [Control Pedidos] Alertas diarias de pedidos: un solo resumen por persona en el chat y en el Organizador (v12.34.56)
+
+- La tarea de alertas diarias mandaba un mensaje al chat y una ventana emergente del Organizador por cada pedido en alerta. Ahora, en cada pasada, cada persona recibe un solo mensaje (partido en varios numerados si es muy largo) y una sola ventana con todos sus pedidos: 🔴 urgentes, 🟡 avisos y 👁 supervisión (urgentes de otros hoteles, sin repetir los propios), cada uno con hotel, pedido, proveedor, estado y la causa (días sin respuesta o fecha de entrega) y «📧 reclamado hoy» si se ha escrito al proveedor (`servicios/resumen_alertas.py`).
+- Mismos destinatarios (Configuración de Avisos), regla del hotel PR y silencio total. `whatsapp_log` sigue registrando por pedido y persona: ciclos de reenvío y deduplicación sin cambios. El envío manual desde la pantalla de Alertas sigue siendo de un pedido.
+- Columna nueva `bridge_notificaciones.datos` (migración automática, paso 131) que `/api/bridge/notificaciones` devuelve para el Organizador v4.18.86; los anteriores ven un texto llano con los 12 primeros pedidos.
+- Corregido (commit propio): la copia de supervisión de pedidos urgentes, cambios de estado urgentes y pedidos nuevos sujetos a techo del hotel PR llegaba a los admins reales; ahora solo a «usuario prueba».
+- Probado en local (Postgres): `tests/test_resumen_alertas.py` (nuevo), `test_hotel_pruebas.py`, `test_flujo.py`, `test_migraciones.py`, huellas y pruebas de avisos. No probado: con el servicio del chat real.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/178
+
+---
+
 ## 2026-12-05 19:20 — [Infra] Activo Operacional: la revisión de seguridad de las PR solo para avisos graves o críticos (v1.18.7)
 
 - Un aviso moderado nuevo en `glob` (GHSA-c6wh-w8c3-cv3g), al que se llega por `exceljs` → `archiver`, dejaba en rojo todas las PR de Activo Operacional aunque las pruebas pasaran. No afecta a la aplicación, que solo crea Excel en memoria; la corrección que propone npm bajaría `exceljs` a una versión antigua y rompería la exportación a Excel.

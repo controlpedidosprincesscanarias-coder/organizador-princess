@@ -61,6 +61,7 @@ Petición de Víctor: «¿Es posible que cuando llega al chat la comunicación d
 - El navegador sigue enviando como siempre; el servidor solo coge lo que nadie ha enviado. El aviso del chat queda solo para lo que no haya podido salir, con el motivo (por ejemplo, cupo de EmailJS agotado o una cuenta sin Private Key).
 - Manuales de Administrador y Comprador al día (ya no hace falta dejar la web abierta) y regenerados con datos inventados.
 - Pruebas en local: prueba nueva de la cola (24 comprobaciones, con EmailJS simulado), las pruebas de flujo, avisos, hotel de pruebas, rotación de EmailJS y migraciones, las huellas y el e2e en navegador. Queda por comprobar en Render que las cuentas de EmailJS tienen la Private Key y que sale un correo real.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/175 (historial en https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/168)
 
 ---
 

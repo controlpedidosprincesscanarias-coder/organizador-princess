@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-05 21:45 — [Infra] Limpieza de pendientes: lo ya probado en Windows sale de las listas
+- `PENDIENTES.md` de Control Pedidos: se retiran la sincronización de la agenda del Organizador (v4.18.66/v4.18.68, probada en Windows en dos PC con el mismo usuario), el aspecto nuevo de Agenda, Calendario, Vacaciones y Festivos (v4.18.72, visto en Windows) y las tres notas ya cerradas (Private Key de EmailJS, proveedor asignado a mano en cotización y auditoría del 9 sep 2026), con un apartado «Cerrado» que remite al CHANGELOG. Siguen pendientes la unión con Catálogo Asignaciones y la migración de Render a Docker.
+- `CLAUDE.md` del Organizador, «Pendientes para la próxima versión»: marcados como probados en Windows la agenda sincronizada, el aspecto nuevo del calendario, los sonidos del chat y el «Manual de uso» (queda la parte del móvil) y el cierre diario a las 22:00. Siguen por probar «Mi Usuario» automático, abrir adjuntos con «Vista protegida», «Actualizar ahora» dos veces seguidas y la ventana «Alertas de pedidos».
+- Solo documentación: no cambia ninguna aplicación ni su versión.
+
 ## 2026-12-05 21:40 — [DALI] Administración › Artículos con DALI / SAP y copiar; descripción SAP de 40 caracteres (v1.20.96)
 
 - **Administración › Artículos:** selector **DALI / SAP**, el mismo de la pantalla principal (en SAP, primero el código SAP, la descripción SAP y su grupo), y **clic derecho para copiar** códigos, artículo y proveedor, como en el catálogo. La búsqueda de esa pantalla corta la anterior al seguir escribiendo; en el servidor ya era la misma que la del catálogo, con sus mejoras.

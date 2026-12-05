@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-05 22:30 — [Consola Registro Info] El catálogo Excel cambia solo lo necesario y el PRECIO NUEVO de la Acción 6 pasa al catálogo y a la web (v10.4.68)
+- **Catálogo Excel:** al regenerar `catalogo-dali-completo.xlsx` (final de la Acción 1 y Acción 2) ya no se vuelve a escribir entero. Si no cambia nada, el archivo no se toca; si cambia algo, solo se escriben las celdas distintas (las demás conservan su valor y su formato), las filas nuevas toman el formato de la primera y las que sobran se quitan. La consola dice cuántas filas cambiaron, cuántas son nuevas y cuántas se quitaron. Un catálogo con columnas antiguas se escribe entero, como antes. Era la única escritura del catálogo que lo reescribía entero. Medido con un catálogo inventado de 30.000 artículos: sin cambios, 1,3 s (antes 5,8 s); con cambios, 12,4 s, porque hay que abrir el archivo para conservar su formato.
+- **PRECIO NUEVO:** al guardar el Registro Info hecho con una plantilla de la Acción 6 devuelta por el proveedor, el PRECIO NUEVO pasa también al catálogo y a Catálogo Asignaciones, en los artículos DALI de la tarifa cuyo proveedor asignado es el de la tarifa (igual o parecido al 90 %). Los de otro proveedor o que no están en el catálogo se dicen en la consola y no cambian. Con una tarifa sin PRECIO NUEVO no cambia nada. Manual regenerado.
+- Probado en local: 22 pruebas nuevas y las 600 en verde; manual regenerado con capturas de datos inventados. No probado: en Windows con el catálogo real en la unidad de red (tiempos, y que Excel abre el archivo retocado sin avisos) ni con una plantilla real devuelta por un proveedor y el envío real a la web.
+
+## 2026-12-05 21:45 — [Infra] Limpieza de pendientes: lo ya probado en Windows sale de las listas
+- `PENDIENTES.md` de Control Pedidos: se retiran la sincronización de la agenda del Organizador (v4.18.66/v4.18.68, probada en Windows en dos PC con el mismo usuario), el aspecto nuevo de Agenda, Calendario, Vacaciones y Festivos (v4.18.72, visto en Windows) y las tres notas ya cerradas (Private Key de EmailJS, proveedor asignado a mano en cotización y auditoría del 9 sep 2026), con un apartado «Cerrado» que remite al CHANGELOG. Siguen pendientes la unión con Catálogo Asignaciones y la migración de Render a Docker.
+- `CLAUDE.md` del Organizador, «Pendientes para la próxima versión»: marcados como probados en Windows la agenda sincronizada, el aspecto nuevo del calendario, los sonidos del chat y el «Manual de uso» (queda la parte del móvil) y el cierre diario a las 22:00. Siguen por probar «Mi Usuario» automático, abrir adjuntos con «Vista protegida», «Actualizar ahora» dos veces seguidas y la ventana «Alertas de pedidos».
+- Solo documentación: no cambia ninguna aplicación ni su versión.
+
 ## 2026-12-05 21:40 — [DALI] Administración › Artículos con DALI / SAP y copiar; descripción SAP de 40 caracteres (v1.20.96)
 
 - **Administración › Artículos:** selector **DALI / SAP**, el mismo de la pantalla principal (en SAP, primero el código SAP, la descripción SAP y su grupo), y **clic derecho para copiar** códigos, artículo y proveedor, como en el catálogo. La búsqueda de esa pantalla corta la anterior al seguir escribiendo; en el servidor ya era la misma que la del catálogo, con sus mejoras.

@@ -17,7 +17,7 @@
 >    archivos individuales modificados o creados, indicando su ruta
 >    dentro del proyecto.
 > 2. Toda entrega debe registrar una entrada nueva aquí (más reciente
->    arriba) y en `CHANGELOG.md`, describiendo petición, causa/hallazgo
+>    arriba) y en `CHANGELOG.md`, describiendo el cambio, causa/hallazgo
 >    y corrección aplicada.
 > 3. `README.md`: la línea "Versión actual" se actualiza en **todas**
 >    las entregas, sin excepción (no solo cuando el cambio es visible) —
@@ -48,6 +48,24 @@
 >    recuadro "✅ RESUELTO" añadido) sigue existiendo fuera de este repo.
 >    A partir de aquí, las entradas de norma 5 pueden limitarse a "no
 >    existe en este repo" sin repetir la explicación completa.
+
+---
+
+## 2026-12-05 19:15 — [Infra] CHANGELOG e historiales: solo la actualización realizada
+
+- Regla nueva en la sección común de los siete `CLAUDE.md`: las entradas de CHANGELOG, historiales y notas de versión describen solo la actualización (qué cambia, la causa si la hay, lo probado y lo no probado), sin «Víctor pide», «Víctor dice», «petición de Víctor» ni citas. Las entradas anteriores no se reescriben.
+- En las normas de este historial, «describiendo petición» pasa a «describiendo el cambio».
+- PR en los siete repositorios (enlaces en la PR de Control Pedidos).
+
+---
+
+## 2026-12-05 19:10 — [Consola Registro Info] Lectura de los Excel grandes 6-7 veces más rápida, con python-calamine (v10.4.66)
+
+- Revisión de si Rust podía mejorar alguna aplicación: reescribir no compensa en ninguna (lo que iba lento eran algoritmos, red o base de datos, ya resueltos sin cambiar de lenguaje). En la Consola sí ayuda python-calamine, una librería de Python hecha en Rust, para leer los Excel grandes.
+- Nuevo lector común (`app/comun/lector_excel.py`) que da exactamente los mismos datos que antes y, si la librería falla, lee como siempre. Lo usan el catálogo, Productos.xlsx, Listas de productos, ARTICULOS_DALI y los Purchasing. Para escribir los Excel no cambia nada.
+- Medido con datos inventados del tamaño real: leer catálogo (30.000 artículos), Productos (45.000) y Listas de productos (120.000 filas) pasa de 20,8 s a 3,2 s. Se nota en la Acción 2 y en cada envío a Catálogo Asignaciones.
+- Pruebas en local: 9 nuevas (mismos datos que antes, celda a celda, en cada función que lo usa) y las 577 en verde, también sin la librería. Compilado con PyInstaller en Linux. Queda por medir en Windows con los archivos reales en la unidad de red.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/99
 
 ---
 

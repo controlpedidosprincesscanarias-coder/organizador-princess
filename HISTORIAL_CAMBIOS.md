@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-09 18:10 — [Consola Registro Info] Auditoría: registro de errores, limpieza de código, un solo manual y pruebas en cada PR (v10.4.70)
+- **Auditoría** de todo el repositorio (seguridad, dependencias, código sin uso, archivos grandes, pruebas y tamaño). Resultado general bueno: dependencias fijas sin fallos conocidos, credenciales cifradas con DPAPI, sin datos reales en git y actualizador con HTTPS verificado y SHA-256 obligatorio.
+- **Errores inesperados:** un error sin capturar en una tarea en segundo plano (hay 29) o en una ventana ya no se pierde. Sale en rojo en la consola, completo en `RECURSOS/consola_errores.txt` (fecha, usuario, equipo y versión) y la barra deja de girar con «Error inesperado: ver la consola».
+- **Correcciones:** al abrir el Excel de una tarifa ya no se usa la shell (una ruta con «&» rompía el comando); una sola versión de la función que borra filas de los Purchasing (las pruebas comprobaban una copia antigua y no la que usa la aplicación); se quita del historial de la Consola una contraseña antigua de hojas Excel que ya no usaba el código (el repositorio es público).
+- **Limpieza:** fuera la descarga antigua del catálogo (~250 líneas sin uso desde el 13 nov 2026) y otras funciones y variables sin uso.
+- **Manual:** una sola copia en el repositorio (`assets/`, la que va dentro del `.exe`); el Word y el PDF repetido de `docs/` ya no se suben (sumaban ~17 MB en cada regeneración).
+- **Pruebas en cada PR:** nuevo workflow `pruebas.yml` (Windows, mismas dependencias que la compilación).
+- Probado en local: 608 pruebas en verde (11 nuevas) y prueba de humo con la ventana real en pantalla virtual. No probado: en Windows con el `.exe` (archivo de errores en la unidad de red con varios PC y abrir un Excel con «&» en la ruta).
+
 ## 2026-12-05 22:30 — [Consola Registro Info] El catálogo Excel cambia solo lo necesario y el PRECIO NUEVO de la Acción 6 pasa al catálogo y a la web (v10.4.68)
 - **Catálogo Excel:** al regenerar `catalogo-dali-completo.xlsx` (final de la Acción 1 y Acción 2) ya no se vuelve a escribir entero. Si no cambia nada, el archivo no se toca; si cambia algo, solo se escriben las celdas distintas (las demás conservan su valor y su formato), las filas nuevas toman el formato de la primera y las que sobran se quitan. La consola dice cuántas filas cambiaron, cuántas son nuevas y cuántas se quitaron. Un catálogo con columnas antiguas se escribe entero, como antes. Era la única escritura del catálogo que lo reescribía entero. Medido con un catálogo inventado de 30.000 artículos: sin cambios, 1,3 s (antes 5,8 s); con cambios, 12,4 s, porque hay que abrir el archivo para conservar su formato.
 - **PRECIO NUEVO:** al guardar el Registro Info hecho con una plantilla de la Acción 6 devuelta por el proveedor, el PRECIO NUEVO pasa también al catálogo y a Catálogo Asignaciones, en los artículos DALI de la tarifa cuyo proveedor asignado es el de la tarifa (igual o parecido al 90 %). Los de otro proveedor o que no están en el catálogo se dicen en la consola y no cambian. Con una tarifa sin PRECIO NUEVO no cambia nada. Manual regenerado.

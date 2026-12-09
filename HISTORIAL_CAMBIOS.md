@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 03:50 — [Catálogo Asignaciones] emailjs 5: la librería de los correos a proveedores al día (v1.22.6)
+- **@emailjs/browser 4 → 5**, con la que la web envía los correos de Documentación faltante. No cambia el código ni lo que se envía.
+- Probado en local: con datos inventados y sin enviar nada, la versión 5 manda la misma petición que la 4 y los errores llegan igual; la web recorrida en modo demo sale idéntica y sin errores. No probado: un envío real.
+
 ## 2026-12-10 03:20 — [Catálogo Asignaciones + Activo Operacional] dotenv 18 y dependencias del servidor de Activo Operacional al día (v1.22.5 · AO v1.18.10)
 - **Las dos apps:** dotenv 16 → 18 (la librería que lee el `.env` en local), sin el aviso que ahora escribe en el registro al arrancar. En Render no cambia nada.
 - **Activo Operacional:** librería de Supabase, de PDF (pdfkit 0.15 → 0.21) y de imágenes (sharp) al día, de la primera PR de Dependabot. Un PDF de prueba con lo mismo que usan sus PDF (páginas numeradas, logo, miniaturas) sale idéntico con las dos versiones.

@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 00:20 — [Catálogo Asignaciones] Dependabot ordenado y dependencias menores al día (v1.22.1)
+- **Dependencias:** librería de Supabase y de PDF (pdfkit 0.15 → 0.21) al día, y las acciones de GitHub a su versión 7, fijadas por su commit. El PDF de «Exportar PDF» sale idéntico con la librería nueva (mismas páginas, texto e imagen, salvo la hora).
+- **Dependabot:** en npm solo propone subidas menores; las mayores (express 5, react 19, vite 8, dotenv 18, emailjs 5) quedan pendientes para hacerlas a mano, cada una en su entrega. Sus cinco PR se han cerrado.
+- Probado en local: 167 pruebas del backend y 34 del frontend tras instalar desde cero; compilación; PDF comparados página a página. No probado: el PDF de documentación faltante con la librería nueva (usa las mismas funciones) ni en Render.
+
 ## 2026-12-09 23:55 — [Catálogo Asignaciones] Orden y documentación; las subidas de imágenes y PDF comprueban su contenido (v1.22.0)
 - **Numeración:** Catálogo Asignaciones pasa a la serie 1.22 (1.20.99 → 1.22.0 → 1.22.1…).
 - **Archivos subidos:** las imágenes y fichas PDF se comprueban por su contenido, no solo por el tipo que manda el navegador. Un archivo que no es imagen o PDF de verdad se rechaza; una foto PNG con extensión «.jpg» se sigue aceptando.

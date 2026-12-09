@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-09 18:30 — [Consola Registro Info] El generador de RINFO desde un Purchasing, repartido por temas sin cambiar el código (v10.4.72)
+- **Orden:** `generador_existente.py` (4.441 líneas, una sola clase) se reparte por hojas del Purchasing en cinco módulos: Hoja 1, Hoja 2, Hoja 3, periodos heredados de la Hoja 3 y bajas. En el original quedan el orquestador, la lectura del Purchasing y la tarifa, la preparación del archivo y el resumen (~1.000 líneas). Ninguna parte pasa de ~1.000 líneas.
+- **Sin cambios de funcionamiento:** cada método se ha copiado tal cual; la huella del código de los 46 métodos y atributos de la clase es la misma antes y después.
+- Probado en local: 612 pruebas en verde (4 nuevas: cada paso en su módulo, sin métodos repetidos entre partes y tamaño máximo de cada parte). No probado: en Windows generar un RINFO completo desde un Purchasing real con la v10.4.72.
+
 ## 2026-12-09 18:10 — [Consola Registro Info] Auditoría: registro de errores, limpieza de código, un solo manual y pruebas en cada PR (v10.4.70)
 - **Auditoría** de todo el repositorio (seguridad, dependencias, código sin uso, archivos grandes, pruebas y tamaño). Resultado general bueno: dependencias fijas sin fallos conocidos, credenciales cifradas con DPAPI, sin datos reales en git y actualizador con HTTPS verificado y SHA-256 obligatorio.
 - **Errores inesperados:** un error sin capturar en una tarea en segundo plano (hay 29) o en una ventana ya no se pierde. Sale en rojo en la consola, completo en `RECURSOS/consola_errores.txt` (fecha, usuario, equipo y versión) y la barra deja de girar con «Error inesperado: ver la consola».

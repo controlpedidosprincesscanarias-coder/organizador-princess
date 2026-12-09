@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 00:50 — [Catálogo Asignaciones] Manuales más ligeros y fuera los CSV de la carga inicial (v1.22.2)
+- **Manuales:** las capturas se guardan a 1600 px y 256 colores, y el PDF de cada manual queda solo donde lo usa la web (zona «Manual»). Se ven igual, con las mismas páginas y el mismo índice de búsqueda; en el repositorio pasan de 24,9 MB a 9,2 MB, y regenerar el de administración sumará unos 6,6 MB en vez de 17. El generador lo hace solo a partir de ahora.
+- **Datos reales:** fuera del repositorio los CSV de la carga inicial de agosto (el catálogo con datos reales); una instalación nueva carga el catálogo con «Importar Excel». Siguen en el historial de git, así que el repositorio sigue siendo privado.
+- Probado en local: páginas e índice iguales, páginas comparadas como imagen, 167 pruebas del backend y 34 del frontend. No probado: regenerar un manual desde las capturas con el paso nuevo; abrir los manuales en la web tras el despliegue.
+
 ## 2026-12-10 00:20 — [Catálogo Asignaciones] Dependabot ordenado y dependencias menores al día (v1.22.1)
 - **Dependencias:** librería de Supabase y de PDF (pdfkit 0.15 → 0.21) al día, y las acciones de GitHub a su versión 7, fijadas por su commit. El PDF de «Exportar PDF» sale idéntico con la librería nueva (mismas páginas, texto e imagen, salvo la hora).
 - **Dependabot:** en npm solo propone subidas menores; las mayores (express 5, react 19, vite 8, dotenv 18, emailjs 5) quedan pendientes para hacerlas a mano, cada una en su entrega. Sus cinco PR se han cerrado.

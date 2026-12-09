@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-09 22:30 — [Catálogo Asignaciones] Errores: ninguna petición colgada, mensajes internos al registro y arranque seguro (v1.20.98)
+- **Peticiones colgadas:** si una parte del servidor fallaba sin recoger su error, el navegador esperaba hasta agotar el tiempo. Ahora todas las rutas van envueltas y el error responde al momento.
+- **Mensajes internos:** los de la base de datos, Supabase, la red o JavaScript ya no salen a la pantalla; el usuario ve «Ha fallado algo en el servidor…» y el detalle queda en el registro de Render con la ruta. Los mensajes propios de la aplicación salen igual.
+- **Inicio de sesión con la base caída:** ya no dice «Email o contraseña incorrectos» ni lo cuenta como intento fallido; dice que no se ha podido comprobar el acceso.
+- **Arranque:** el servidor no arranca sin `SESSION_SECRET` ni, en producción, sin `CORS_ORIGIN` (en Render ya están).
+- Los errores que se ignoraban sin dejar rastro (9 en el servidor y 6 en la web) quedan en el registro; en la carga masiva, la fila avisa si no se ha guardado el código de proveedor.
+- Probado en local: 160 pruebas del backend (9 nuevas) y 34 del frontend; compilación; servidor arrancado con la base apagada (mensajes y registro como se espera). No probado: en Render; comprobar que llega a «Live» tras el despliegue.
+
 ## 2026-12-09 21:30 — [Catálogo Asignaciones] «Exportar Excel/PDF» saca lo mismo que ve cada hotel en pantalla (v1.20.97)
 - **Causa** (auditoría del 9 dic: seguridad, código, pruebas y documentación): la exportación tenía su propia copia de la búsqueda y se había quedado sin el filtro por hotel. Un usuario de hotel, o un administrador con hoteles acotados, exportaba también los artículos de proveedores que el Rutómetro no lleva a sus hoteles, y con el proveedor y el precio generales en vez de los de su asignación local vigente. La búsqueda de la exportación tampoco encontraba por código de proveedor ni por proveedor local.
 - **Cambio:** la búsqueda y lo que ve cada hotel están ahora en un solo sitio (`controllers/articulos/busquedaVisionado.js`), que usan el listado y la exportación. La selección a mano lleva también el proveedor y el precio local. El administrador principal y «Incluir no activos» siguen exportando el catálogo general, como en pantalla.

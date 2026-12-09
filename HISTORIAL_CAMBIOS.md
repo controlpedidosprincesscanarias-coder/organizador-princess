@@ -51,6 +51,17 @@
 
 ---
 
+## 2026-12-09 19:10 — [Consola Registro Info] Los errores que la Consola ignoraba sin decir nada ahora avisan (v10.4.74)
+- **Revisados** los 44 sitios del código que ignoraban cualquier error. Siete escondían problemas reales y ahora avisan en la consola:
+  - configuración dañada (la Consola olvidaba la carpeta del proyecto; ahora guarda una copia `tarifa_config.dañado.json`) o que no se puede guardar;
+  - comprobación de códigos DALI que faltan sin hacer (parecía que no faltaba ninguno);
+  - descripciones de una tarifa [INCOMPLETO] sin leer;
+  - un RINFO a medias que no se pudo borrar tras un error (quedaba en TARIFAS pareciendo bueno);
+  - un paso del RINFO que fallaba sin rastro (ahora va al registro de errores);
+  - «Abrir» del RINFO terminado que no hacía nada si fallaba (ahora lo dice, y Excel sale delante).
+- Los demás son de verdad sin importancia (colores, iconos, ventanas ya cerradas) y llevan escrito el motivo; una prueba impide añadir otro sin él.
+- Probado en local: 626 pruebas en verde (14 nuevas). No probado: en Windows (configuración en la unidad de red sin permiso de escritura, un RINFO abierto en Excel al fallar y «Abrir» sin Excel).
+
 ## 2026-12-09 18:30 — [Consola Registro Info] El generador de RINFO desde un Purchasing, repartido por temas sin cambiar el código (v10.4.72)
 - **Orden:** `generador_existente.py` (4.441 líneas, una sola clase) se reparte por hojas del Purchasing en cinco módulos: Hoja 1, Hoja 2, Hoja 3, periodos heredados de la Hoja 3 y bajas. En el original quedan el orquestador, la lectura del Purchasing y la tarifa, la preparación del archivo y el resumen (~1.000 líneas). Ninguna parte pasa de ~1.000 líneas.
 - **Sin cambios de funcionamiento:** cada método se ha copiado tal cual; la huella del código de los 46 métodos y atributos de la clase es la misma antes y después.

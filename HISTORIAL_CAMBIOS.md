@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 05:30 — [Catálogo Asignaciones + Activo Operacional] express 5 en los dos servidores (v1.22.8 · AO v1.18.12)
+- **express 4 → 5**, el marco de los dos servidores. Las rutas, sus permisos y sus respuestas no cambian. Con ella quedan hechas todas las subidas mayores que tenían pendientes las dos apps.
+- Lo único que cambiaba de verdad: en express 5, una petición sin cuerpo dejaba sin definir los datos recibidos (antes, un objeto vacío), y eso habría roto varias pantallas. Las dos apps lo dejan como antes con el mismo ajuste.
+- Probado en local: pruebas de las dos apps (en el catálogo, la que repasa todas las rutas y sus permisos sale igual), las 67 rutas de Activo Operacional con el mismo resultado en express 4 y 5, y los servidores arrancados. No probado: con base de datos ni en Render.
+
 ## 2026-12-10 04:40 — [Catálogo Asignaciones + Activo Operacional] react 19 en las dos webs (v1.22.7 · AO v1.18.11)
 - **react 18 → 19** en las dos webs. Se ven y funcionan igual; el código no cambia.
 - Probado en local con los generadores de capturas de los manuales (datos inventados): 36 pantallas del catálogo y 54 de Activo Operacional con react 18 y con 19, idénticas salvo las que llevan la hora del momento; en modo desarrollo, ningún error ni aviso de React. No probado: con el backend real ni en Render.

@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 01:30 — [Catálogo Asignaciones + Activo Operacional] ⚠️ Quitar las tablas del agente local y comprobación de migraciones al día (v1.22.3 · AO v1.18.8)
+- **Migración nueva, a aplicar a mano** (`2026-12-09_quitar_tablas_agente_local.sql`): borra las dos colas del agente local de la oficina, sin uso desde que se quitó el agente (v1.20.94). ⚠️ Borra datos, solo el historial de aquellas peticiones. Se puede aplicar en cualquier momento y repetir sin problema.
+- **Activo Operacional:** la consulta que comprueba qué migraciones faltan en la base compartida solo llegaba a las del catálogo de octubre; ahora incluye las de noviembre y diciembre y esta.
+- Probado en una base PostgreSQL local con todas las migraciones de las dos apps: borra las tablas, una segunda vez no da error y la comprobación pasa a ✅. No probado: contra la base de producción.
+
 ## 2026-12-10 00:50 — [Catálogo Asignaciones] Manuales más ligeros y fuera los CSV de la carga inicial (v1.22.2)
 - **Manuales:** las capturas se guardan a 1600 px y 256 colores, y el PDF de cada manual queda solo donde lo usa la web (zona «Manual»). Se ven igual, con las mismas páginas y el mismo índice de búsqueda; en el repositorio pasan de 24,9 MB a 9,2 MB, y regenerar el de administración sumará unos 6,6 MB en vez de 17. El generador lo hace solo a partir de ahora.
 - **Datos reales:** fuera del repositorio los CSV de la carga inicial de agosto (el catálogo con datos reales); una instalación nueva carga el catálogo con «Importar Excel». Siguen en el historial de git, así que el repositorio sigue siendo privado.

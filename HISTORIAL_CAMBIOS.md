@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 02:45 — [Catálogo Asignaciones] vite 8: la web se compila con la versión nueva (v1.22.4)
+- **vite 6 → 8**, la herramienta que compila la web (pendiente desde noviembre). La web se ve y funciona igual; compilarla pasa de 1,1 s a 0,15 s. Pide Node 22.12 o posterior, que queda fijado para Render.
+- Probado en local: la web recorrida en modo demo con la versión vieja y la nueva (login, catálogo, búsqueda, ficha, Administración, Manual y notas de la versión), con 7 capturas idénticas píxel a píxel y sin errores; servidor de desarrollo, `vite preview` y pruebas. No probado: con el backend real ni en Render.
+
 ## 2026-12-10 02:10 — [Activo Operacional] Errores y GitHub, como en Catálogo Asignaciones (v1.18.9)
 - **Mensajes internos:** los de la base de datos o de la red (por ejemplo, «…: fetch failed» de Control de Pedidos) ya no salen a la pantalla; el usuario ve «Ha fallado algo en el servidor…» y el detalle queda en el registro de Render. Usa el mismo módulo que Catálogo Asignaciones, copiado igual.
 - **Arranque:** en producción no arranca sin `CORS_ORIGIN` (en Render ya está). Un JSON mal formado responde 400 en vez de 500.

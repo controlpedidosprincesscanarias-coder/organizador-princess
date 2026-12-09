@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 03:20 — [Catálogo Asignaciones + Activo Operacional] dotenv 18 y dependencias del servidor de Activo Operacional al día (v1.22.5 · AO v1.18.10)
+- **Las dos apps:** dotenv 16 → 18 (la librería que lee el `.env` en local), sin el aviso que ahora escribe en el registro al arrancar. En Render no cambia nada.
+- **Activo Operacional:** librería de Supabase, de PDF (pdfkit 0.15 → 0.21) y de imágenes (sharp) al día, de la primera PR de Dependabot. Un PDF de prueba con lo mismo que usan sus PDF (páginas numeradas, logo, miniaturas) sale idéntico con las dos versiones.
+- Probado en local: arranque leyendo un `.env`, pruebas de las dos apps y `npm audit`. No probado: los PDF reales de pedidos y comparativas (necesitan base de datos) ni en Render.
+
 ## 2026-12-10 02:45 — [Catálogo Asignaciones] vite 8: la web se compila con la versión nueva (v1.22.4)
 - **vite 6 → 8**, la herramienta que compila la web (pendiente desde noviembre). La web se ve y funciona igual; compilarla pasa de 1,1 s a 0,15 s. Pide Node 22.12 o posterior, que queda fijado para Render.
 - Probado en local: la web recorrida en modo demo con la versión vieja y la nueva (login, catálogo, búsqueda, ficha, Administración, Manual y notas de la versión), con 7 capturas idénticas píxel a píxel y sin errores; servidor de desarrollo, `vite preview` y pruebas. No probado: con el backend real ni en Render.

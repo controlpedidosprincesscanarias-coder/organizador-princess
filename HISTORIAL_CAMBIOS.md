@@ -51,6 +51,12 @@
 
 ---
 
+## 2026-12-10 02:10 — [Activo Operacional] Errores y GitHub, como en Catálogo Asignaciones (v1.18.9)
+- **Mensajes internos:** los de la base de datos o de la red (por ejemplo, «…: fetch failed» de Control de Pedidos) ya no salen a la pantalla; el usuario ve «Ha fallado algo en el servidor…» y el detalle queda en el registro de Render. Usa el mismo módulo que Catálogo Asignaciones, copiado igual.
+- **Arranque:** en producción no arranca sin `CORS_ORIGIN` (en Render ya está). Un JSON mal formado responde 400 en vez de 500.
+- **GitHub:** acciones fijadas por su commit, keep-alive sin permisos y Dependabot (una PR al mes, solo subidas menores en npm; nunca se fusionan solas).
+- Probado en local: 20 pruebas sin base de datos (7 nuevas), compilación y el servidor arrancado con la base apagada. No probado: en Render.
+
 ## 2026-12-10 01:30 — [Catálogo Asignaciones + Activo Operacional] ⚠️ Quitar las tablas del agente local y comprobación de migraciones al día (v1.22.3 · AO v1.18.8)
 - **Migración nueva, a aplicar a mano** (`2026-12-09_quitar_tablas_agente_local.sql`): borra las dos colas del agente local de la oficina, sin uso desde que se quitó el agente (v1.20.94). ⚠️ Borra datos, solo el historial de aquellas peticiones. Se puede aplicar en cualquier momento y repetir sin problema.
 - **Activo Operacional:** la consulta que comprueba qué migraciones faltan en la base compartida solo llegaba a las del catálogo de octubre; ahora incluye las de noviembre y diciembre y esta.

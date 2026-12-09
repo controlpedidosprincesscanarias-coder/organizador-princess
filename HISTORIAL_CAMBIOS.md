@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 06:30 — [Catálogo Asignaciones] App.jsx empieza a partirse: impresión y exportaciones aparte (v1.22.9)
+- **App.jsx** (el archivo principal de la web, con casi 1.600 líneas) empieza a repartirse en piezas propias: «Imprimir», «Exportar Excel/PDF» y «Exportar catálogo completo» pasan a sus propios archivos. La web hace y enseña exactamente lo mismo.
+- Probado en local, comparando la versión anterior y la nueva servidas igual: las 36 pantallas de los manuales, iguales salvo las que llevan la hora; y los cuatro botones pulsados con datos inventados, con las mismas peticiones, los mismos archivos y la misma vista de impresión. No probado: con el servidor real ni en Render.
+
 ## 2026-12-10 05:30 — [Catálogo Asignaciones + Activo Operacional] express 5 en los dos servidores (v1.22.8 · AO v1.18.12)
 - **express 4 → 5**, el marco de los dos servidores. Las rutas, sus permisos y sus respuestas no cambian. Con ella quedan hechas todas las subidas mayores que tenían pendientes las dos apps.
 - Lo único que cambiaba de verdad: en express 5, una petición sin cuerpo dejaba sin definir los datos recibidos (antes, un objeto vacío), y eso habría roto varias pantallas. Las dos apps lo dejan como antes con el mismo ajuste.

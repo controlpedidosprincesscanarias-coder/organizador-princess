@@ -54,6 +54,7 @@
 ## 2026-12-10 01:30 — [Catálogo Asignaciones + Activo Operacional] ⚠️ Quitar las tablas del agente local y comprobación de migraciones al día (v1.22.3 · AO v1.18.8)
 - **Migración nueva, a aplicar a mano** (`2026-12-09_quitar_tablas_agente_local.sql`): borra las dos colas del agente local de la oficina, sin uso desde que se quitó el agente (v1.20.94). ⚠️ Borra datos, solo el historial de aquellas peticiones. Se puede aplicar en cualquier momento y repetir sin problema.
 - **Activo Operacional:** la consulta que comprueba qué migraciones faltan en la base compartida solo llegaba a las del catálogo de octubre; ahora incluye las de noviembre y diciembre y esta.
+- **Activo Operacional, de paso:** sus pruebas de GitHub salían en rojo en cualquier PR por un aviso grave nuevo de `npm audit` en `unzipper` (dentro de la librería de Excel); se sube a la 0.12.5, igual que se hizo en el catálogo (v1.20.99).
 - Probado en una base PostgreSQL local con todas las migraciones de las dos apps: borra las tablas, una segunda vez no da error y la comprobación pasa a ✅. No probado: contra la base de producción.
 
 ## 2026-12-10 00:50 — [Catálogo Asignaciones] Manuales más ligeros y fuera los CSV de la carga inicial (v1.22.2)

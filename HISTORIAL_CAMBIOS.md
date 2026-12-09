@@ -51,6 +51,12 @@
 
 ---
 
+## 2026-12-09 23:55 — [Catálogo Asignaciones] Orden y documentación; las subidas de imágenes y PDF comprueban su contenido (v1.22.0)
+- **Numeración:** Catálogo Asignaciones pasa a la serie 1.22 (1.20.99 → 1.22.0 → 1.22.1…).
+- **Archivos subidos:** las imágenes y fichas PDF se comprueban por su contenido, no solo por el tipo que manda el navegador. Un archivo que no es imagen o PDF de verdad se rechaza; una foto PNG con extensión «.jpg» se sigue aceptando.
+- **Documentación:** historial y CHANGELOG de octubre archivados en `docs/archivo/` sin cambiar su texto (el historial pasa de 1.440 a 785 líneas); comentarios del código que ya no eran verdad, corregidos; `.env.example` con las tres variables opcionales que faltaban; `CLAUDE.md` al día.
+- Probado en local: 167 pruebas del backend (4 nuevas) y 34 del frontend; compilación. No probado: en Render ni con archivos reales; conviene subir una imagen y una ficha PDF tras el despliegue.
+
 ## 2026-12-09 23:15 — [Catálogo Asignaciones] Dependencias y GitHub: sin avisos graves, acciones fijadas y Dependabot (v1.20.99)
 - **Dependencias:** `npm audit` del backend pasa de 8 avisos (2 graves) a 5 moderados, todos de la misma cadena dentro de la librería de Excel (`exceljs` 4.4.0, la última), que solo se arreglaría bajándola a una versión muy antigua; esa parte solo escribe zips en memoria. El frontend sigue sin avisos.
 - **GitHub:** las acciones de los workflows van fijadas por su commit, las pruebas se pasan en todas las PR (para poder hacerlas obligatorias), el keep-alive manual no pide permisos y hay Dependabot (una PR al mes, agrupada; nunca se fusiona sola). Una prueba nueva impide volver a usar una acción sin fijar.

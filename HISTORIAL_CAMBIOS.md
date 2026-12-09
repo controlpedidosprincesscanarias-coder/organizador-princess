@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-09 21:30 — [Catálogo Asignaciones] «Exportar Excel/PDF» saca lo mismo que ve cada hotel en pantalla (v1.20.97)
+- **Causa** (auditoría del 9 dic: seguridad, código, pruebas y documentación): la exportación tenía su propia copia de la búsqueda y se había quedado sin el filtro por hotel. Un usuario de hotel, o un administrador con hoteles acotados, exportaba también los artículos de proveedores que el Rutómetro no lleva a sus hoteles, y con el proveedor y el precio generales en vez de los de su asignación local vigente. La búsqueda de la exportación tampoco encontraba por código de proveedor ni por proveedor local.
+- **Cambio:** la búsqueda y lo que ve cada hotel están ahora en un solo sitio (`controllers/articulos/busquedaVisionado.js`), que usan el listado y la exportación. La selección a mano lleva también el proveedor y el precio local. El administrador principal y «Incluir no activos» siguen exportando el catálogo general, como en pantalla.
+- Probado en local: 151 pruebas del backend (7 nuevas, con base de datos falsa y datos inventados: pantalla y exportación coinciden fila a fila; contra la exportación anterior fallan 5 de 7) y 34 del frontend; compilación. No probado: con datos reales; conviene que un hotel con asignaciones locales exporte tras el despliegue y lo compare con la pantalla.
+
 ## 2026-12-09 20:15 — [Consola Registro Info] Tareas de las ventanas que se cancelan solas, documentación ordenada y compilación más segura (v10.4.76)
 - **Ventanas:** las tareas programadas de una ventana (refrescos, sondeos, calendario…) se cancelan solas al cerrarla. Antes quedaban pendientes y daban avisos «invalid command name» o se ejecutaban sobre una ventana ya cerrada.
 - **Documentación:** la parte antigua del historial de la Consola (agosto a octubre de 2026) pasa a `docs/archivo/`; las instrucciones (`CLAUDE.md`) pasan de 78 KB a 31 KB, con el detalle de cada parte en `docs/FUNCIONAMIENTO.md` (con la tabla de numeración antigua y nueva de las acciones) y un apartado de reglas que no hay que romper. Nada se ha perdido.

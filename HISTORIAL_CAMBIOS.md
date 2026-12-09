@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 04:40 — [Catálogo Asignaciones + Activo Operacional] react 19 en las dos webs (v1.22.7 · AO v1.18.11)
+- **react 18 → 19** en las dos webs. Se ven y funcionan igual; el código no cambia.
+- Probado en local con los generadores de capturas de los manuales (datos inventados): 36 pantallas del catálogo y 54 de Activo Operacional con react 18 y con 19, idénticas salvo las que llevan la hora del momento; en modo desarrollo, ningún error ni aviso de React. No probado: con el backend real ni en Render.
+
 ## 2026-12-10 03:50 — [Catálogo Asignaciones] emailjs 5: la librería de los correos a proveedores al día (v1.22.6)
 - **@emailjs/browser 4 → 5**, con la que la web envía los correos de Documentación faltante. No cambia el código ni lo que se envía.
 - Probado en local: con datos inventados y sin enviar nada, la versión 5 manda la misma petición que la 4 y los errores llegan igual; la web recorrida en modo demo sale idéntica y sin errores. No probado: un envío real.

@@ -51,6 +51,12 @@
 
 ---
 
+## 2026-12-09 23:15 — [Catálogo Asignaciones] Dependencias y GitHub: sin avisos graves, acciones fijadas y Dependabot (v1.20.99)
+- **Dependencias:** `npm audit` del backend pasa de 8 avisos (2 graves) a 5 moderados, todos de la misma cadena dentro de la librería de Excel (`exceljs` 4.4.0, la última), que solo se arreglaría bajándola a una versión muy antigua; esa parte solo escribe zips en memoria. El frontend sigue sin avisos.
+- **GitHub:** las acciones de los workflows van fijadas por su commit, las pruebas se pasan en todas las PR (para poder hacerlas obligatorias), el keep-alive manual no pide permisos y hay Dependabot (una PR al mes, agrupada; nunca se fusiona sola). Una prueba nueva impide volver a usar una acción sin fijar.
+- **Pendiente en GitHub (Víctor):** regla para `main` que exija las dos pruebas antes de fusionar, y activar «Dependabot alerts».
+- Probado en local: 163 pruebas del backend (3 nuevas) y 34 del frontend tras instalar desde cero; compilación; escribir y leer un Excel con la librería actualizada. No probado: en Render.
+
 ## 2026-12-09 22:30 — [Catálogo Asignaciones] Errores: ninguna petición colgada, mensajes internos al registro y arranque seguro (v1.20.98)
 - **Peticiones colgadas:** si una parte del servidor fallaba sin recoger su error, el navegador esperaba hasta agotar el tiempo. Ahora todas las rutas van envueltas y el error responde al momento.
 - **Mensajes internos:** los de la base de datos, Supabase, la red o JavaScript ya no salen a la pantalla; el usuario ve «Ha fallado algo en el servidor…» y el detalle queda en el registro de Render con la ruta. Los mensajes propios de la aplicación salen igual.

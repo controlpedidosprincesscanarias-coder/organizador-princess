@@ -51,6 +51,12 @@
 
 ---
 
+## 2026-12-09 20:15 — [Consola Registro Info] Tareas de las ventanas que se cancelan solas, documentación ordenada y compilación más segura (v10.4.76)
+- **Ventanas:** las tareas programadas de una ventana (refrescos, sondeos, calendario…) se cancelan solas al cerrarla. Antes quedaban pendientes y daban avisos «invalid command name» o se ejecutaban sobre una ventana ya cerrada.
+- **Documentación:** la parte antigua del historial de la Consola (agosto a octubre de 2026) pasa a `docs/archivo/`; las instrucciones (`CLAUDE.md`) pasan de 78 KB a 31 KB, con el detalle de cada parte en `docs/FUNCIONAMIENTO.md` (con la tabla de numeración antigua y nueva de las acciones) y un apartado de reglas que no hay que romper. Nada se ha perdido.
+- **Compilación:** las herramientas de GitHub que usa van fijadas por su versión exacta, y la firma del `.exe` queda preparada: se activará al poner un certificado en los secretos del repositorio.
+- Probado en local: 637 pruebas en verde (11 nuevas) y sin avisos; compilación de prueba en GitHub sin Release. No probado: en Windows (ventanas reales) y la firma (falta el certificado).
+
 ## 2026-12-09 19:10 — [Consola Registro Info] Los errores que la Consola ignoraba sin decir nada ahora avisan (v10.4.74)
 - **Revisados** los 44 sitios del código que ignoraban cualquier error. Siete escondían problemas reales y ahora avisan en la consola:
   - configuración dañada (la Consola olvidaba la carpeta del proyecto; ahora guarda una copia `tarifa_config.dañado.json`) o que no se puede guardar;

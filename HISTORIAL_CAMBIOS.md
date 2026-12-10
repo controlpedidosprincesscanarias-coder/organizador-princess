@@ -51,6 +51,13 @@
 
 ---
 
+## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.76)
+- **Origen:** log del despliegue de v12.34.72. La tarea de alertas, que corre cada minuto, escribía miles de líneas de depuración al día.
+- **Qué cambia:** se quita el marcador y las líneas de depuración dejan de salir en el log de Render. Siguen saliendo el inicio y el fin de cada pasada y cada reclamación al proveedor. La lógica no cambia.
+- **Pendiente de decisión:** el pedido 13571 no tiene fecha de tramitación y por eso nunca recibe alertas: nada la exige al enviar un pedido. Las opciones están en `PENDIENTES.md`. No se cambia ningún dato.
+- **Probado en local:** la prueba de alertas comprueba que no sale depuración en el log (con la versión anterior fallaba); huellas y el resto de baterías, bien.
+- **No probado:** en Render.
+
 ## 2026-12-10 14:05 — [Control Pedidos] Paso a Docker preparado: guía, interruptor de las tareas programadas y OCR más rápido (v12.34.74)
 - **Causa**: Render ejecuta Control Pedidos con Python sin Tesseract, así que no se leen los pedidos oficiales firmados y vueltos a escanear ni los presupuestos escaneados. Render no deja cambiar a Docker un servicio que ya existe: hay que crear otro, y mientras conviven no pueden ejecutar los dos las tareas programadas.
 - **Cambios**:

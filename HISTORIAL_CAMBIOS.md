@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-10 09:35 — [Control Pedidos] Permisos sueltos y errores HTTP con su código (v12.34.62)
+- **Origen:** auditoría del 10 dic 2026.
+- **Qué cambia:**
+  - «Sugerencias de albarán» comprueba el hotel: un usuario de hotel ya no ve las de otros hoteles.
+  - Solicitudes de acceso usa el permiso de administración completo: un admin desactivado ya no puede aprobar altas con la sesión abierta.
+  - El `.bat` de verificación solo se genera por POST.
+  - Límite de consultas en `/api/bridge/existe`. El Organizador no lo nota.
+  - La configuración de EmailJS ya no se da sin sesión.
+  - Error que ya existía: los errores HTTP (405, 413…) salían como 500 «Error inesperado»; ahora salen con su código y un mensaje claro.
+- **Probado en local:** prueba nueva `tests/test_permisos.py` (29 comprobaciones), huellas y el resto de baterías.
+- **No probado:** el aviso de «solicitar acceso» con EmailJS real, la descarga del `.bat` en Windows y nada en Render.
+
 ## 2026-12-10 09:28 — [Control Pedidos] Pantallas: ningún dato se pinta como código (v12.34.60)
 - **Origen:** auditoría del 10 dic 2026. Muchas pantallas (listado de pedidos, panel, alertas, SAP, techo, administración e impresión) pintaban los datos tal cual; como también llegan de PDF, SAP y Activo Operacional, un texto con código se ejecutaba con la sesión de quien abría la pantalla.
 - `esc()` escapa HTML de verdad (antes solo la comilla simple) y se aplica en todas esas pantallas; nueva `jsAttr()` para los botones que pasan un texto. Los avisos de texto plano no cambian.

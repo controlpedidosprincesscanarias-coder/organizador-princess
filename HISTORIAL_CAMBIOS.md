@@ -51,7 +51,7 @@
 
 ---
 
-## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.74)
+## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.76)
 - **Origen:** log del despliegue de v12.34.72. La tarea de alertas, que corre cada minuto, escribía miles de líneas de depuración al día.
 - **Qué cambia:** se quita el marcador y las líneas de depuración dejan de salir en el log de Render. Siguen saliendo el inicio y el fin de cada pasada y cada reclamación al proveedor. La lógica no cambia.
 - **Pendiente de decisión:** el pedido 13571 no tiene fecha de tramitación y por eso nunca recibe alertas: nada la exige al enviar un pedido. Las opciones están en `PENDIENTES.md`. No se cambia ningún dato.

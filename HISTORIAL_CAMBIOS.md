@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 09:28 — [Control Pedidos] Pantallas: ningún dato se pinta como código (v12.34.60)
+- **Origen:** auditoría del 10 dic 2026. Muchas pantallas (listado de pedidos, panel, alertas, SAP, techo, administración e impresión) pintaban los datos tal cual; como también llegan de PDF, SAP y Activo Operacional, un texto con código se ejecutaba con la sesión de quien abría la pantalla.
+- `esc()` escapa HTML de verdad (antes solo la comilla simple) y se aplica en todas esas pantallas; nueva `jsAttr()` para los botones que pasan un texto. Los avisos de texto plano no cambian.
+- Probado en local: la prueba de navegador mete textos «trampa» en los datos y recorre todas las pantallas; con la versión anterior fallaba (24 ejecuciones como admin) y ahora pasa (73 pasos), con los textos visibles tal cual. No probado: las páginas de impresión en el navegador y en Render con datos reales.
+
 ## 2026-12-10 09:13 — [Control Pedidos] Adjuntos seguros: un archivo subido nunca se abre como página web (v12.34.58)
 - **Origen:** auditoría del 10 dic 2026. Se podía subir una página HTML como «Imagen del artículo» y, al abrirla, se mostraba como página web dentro de la aplicación, con la sesión de quien la abría (comprobado en local).
 - **«Imagen del artículo»** solo admite JPG, PNG, WebP o GIF. **Solo el PDF y las imágenes se abren en el navegador**; el resto (correos, Word, Excel…) se descarga, aislado (`nosniff` y `sandbox`): con sesión, por el enlace del correo al proveedor y en la miniatura. El nombre del archivo va bien codificado (una comilla o un «€» ya no rompen la descarga). No se toca ningún dato: lo ya guardado queda protegido por la nueva forma de servirlo.

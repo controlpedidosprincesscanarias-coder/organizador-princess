@@ -51,6 +51,13 @@
 
 ---
 
+## 2026-12-10 10:17 — [Control Pedidos] Orden: importar_pedidos.js repartido por temas, sin cambiar el código (v12.34.70)
+- **Origen:** auditoría del 10 dic 2026. El archivo `importar_pedidos.js` tenía 2.486 líneas y solo unas 180 eran de importar.
+- **Qué cambia:** se reparte en 9 archivos por temas (importar, techo de gastos, familias y 6 pantallas de administración). Se cargan en el mismo punto y en el mismo orden, así que la aplicación hace exactamente lo mismo. `/api/me` pasa a `rutas/auth.py`, sin cambios.
+- **Queda pendiente:** el resto de archivos grandes, que ya no se pueden repartir solo moviendo código (explicado en `PENDIENTES.md`).
+- **Probado en local:** están todas las líneas; la prueba de navegador recorre todas las pantallas sin errores; huellas idénticas.
+- **No probado:** en Render.
+
 ## 2026-12-10 10:08 — [Control Pedidos] Pruebas automáticas en GitHub en cada PR (v12.34.68)
 - **Origen:** auditoría del 10 dic 2026. Las pruebas solo se pasaban a mano.
 - **Qué cambia:** cada PR y cada fusión a `main` pasan todas las baterías de `tests/` en GitHub, también la del navegador, con una base de datos de prueba vacía. La PR sale en verde o en rojo, con el detalle. No despliega nada.

@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-10 14:34 — [Control Pedidos] Fecha de tramitación obligatoria para enviar o entregar un pedido (v12.34.78)
+- **Origen:** el pedido 13571 estaba en entrega parcial sin fecha de tramitación y por eso nunca recibía alertas ni reclamaciones. Nada exigía esa fecha.
+- **Qué cambia:**
+  - Para pasar un pedido a Enviado al proveedor, Entrega parcial o Entregado hace falta la fecha de tramitación. La pantalla avisa antes de guardar y el servidor lo comprueba igual.
+  - El rol hotel no la necesita para registrar entregas.
+  - Las fechas vacías se guardan como nulas, no como texto vacío.
+  - Integridad, y su aviso diario, listan los pedidos que ya están sin ella, para completarlos a mano.
+  - Manuales de Comprador y Administrador regenerados.
+  - No se cambia ningún dato.
+- **Probado en local:** apartado nuevo en la prueba de flujo de pedidos (95 comprobaciones), manuales, huellas y el resto de baterías.
+- **No probado:** en Render.
+
 ## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.76)
 - **Origen:** log del despliegue de v12.34.72. La tarea de alertas, que corre cada minuto, escribía miles de líneas de depuración al día.
 - **Qué cambia:** se quita el marcador y las líneas de depuración dejan de salir en el log de Render. Siguen saliendo el inicio y el fin de cada pasada y cada reclamación al proveedor. La lógica no cambia.

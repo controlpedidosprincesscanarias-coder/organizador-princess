@@ -51,6 +51,13 @@
 
 ---
 
+## 2026-12-10 10:08 — [Control Pedidos] Pruebas automáticas en GitHub en cada PR (v12.34.68)
+- **Origen:** auditoría del 10 dic 2026. Las pruebas solo se pasaban a mano.
+- **Qué cambia:** cada PR y cada fusión a `main` pasan todas las baterías de `tests/` en GitHub, también la del navegador, con una base de datos de prueba vacía. La PR sale en verde o en rojo, con el detalle. No despliega nada.
+- **Aplazado:** el candado de las tareas programadas durante un despliegue no es fiable con el *pooler* de Supabase y hoy el riesgo es pequeño. Queda en `PENDIENTES.md`.
+- **Probado:** la primera ejecución en GitHub pasó las 19 baterías en menos de 3 minutos.
+- **No probado:** una ejecución en rojo provocada a propósito.
+
 ## 2026-12-10 09:48 — [Control Pedidos] Limpieza: fuera endpoints, restos de WhatsApp y funciones que nadie usa (v12.34.66)
 - **Origen:** auditoría del 10 dic 2026. Antes de retirar nada se comprobó que ninguna de las 7 aplicaciones lo usa.
 - **Endpoints:** se retiran 7 direcciones sin ningún cliente, entre ellas el antiguo puente de correos de Catálogo Asignaciones (que ya no lo llamaba).

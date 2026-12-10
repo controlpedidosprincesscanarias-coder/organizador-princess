@@ -51,6 +51,13 @@
 
 ---
 
+## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.74)
+- **Origen:** log del despliegue de v12.34.72. La tarea de alertas, que corre cada minuto, escribía miles de líneas de depuración al día.
+- **Qué cambia:** se quita el marcador y las líneas de depuración dejan de salir en el log de Render. Siguen saliendo el inicio y el fin de cada pasada y cada reclamación al proveedor. La lógica no cambia.
+- **Pendiente de decisión:** el pedido 13571 no tiene fecha de tramitación y por eso nunca recibe alertas: nada la exige al enviar un pedido. Las opciones están en `PENDIENTES.md`. No se cambia ningún dato.
+- **Probado en local:** la prueba de alertas comprueba que no sale depuración en el log (con la versión anterior fallaba); huellas y el resto de baterías, bien.
+- **No probado:** en Render.
+
 ## 2026-12-10 10:26 — [Control Pedidos] Documentación al día, errores con traza y EmailJS fijado (v12.34.72)
 - **Origen:** auditoría del 10 dic 2026, última entrega técnica.
 - **Archivo:** las entradas de octubre y noviembre de este historial pasan tal cual a `docs/archivo/HISTORIAL_CAMBIOS_2026-10_a_2026-11.md`, el mismo archivo en Control Pedidos y en el Organizador. El CHANGELOG de Control Pedidos hace lo mismo con las suyas.

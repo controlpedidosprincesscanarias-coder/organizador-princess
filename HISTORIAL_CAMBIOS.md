@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 12:40 — [Catálogo Asignaciones] Ficha del artículo en Gestión: sus piezas aparte (v1.22.14)
+- **Ficha del artículo («Imagen / Fichas»):** sus cuatro piezas (datos SAP, campos de código de proveedor y de marca, tarjeta de imagen y fichas, y marcas) en sus propios archivos. La ficha hace y enseña exactamente lo mismo; el archivo principal baja de 1.071 a 592 líneas.
+- Probado en local con la versión anterior y la nueva, con datos inventados: abrir la ficha, guardar la descripción SAP y un código de proveedor, añadir una marca, subir un archivo de tipo equivocado y una ficha técnica, y borrar una imagen, con el mismo resultado y las mismas peticiones. No probado: con el servidor real.
+
 ## 2026-12-10 11:40 — [Catálogo Asignaciones] Carga masiva: el reparto de archivos aparte (v1.22.13)
 - **Carga masiva de imágenes y fichas:** la parte que reparte los archivos de la carpeta elegida (tipos y límites de tamaño, código de proveedor del nombre, carpetas de proveedor, «SIN IMAGEN» y filas de respaldo) en su propio archivo, con 7 pruebas nuevas. La ventana hace y enseña exactamente lo mismo y baja de 1.120 a 727 líneas.
 - Probado en local con la versión anterior y la nueva, con datos y una carpeta inventados: las cargas de imágenes, fichas técnicas y fichas de seguridad (código encontrado y sin encontrar, «SIN IMAGEN», archivos demasiado pesados, carpeta no reconocida), con las mismas filas, avisos y peticiones. No probado: con el servidor real ni con una carpeta real de proveedores.

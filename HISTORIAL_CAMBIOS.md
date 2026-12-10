@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-10 09:48 — [Control Pedidos] Limpieza: fuera endpoints, restos de WhatsApp y funciones que nadie usa (v12.34.66)
+- **Origen:** auditoría del 10 dic 2026. Antes de retirar nada se comprobó que ninguna de las 7 aplicaciones lo usa.
+- **Endpoints:** se retiran 7 direcciones sin ningún cliente, entre ellas el antiguo puente de correos de Catálogo Asignaciones (que ya no lo llamaba).
+- **WhatsApp:** se quitan los restos en los avisos por alerta. La tabla de registro, que se usa para no repetir avisos, se queda.
+- **Código sin uso:** salen 2 funciones del OCR antiguo y 7 funciones de la web que nadie llamaba.
+- **Se mantiene** la consulta a mano `/api/presupuestos/lecturas`.
+- **Probado** en local: huellas (de 164 a 157 rutas; solo cambian las retiradas), flujo, navegador y el resto de baterías.
+- **No probado:** en Render.
+
 ## 2026-12-10 09:41 — [Control Pedidos] Migraciones: los datos vaciados no vuelven y ningún paso falla en silencio (v12.34.64)
 - **Origen:** auditoría del 10 dic 2026.
 - **Datos de facturación de los hoteles:** se cargan una sola vez, con una marca en la tabla nueva `migraciones_unicas`. Antes, en cada arranque se rellenaba lo que estuviera vacío, así que lo que un admin vaciaba a propósito volvía a aparecer. En producción solo se pone la marca: no cambia ningún dato.

@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 08:50 — [Catálogo Asignaciones] App.jsx, tercer paso: la sesión aparte (v1.22.11)
+- **La sesión** (comprobarla al abrir la web, el acceso de un clic desde Control Pedidos, el enlace de acceso de un solo uso, el aviso de espera larga, entrar y salir) en su propio archivo. La web hace y enseña exactamente lo mismo; App.jsx baja a 1.252 líneas.
+- Probado en local con la versión anterior y la nueva, con datos inventados: todos esos casos uno a uno (también el acceso de un clic caducado, la conexión cortada y el aviso de espera larga), con el mismo resultado, y las 36 pantallas de los manuales, iguales salvo las que llevan la hora. No probado: con el servidor real ni entrando desde Control Pedidos de verdad.
+
 ## 2026-12-10 07:40 — [Catálogo Asignaciones] App.jsx, segundo paso: la selección manual aparte (v1.22.10)
 - **Selección manual** de artículos (marcar, «Ver solo marcados», «Marcar todo», «Vaciar selección») en su propio archivo. La web hace y enseña exactamente lo mismo; App.jsx baja a 1.341 líneas.
 - **Para comparar versiones de la web:** las capturas de los manuales sin las fuentes de Google, que si no hacen variar el texto entre pasadas aunque la web sea la misma.

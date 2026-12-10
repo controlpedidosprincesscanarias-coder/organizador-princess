@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 07:40 — [Catálogo Asignaciones] App.jsx, segundo paso: la selección manual aparte (v1.22.10)
+- **Selección manual** de artículos (marcar, «Ver solo marcados», «Marcar todo», «Vaciar selección») en su propio archivo. La web hace y enseña exactamente lo mismo; App.jsx baja a 1.341 líneas.
+- **Para comparar versiones de la web:** las capturas de los manuales sin las fuentes de Google, que si no hacen variar el texto entre pasadas aunque la web sea la misma.
+- Probado en local con la versión anterior y la nueva: las 36 pantallas de los manuales, iguales salvo las que llevan la hora; y la selección paso a paso en el navegador con datos inventados, con el mismo resultado. No probado: con el servidor real ni en Render.
+
 ## 2026-12-10 06:30 — [Catálogo Asignaciones] App.jsx empieza a partirse: impresión y exportaciones aparte (v1.22.9)
 - **App.jsx** (el archivo principal de la web, con casi 1.600 líneas) empieza a repartirse en piezas propias: «Imprimir», «Exportar Excel/PDF» y «Exportar catálogo completo» pasan a sus propios archivos. La web hace y enseña exactamente lo mismo.
 - Probado en local, comparando la versión anterior y la nueva servidas igual: las 36 pantallas de los manuales, iguales salvo las que llevan la hora; y los cuatro botones pulsados con datos inventados, con las mismas peticiones, los mismos archivos y la misma vista de impresión. No probado: con el servidor real ni en Render.

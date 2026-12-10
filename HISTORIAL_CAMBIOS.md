@@ -51,6 +51,10 @@
 
 ---
 
+## 2026-12-10 11:40 — [Catálogo Asignaciones] Carga masiva: el reparto de archivos aparte (v1.22.13)
+- **Carga masiva de imágenes y fichas:** la parte que reparte los archivos de la carpeta elegida (tipos y límites de tamaño, código de proveedor del nombre, carpetas de proveedor, «SIN IMAGEN» y filas de respaldo) en su propio archivo, con 7 pruebas nuevas. La ventana hace y enseña exactamente lo mismo y baja de 1.120 a 727 líneas.
+- Probado en local con la versión anterior y la nueva, con datos y una carpeta inventados: las cargas de imágenes, fichas técnicas y fichas de seguridad (código encontrado y sin encontrar, «SIN IMAGEN», archivos demasiado pesados, carpeta no reconocida), con las mismas filas, avisos y peticiones. No probado: con el servidor real ni con una carpeta real de proveedores.
+
 ## 2026-12-10 10:20 — [Catálogo Asignaciones] App.jsx, cuarto paso: los filtros y el listado aparte (v1.22.12)
 - **Los filtros del catálogo** (búsqueda, «Incluir no activos», modo DALI/SAP, árbol del menú lateral y página) y **el listado** (pedir la página, lo que se ve, traer todo lo del filtro para «Imprimir» y «Marcar todo») en sus propios archivos. La web hace y enseña exactamente lo mismo; App.jsx baja a 940 líneas y solo le queda el render.
 - Probado en local con la versión anterior y la nueva, con datos inventados: un recorrido por todos los filtros en DALI y en SAP y el de la selección, impresión y exportación, con las mismas peticiones y la misma pantalla, y las 36 pantallas de los manuales, iguales salvo las que llevan la hora. No probado: con el servidor real, ni el paso de página en el navegador (lo cubren las pruebas nuevas).

@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-10 14:05 — [Control Pedidos] Paso a Docker preparado: guía, interruptor de las tareas programadas y OCR más rápido (v12.34.74)
+- **Causa**: Render ejecuta Control Pedidos con Python sin Tesseract, así que no se leen los pedidos oficiales firmados y vueltos a escanear ni los presupuestos escaneados. Render no deja cambiar a Docker un servicio que ya existe: hay que crear otro, y mientras conviven no pueden ejecutar los dos las tareas programadas.
+- **Cambios**:
+  - Variable `TAREAS_PROGRAMADAS`: con `0`, el servidor no arranca las tareas programadas; por defecto, `1`, como siempre.
+  - `Dockerfile` con `OMP_THREAD_LIMIT=1`: un pedido escaneado pasa de 35 a 13 segundos con la CPU del plan gratuito.
+  - Guía paso a paso `docs/GUIA_MIGRACION_DOCKER.md`: servicio nuevo con `0`, prueba con el hotel PR, Worker apuntando al nuevo, suspender el antiguo y poner `1`, y la tarea de cron-job.org. Incluye la vuelta atrás.
+- **Probado** en local con la imagen Docker limitada como Render (0,1 CPU y 512 MB) y documentos inventados:
+  - pedido escaneado: número, total y líneas bien leídos, en 13 s y con unos 150 MB;
+  - presupuesto escaneado y girado: fecha e importes bien leídos;
+  - la aplicación arranca en la imagen y pasan sus pruebas, más `tests/test_tareas_programadas.py`.
+- **No probado**: en Render ni con PDF reales; se hará al seguir la guía. No cambia nada en producción hasta crear el servicio nuevo.
+
 ## 2026-12-10 10:26 — [Control Pedidos] Documentación al día, errores con traza y EmailJS fijado (v12.34.72)
 - **Origen:** auditoría del 10 dic 2026, última entrega técnica.
 - **Archivo:** las entradas de octubre y noviembre de este historial pasan tal cual a `docs/archivo/HISTORIAL_CAMBIOS_2026-10_a_2026-11.md`, el mismo archivo en Control Pedidos y en el Organizador. El CHANGELOG de Control Pedidos hace lo mismo con las suyas.

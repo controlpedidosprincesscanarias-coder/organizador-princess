@@ -51,6 +51,11 @@
 
 ---
 
+## 2026-12-10 09:13 — [Control Pedidos] Adjuntos seguros: un archivo subido nunca se abre como página web (v12.34.58)
+- **Origen:** auditoría del 10 dic 2026. Se podía subir una página HTML como «Imagen del artículo» y, al abrirla, se mostraba como página web dentro de la aplicación, con la sesión de quien la abría (comprobado en local).
+- **«Imagen del artículo»** solo admite JPG, PNG, WebP o GIF. **Solo el PDF y las imágenes se abren en el navegador**; el resto (correos, Word, Excel…) se descarga, aislado (`nosniff` y `sandbox`): con sesión, por el enlace del correo al proveedor y en la miniatura. El nombre del archivo va bien codificado (una comilla o un «€» ya no rompen la descarga). No se toca ningún dato: lo ya guardado queda protegido por la nueva forma de servirlo.
+- Probado en local: prueba nueva `tests/test_adjuntos_seguridad.py` (26 comprobaciones), huellas, flujo, navegador y el resto de baterías. No probado: en Render con archivos reales ni abrir PDF e imágenes en Chrome/Edge de Windows.
+
 ## 2026-12-10 12:40 — [Catálogo Asignaciones] Ficha del artículo en Gestión: sus piezas aparte (v1.22.14)
 - **Ficha del artículo («Imagen / Fichas»):** sus cuatro piezas (datos SAP, campos de código de proveedor y de marca, tarjeta de imagen y fichas, y marcas) en sus propios archivos. La ficha hace y enseña exactamente lo mismo; el archivo principal baja de 1.071 a 592 líneas.
 - Probado en local con la versión anterior y la nueva, con datos inventados: abrir la ficha, guardar la descripción SAP y un código de proveedor, añadir una marca, subir un archivo de tipo equivocado y una ficha técnica, y borrar una imagen, con el mismo resultado y las mismas peticiones. No probado: con el servidor real.

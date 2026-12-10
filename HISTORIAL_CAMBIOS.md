@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-10 14:34 — [Control Pedidos] Fecha de tramitación obligatoria para enviar o entregar un pedido (v12.34.78)
+- **Origen:** el pedido 13571 estaba en entrega parcial sin fecha de tramitación y por eso nunca recibía alertas ni reclamaciones. Nada exigía esa fecha.
+- **Qué cambia:**
+  - Para pasar un pedido a Enviado al proveedor, Entrega parcial o Entregado hace falta la fecha de tramitación. La pantalla avisa antes de guardar y el servidor lo comprueba igual.
+  - El rol hotel no la necesita para registrar entregas.
+  - Las fechas vacías se guardan como nulas, no como texto vacío.
+  - Integridad, y su aviso diario, listan los pedidos que ya están sin ella, para completarlos a mano.
+  - Manuales de Comprador y Administrador regenerados.
+  - No se cambia ningún dato.
+- **Probado en local:** apartado nuevo en la prueba de flujo de pedidos (95 comprobaciones), manuales, huellas y el resto de baterías.
+- **No probado:** en Render.
+
 ## 2026-12-10 14:30 — [Consola Registro Info] Fecha de la cabecera en español (v10.4.78)
 - **Origen:** en la v10.4.76 ya publicada, la fecha de la cabecera (debajo de la hora) salía en inglés en Windows: «THURSDAY, 10 DEC 2026». Se escribía con el formato del sistema, que depende del idioma de Windows.
 - **Qué cambia:** la fecha sale siempre en español, sea cual sea el idioma del PC: «JUEVES, 10 DIC 2026». No cambia nada más.

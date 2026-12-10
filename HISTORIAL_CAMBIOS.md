@@ -63,6 +63,14 @@
 - **Probado en local:** apartado nuevo en la prueba de flujo de pedidos (95 comprobaciones), manuales, huellas y el resto de baterías.
 - **No probado:** en Render.
 
+## 2026-12-10 14:30 — [Consola Registro Info] Fecha de la cabecera en español (v10.4.78)
+- **Origen:** en la v10.4.76 ya publicada, la fecha de la cabecera (debajo de la hora) salía en inglés en Windows: «THURSDAY, 10 DEC 2026». Se escribía con el formato del sistema, que depende del idioma de Windows.
+- **Qué cambia:** la fecha sale siempre en español, sea cual sea el idioma del PC: «JUEVES, 10 DIC 2026». No cambia nada más.
+- **Probado en local:** 2 pruebas nuevas (días con tilde, ceros a la izquierda y que la cabecera no dependa del idioma); las 639 pruebas, bien.
+- **No probado:** en Windows (se verá en la cabecera al abrir la v10.4.78).
+
+---
+
 ## 2026-12-10 14:11 — [Control Pedidos] La tarea de alertas deja de llenar el log de depuración (v12.34.76)
 - **Origen:** log del despliegue de v12.34.72. La tarea de alertas, que corre cada minuto, escribía miles de líneas de depuración al día.
 - **Qué cambia:** se quita el marcador y las líneas de depuración dejan de salir en el log de Render. Siguen saliendo el inicio y el fin de cada pasada y cada reclamación al proveedor. La lógica no cambia.

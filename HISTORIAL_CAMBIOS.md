@@ -51,6 +51,14 @@
 
 ---
 
+## 2026-12-10 09:41 — [Control Pedidos] Migraciones: los datos vaciados no vuelven y ningún paso falla en silencio (v12.34.64)
+- **Origen:** auditoría del 10 dic 2026.
+- **Datos de facturación de los hoteles:** se cargan una sola vez, con una marca en la tabla nueva `migraciones_unicas`. Antes, en cada arranque se rellenaba lo que estuviera vacío, así que lo que un admin vaciaba a propósito volvía a aparecer. En producción solo se pone la marca: no cambia ningún dato.
+- **Móviles de los compradores:** se retiran del código (eran datos personales). En producción ya están cargados en sus fichas.
+- **Pasos antiguos de las migraciones:** 40 pasos usan ahora el registro común (números 134 a 173). Si alguno falla, sale en el resumen del arranque en vez de quedar escondido tras «Auto-migración OK».
+- **Probado en local:** `tests/test_migraciones.py` amplía sus comprobaciones (carga única, campo vaciado, base con datos, fallo en un paso antiguo); huellas y el resto de baterías, bien.
+- **No probado:** el arranque en Render con la base real.
+
 ## 2026-12-10 09:35 — [Control Pedidos] Permisos sueltos y errores HTTP con su código (v12.34.62)
 - **Origen:** auditoría del 10 dic 2026.
 - **Qué cambia:**

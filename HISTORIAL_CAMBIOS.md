@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-16 09:00 — [Consola Registro Info] RINFO exprés: «Crear desde cero» con un artículo sin proveedor en DALI (v10.4.80)
+Caso real de Víctor (10101644): no dejaba crear el Registro Info desde cero porque el artículo no tiene proveedor asignado en DALI. Ahora sí se puede: la ventana pide el código SAP del proveedor y, cuando se elige, busca su teléfono. En ese caso el precio del catálogo no cambia. Manual regenerado. Probado: las 641 pruebas de la Consola. Sin probar: en Windows con el material real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/106
+
 ## 2026-12-10 14:34 — [Control Pedidos] Fecha de tramitación obligatoria para enviar o entregar un pedido (v12.34.78)
 - **Origen:** el pedido 13571 estaba en entrega parcial sin fecha de tramitación y por eso nunca recibía alertas ni reclamaciones. Nada exigía esa fecha.
 - **Qué cambia:**

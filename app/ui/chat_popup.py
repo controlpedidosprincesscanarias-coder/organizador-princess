@@ -490,7 +490,17 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
     win.bind("<Button-1>", _forzar_foco)
     entry.focus_set()
 
-    _POPUPS[canal_id] = {"win": win, "pintar": _pintar, "foto": _pintar_foto}
+    # (v4.18.90) Lo que llega en directo mientras se carga el historial espera a que termine: si no, un
+    # mensaje nuevo quedaba pintado por encima de los anteriores.
+    carga = {"lista": False, "cola": []}
+
+    def _pintar_en_vivo(m):
+        if carga["lista"]:
+            _pintar(m)
+        else:
+            carga["cola"].append(m)
+
+    _POPUPS[canal_id] = {"win": win, "pintar": _pintar_en_vivo, "foto": _pintar_foto}
     win.protocol("WM_DELETE_WINDOW", _cerrar)
 
     # Arrastrar archivos desde el Explorador sobre la burbuja (v4.18.16), como en la ventana
@@ -522,6 +532,11 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
                 _pintar(m)
             if mensaje_inicial:
                 _pintar(mensaje_inicial)
+            # (v4.18.90) Después, lo que llegó mientras se cargaba, en su orden
+            carga["lista"] = True
+            cola, carga["cola"] = carga["cola"], []
+            for m in cola:
+                _pintar(m)
         win.after(0, _pintar_todos)
     def _recargar():
         """(v4.18.46) Vuelve a cargar la conversación (p. ej. tras eliminar un mensaje)."""
@@ -529,6 +544,7 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
             return
         msgs.limpiar()
         ids_pintados.clear()
+        carga["lista"] = False
         threading.Thread(target=_cargar, daemon=True, name="ChatPopup-Historial").start()
 
     _POPUPS[canal_id]["recargar"] = _recargar

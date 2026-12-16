@@ -1,3 +1,30 @@
+# ✨ Organizador Princess v4.18.90
+
+## 🫧 Después de escribir, la conversación sigue en la burbuja
+
+- Al **enviar un mensaje o un archivo** desde la ventana grande del chat, la ventana se cierra sola y la conversación sigue en la **burbuja**, igual que en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar o retomar conversaciones.
+- Vale para chats con una persona, grupos y el General, también al empezar una conversación nueva.
+- Con un archivo, la ventana se cierra cuando ya se ha enviado; si se estaba escribiendo algo, pasa a la caja de la burbuja.
+- Si el mensaje no llega a enviarse (la otra persona está desactivada), el texto vuelve a la caja de la burbuja y se avisa.
+- Además, un mensaje que llega mientras la burbuja está cargando la conversación ya sale debajo, en su sitio (antes podía quedar por encima de los anteriores).
+- Para un equipo concreto se puede desactivar en `config.json` con `"chat_seguir_en_burbuja": false`.
+- Manual de usuario al día.
+
+---
+
+# ✨ Organizador Princess v4.18.88
+
+## 💬 El chat vuelve a conectarse solo
+
+Algunos equipos dejaban de recibir los mensajes del chat y los avisos de Control de Pedidos hasta cerrar y abrir el Organizador.
+
+- **Se reconecta solo** cuando se corta la conexión: al despertar el PC por la mañana, tras un corte de red o de Wi-Fi, cuando se actualiza el servidor del chat o si al encender el equipo todavía no había red. Antes, en esos casos, había que cerrar y abrir el Organizador.
+- **Los mensajes que llegan durante el corte ya no se pierden:** al volver la conexión salen con su burbuja y su sonido, como si hubieran llegado en su momento.
+- Si la sesión del día anterior ya no vale, el Organizador entra de nuevo solo con tu usuario de «Mi Usuario». Si tu contraseña de Control de Pedidos ha cambiado, no insiste (para no bloquear tu cuenta): basta con poner la nueva en Administración → «Mi Usuario».
+- No cambia nada de lo que se ve.
+
+---
+
 # ✨ Organizador Princess v4.18.86
 
 ## 🔔 Alertas de pedidos en una sola ventana

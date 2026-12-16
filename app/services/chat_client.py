@@ -62,7 +62,9 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import base64
+from datetime import date, datetime, timezone
 import urllib.parse
 from io import BytesIO
 
@@ -158,6 +160,18 @@ EVT_ELIMINADO      = "mensaje_eliminado"  # (v4.18.46) un mensaje se eliminó (c
 EVT_GRUPO          = "grupo_cambiado"     # (v4.18.48) un grupo cambió o se eliminó (chat v1.5.0)
 EVT_OCULTA         = "conversacion_oculta"  # (v4.18.64) vacié o eliminé un chat aquí o en otro dispositivo (chat v1.7.0)
 
+# (v4.18.88) Vigilancia de la conexión del socket. La reconexión automática de python-socketio no servía:
+# reintentaba con la cookie del primer login (la del día anterior tras despertar el PC: el chat la rechaza),
+# esperaba solo 1 s la respuesta (por el Worker y Render suele tardar más) y no había ningún reintento si el
+# primer login o la primera conexión fallaban (PC arrancado sin red). Ahora lo hace ChatClient._vigilar.
+VIGILANCIA_CONECTADO_S = 60      # con el socket conectado: comprobar el día de la sesión
+REINTENTO_MIN_S = 5              # sin conexión: primer reintento…
+REINTENTO_MAX_S = 60             # …y como mucho cada minuto
+ESPERA_CONEXION_S = 20           # lo que se espera a que el servidor acepte la conexión
+MARGEN_RECUPERAR_S = 120         # al volver: mensajes de hasta 2 min antes del corte (relojes desajustados)
+MAX_RECUPERAR = 30               # como mucho, tantos mensajes recuperados de golpe
+TRANSPORTES = ["websocket", "polling"]
+
 # (v4.18.64) Códigos de error al escribir a alguien que ya no puede recibir mensajes (chat v1.7.0)
 DESTINO_DESACTIVADO = "usuario_desactivado"
 DESTINO_NO_EXISTE   = "usuario_no_existe"
@@ -197,12 +211,23 @@ class ChatClient:
     def __init__(self):
         self._http = requests.Session()
         self._http.headers.update({"User-Agent": _USER_AGENT})
-        self._sio = socketio.Client(
-            reconnection=True,
-            reconnection_attempts=0,   # 0 = reintenta indefinidamente
-            reconnection_delay=2,
-            reconnection_delay_max=30,
-        )
+        # (v4.18.88) Sin la reconexión de la librería: la hace _vigilar (ver VIGILANCIA_CONECTADO_S).
+        self._sio = socketio.Client(reconnection=False)
+        # Cabeceras del socket: la cookie se actualiza en cada login (antes se quedaba la del primero).
+        self._cabeceras_socket = {"User-Agent": _USER_AGENT, "Cookie": ""}
+        self._dia_sesion = None            # día del último login: el chat solo acepta sesiones de hoy
+        self._renovar_sesion = False       # el servidor rechazó la conexión: login nuevo antes de reintentar
+        self._username_win = None
+        self._conexion_lock = threading.Lock()
+        self._despertar = threading.Event()
+        self._vigilante = None
+        self._fallos_conexion = 0
+        self._desconectado_desde = None    # time.time() del corte, para recuperar lo que llegó entretanto
+        self._ids_vistos = set()
+        self._sin_cuenta = False
+        # (usuario, contraseña) que Control Pedidos rechazó: no se reintenta con ellos (8 fallos en 15 min
+        # bloquean la cuenta también para las alertas de pedidos) hasta que se cambien en «Mi Usuario».
+        self._clave_rechazada = None
         self.username = ""
         self.nombre   = ""
         self.rol      = ""
@@ -230,6 +255,7 @@ class ChatClient:
         self._sio.on("mensaje_eliminado", self._on_mensaje_eliminado)
         self._sio.on("grupo_cambiado", self._on_grupo_cambiado)
         self._sio.on("conversacion_oculta", self._on_conversacion_oculta)
+        self._sio.on("connect_error", self._on_connect_error)
 
     # ── Login (idéntico en espíritu a _Session.login() del bridge) ──────────
 
@@ -249,6 +275,8 @@ class ChatClient:
                 timeout=20,
             )
             data = resp.json()
+            if resp.status_code == 401:
+                self._clave_rechazada = (bridge_user, bridge_password)
         except Exception as exc:
             log.warning("ChatClient: error de red en login — %s", exc)
             self.eventos.put({"tipo": EVT_ERROR, "mensaje": f"Sin conexión: {exc}"})
@@ -264,6 +292,11 @@ class ChatClient:
         self.username = data.get("username", bridge_user)
         self.nombre   = data.get("nombre", bridge_user)
         self.rol      = data.get("rol", "")
+        self._clave_rechazada = None
+        # (v4.18.88) La cookie nueva también para el socket y el día de la sesión, para renovarla al cambiar
+        self._cabeceras_socket["Cookie"] = self._cookie_header()
+        self._dia_sesion = date.today()
+        self._renovar_sesion = False
         # (v4.18.58) El saludo usa el nombre de Control de Pedidos si este equipo no tiene uno propio.
         guardar_nombre_si_falta(username_win, data.get("nombre"))
         log.info("ChatClient: sesión iniciada como '%s'", self.username)
@@ -288,34 +321,57 @@ class ChatClient:
             return
         if self._sio.connected:
             return
+        threading.Thread(target=self._conectar_ahora, daemon=True).start()
 
-        def _intentar_conectar():
-            self._sio.connect(
-                CHAT_URL,
-                headers={"User-Agent": _USER_AGENT, "Cookie": self._cookie_header()},
-                transports=["websocket", "polling"],
-                wait_timeout=20,
-            )
-
-        def _run():
+    def _intentar_conectar(self):
+        # Si un intento anterior dejó a medias la conexión de bajo nivel, se cierra antes de volver a probar
+        eio = getattr(self._sio, "eio", None)
+        if eio is not None and getattr(eio, "state", "disconnected") != "disconnected":
             try:
-                _intentar_conectar()
-            except Exception as exc:
-                # Mismo caso que en _get_rest/_post_rest: si la cookie ya
-                # no es válida (p. ej. SECRET_KEY rotado en un redeploy),
-                # reintentamos una vez con una sesión nueva antes de
-                # rendirnos y avisar al usuario.
-                log.warning("ChatClient: fallo al conectar el socket, reintentando login — %s", exc)
-                if self.login():
-                    try:
-                        _intentar_conectar()
-                        return
-                    except Exception as exc2:
-                        exc = exc2
-                log.warning("ChatClient: no se pudo conectar el socket — %s", exc)
-                self.eventos.put({"tipo": EVT_ERROR, "mensaje": f"Chat sin conexión: {exc}"})
+                eio.disconnect(abort=True)
+            except Exception:  # noqa: BLE001 — ya estaba caída; solo se limpia
+                pass
+        self._cabeceras_socket["Cookie"] = self._cookie_header()
+        self._sio.connect(
+            CHAT_URL,
+            headers=self._cabeceras_socket,
+            transports=TRANSPORTES,
+            wait_timeout=ESPERA_CONEXION_S,
+        )
 
-        threading.Thread(target=_run, daemon=True).start()
+    def _conectar_ahora(self) -> bool:
+        """Conecta el socket (bloquea). Devuelve True si queda conectado. Un solo intento a la vez."""
+        if not self._logged_in:
+            return False
+        if not self._conexion_lock.acquire(blocking=False):
+            return self._sio.connected          # ya hay otro intento en marcha
+        try:
+            if self._sio.connected:
+                return True
+            try:
+                self._intentar_conectar()
+            except Exception as exc:
+                # Si la cookie ya no es válida (sesión de otro día, SECRET_KEY rotado en un redeploy),
+                # se reintenta una vez con una sesión nueva antes de rendirse y avisar.
+                log.warning("ChatClient: fallo al conectar el socket, reintentando login — %s", exc)
+                if not self.login(self._username_win):
+                    self._avisar_fallo(exc)
+                    return False
+                try:
+                    self._intentar_conectar()
+                except Exception as exc2:
+                    self._avisar_fallo(exc2)
+                    return False
+            self._fallos_conexion = 0
+            return True
+        finally:
+            self._conexion_lock.release()
+
+    def _avisar_fallo(self, exc):
+        self._fallos_conexion += 1
+        log.warning("ChatClient: no se pudo conectar el socket (intento %d) — %s", self._fallos_conexion, exc)
+        if self._fallos_conexion == 1:          # una vez por corte, no en cada reintento
+            self.eventos.put({"tipo": EVT_ERROR, "mensaje": f"Chat sin conexión: {exc}"})
 
     def desconectar(self):
         try:
@@ -329,16 +385,105 @@ class ChatClient:
         que arranca el Organizador, sin esperar a que el usuario abra la
         ventana de chat — mismo patrón que pedidos_agenda_bridge con las
         alertas de pedidos (v1.2). Necesario para poder avisar con un popup
-        de un mensaje nuevo aunque la ventana de chat esté cerrada."""
-        def _run():
-            if not self._logged_in:
-                if not self.login(username_win):
-                    return
-            self.conectar()
-            self.refrescar_mapa_nombres()   # para que "quién escribe" ya
-                                             # salga con nombre real desde
-                                             # el primer mensaje que llegue
-        threading.Thread(target=_run, daemon=True, name="ChatClient-Inicio").start()
+        de un mensaje nuevo aunque la ventana de chat esté cerrada.
+        (v4.18.88) Deja además en marcha la vigilancia (_vigilar), que vuelve
+        a conectar sola cuando se corta y reintenta si al arrancar no había red."""
+        self._username_win = username_win
+        if self._vigilante is None:
+            self._vigilante = threading.Thread(target=self._vigilar, daemon=True, name="ChatClient-Vigilancia")
+            self._vigilante.start()
+        else:
+            self._despertar.set()
+
+    # ── (v4.18.88) Vigilancia de la conexión ────────────────────────────────
+
+    def _vigilar(self):
+        """Hilo de fondo para toda la vida del Organizador: conecta al arrancar y vuelve a conectar cuando se
+        corta, con login nuevo si la sesión es de otro día o el servidor la rechazó. Nunca toca Tkinter."""
+        primera = True
+        while True:
+            try:
+                conectado = self._revisar_conexion()
+            except Exception:  # noqa: BLE001 — que un fallo raro no pare la vigilancia
+                log.exception("ChatClient: fallo vigilando la conexión del chat")
+                conectado = False
+            if conectado and primera:
+                primera = False
+                self.refrescar_mapa_nombres()   # para que «quién escribe» ya salga con su nombre
+            self._despertar.wait(self._espera_vigilancia(conectado))
+            self._despertar.clear()
+
+    def _espera_vigilancia(self, conectado: bool) -> float:
+        if conectado or self._sin_cuenta:
+            return VIGILANCIA_CONECTADO_S
+        return min(REINTENTO_MAX_S, REINTENTO_MIN_S * (2 ** min(self._fallos_conexion, 6)))
+
+    def _revisar_conexion(self) -> bool:
+        """Un paso de la vigilancia. Devuelve True si el socket queda conectado."""
+        credenciales = tuple(get_bridge_credentials(self._username_win) or (None, None))
+        self._sin_cuenta = not all(credenciales) or credenciales == self._clave_rechazada
+        if self._sin_cuenta:
+            # Sin «Mi Usuario», o con una contraseña que Control Pedidos ya rechazó: se mira otra vez luego
+            return self._sio.connected
+        if not self._logged_in or self._renovar_sesion or self._dia_sesion != date.today():
+            # Sesión de otro día (PC suspendido por la noche) o rechazada: el chat ya no la aceptaría al
+            # reconectar. Con el socket aún conectado no se corta: solo se renueva la cookie para la próxima vez.
+            if not self.login(self._username_win):
+                if not self._sio.connected:
+                    self._fallos_conexion += 1
+                return self._sio.connected
+        if self._sio.connected:
+            return True
+        return self._conectar_ahora()
+
+    # ── (v4.18.88) Mensajes que llegaron mientras el socket estaba cortado ────
+
+    def _anotar_visto(self, mensaje_id) -> bool:
+        """True si el mensaje no se había visto (y lo anota)."""
+        if mensaje_id is None:
+            return True
+        with self._mapa_nombres_lock:
+            if mensaje_id in self._ids_vistos:
+                return False
+            if len(self._ids_vistos) > 2000:
+                self._ids_vistos.clear()
+            self._ids_vistos.add(mensaje_id)
+            return True
+
+    @staticmethod
+    def _marca_tiempo(texto) -> float:
+        try:
+            dt = datetime.fromisoformat(str(texto).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            return 0.0
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+
+    def _recuperar_perdidos(self, desde: float):
+        """Mientras el socket estuvo cortado no llegó nada en tiempo real: al volver se piden las
+        conversaciones con mensajes sin leer posteriores al corte y se encolan como mensajes nuevos, para que
+        salgan la burbuja y el sonido como si hubieran llegado en su momento (antes había que reiniciar el
+        Organizador o abrir esa conversación para verlos)."""
+        limite = desde - MARGEN_RECUPERAR_S
+        yo = (self.username or "").lower()
+        recuperados = 0
+        for c in self.obtener_canales():
+            ult = c.get("ultimo_mensaje") or {}
+            if (not c.get("no_leidos") or (ult.get("remitente") or "").lower() == yo
+                    or self._marca_tiempo(ult.get("creado_en")) < limite or not c.get("canal_id")):
+                continue
+            for m in self.obtener_mensajes(canal_id=c["canal_id"]).get("mensajes", []) or []:
+                if recuperados >= MAX_RECUPERAR:
+                    break
+                if ((m.get("remitente") or "").lower() == yo
+                        or self._marca_tiempo(m.get("creado_en")) < limite
+                        or not self._anotar_visto(m.get("id"))):
+                    continue
+                self.eventos.put({"tipo": EVT_NUEVO_MENSAJE, "mensaje": m, "recuperado": True})
+                recuperados += 1
+        if recuperados:
+            log.info("ChatClient: %d mensaje(s) recuperado(s) tras la reconexión", recuperados)
 
     @property
     def conectado(self) -> bool:
@@ -725,12 +870,26 @@ class ChatClient:
     def _on_connect(self):
         log.info("ChatClient: socket conectado")
         self.eventos.put({"tipo": EVT_CONECTADO})
+        desde, self._desconectado_desde = self._desconectado_desde, None
+        if desde is not None:
+            threading.Thread(target=self._recuperar_perdidos, args=(desde,), daemon=True,
+                             name="ChatClient-Recuperar").start()
 
-    def _on_disconnect(self):
+    def _on_disconnect(self, *_motivo):
         log.info("ChatClient: socket desconectado")
+        if self._desconectado_desde is None:
+            self._desconectado_desde = time.time()
         self.eventos.put({"tipo": EVT_DESCONECTADO})
+        self._despertar.set()                   # (v4.18.88) que la vigilancia vuelva a conectar ya
+
+    def _on_connect_error(self, *datos):
+        # (v4.18.88) El servidor rechazó la conexión (sesión caducada o de otro día): login nuevo al reintentar
+        log.info("ChatClient: el chat rechazó la conexión — %s", datos[0] if datos else "")
+        self._renovar_sesion = True
 
     def _on_nuevo_mensaje(self, data):
+        if isinstance(data, dict):
+            self._anotar_visto(data.get("id"))
         self.eventos.put({"tipo": EVT_NUEVO_MENSAJE, "mensaje": data})
 
     def _on_error_chat(self, data):

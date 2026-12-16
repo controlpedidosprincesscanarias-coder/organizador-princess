@@ -51,6 +51,34 @@
 
 ---
 
+## 2026-12-16 20:40 — [Organizador] Después de escribir, la conversación sigue en la burbuja (v4.18.90)
+- **Qué cambia:**
+  - Al enviar un mensaje o un archivo desde la ventana grande del chat, la ventana se cierra y la conversación sigue en la burbuja, como en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar o retomar conversaciones.
+  - Vale para chats privados, grupos y el General, también en una conversación nueva.
+  - Con un archivo, la ventana se cierra cuando el servidor confirma el envío. Lo que se estuviera escribiendo pasa a la burbuja. Un error de envío con la ventana ya cerrada sale en un aviso.
+  - Si el mensaje no se puede enviar porque la otra persona está desactivada, el texto vuelve a la caja de la burbuja.
+  - Se desactiva para un equipo con `"chat_seguir_en_burbuja": false` en `config.json`.
+  - Error corregido: un mensaje que llegaba mientras la burbuja cargaba la conversación se pintaba por encima de los anteriores. Ahora sale debajo.
+  - Manual de usuario regenerado (texto de «La burbuja flotante»; las capturas no cambian).
+- **Probado en local:** prueba nueva `test_chat_seguir_burbuja.py`, con la ventana del chat y las burbujas reales en una pantalla virtual y el servidor del chat simulado: mensaje en un grupo (también con el eco del servidor), conversación nueva con una persona, mensaje a una persona desactivada, archivo con texto a medio escribir, error del archivo con la ventana cerrada, interruptor desactivado y mensaje recibido durante la carga. Resto de pruebas del Organizador, bien.
+- **No probado:** en Windows (arrastrar y soltar y pegar con Ctrl+V, que usan el mismo envío de archivos).
+
+## 2026-12-16 20:10 — [Organizador] El chat vuelve a conectarse solo y recupera los mensajes del corte (v4.18.88)
+- **Origen:** algunos equipos dejaban de recibir los mensajes del chat y los avisos de Control Pedidos (conversación «Control Pedidos») hasta cerrar y abrir el Organizador. Probado con un servidor de chat local, el Organizador anterior no volvía a conectarse en estos casos:
+  - Tras un corte con el día ya cambiado (PC suspendido por la noche): reintentaba siempre con la sesión del día anterior, que el chat rechaza (solo acepta sesiones del día).
+  - Cuando el servidor cerraba la conexión: no lo volvía a intentar.
+  - Si al arrancar no había red o fallaba el primer intento: no se conectaba en todo el día (salvo abriendo la ventana del chat).
+  - Además, cada reintento esperaba solo 1 segundo la respuesta del servidor, que a través del Worker y Render suele tardar más.
+  - Los mensajes enviados durante un corte no avisaban al volver.
+- **Qué cambia:**
+  - El Organizador vigila la conexión en segundo plano: al cortarse, vuelve a conectar enseguida y después cada vez más espaciado (como mucho, cada minuto).
+  - Si la sesión es de otro día o el servidor la rechaza, entra de nuevo con «Mi Usuario» antes de reintentar. Con una contraseña que Control Pedidos rechaza no insiste (8 fallos en 15 minutos bloquearían la cuenta también para las alertas de pedidos) hasta que se cambie en «Mi Usuario».
+  - Al volver, los mensajes sin leer enviados durante el corte salen con su burbuja y su sonido, una sola vez.
+  - Un error al procesar un mensaje del chat queda en el registro en vez de perderse en silencio.
+  - No cambia el servidor del chat ni la app del móvil.
+- **Probado en local:** prueba nueva `test_chat_reconexion.py`, con un servidor de chat en el propio equipo: arranque sin servidor, caída brusca y reinicio del servidor con un mensaje enviado durante el corte, cambio de día, rechazo de la sesión por el servidor y contraseña rechazada. Con el código anterior, los mismos casos no volvían a conectar. Pruebas del chat (fases 1 a 7), avatares, acceso y estructura, bien.
+- **No probado:** en Windows con el servidor real (a través del Worker y con WebSocket): conviene suspender un PC por la noche y comprobar por la mañana que llegan los mensajes sin reiniciar el Organizador.
+
 ## 2026-12-16 09:00 — [Consola Registro Info] RINFO exprés: «Crear desde cero» con un artículo sin proveedor en DALI (v10.4.80)
 Caso real de Víctor (10101644): no dejaba crear el Registro Info desde cero porque el artículo no tiene proveedor asignado en DALI. Ahora sí se puede: la ventana pide el código SAP del proveedor y, cuando se elige, busca su teléfono. En ese caso el precio del catálogo no cambia. Manual regenerado. Probado: las 641 pruebas de la Consola. Sin probar: en Windows con el material real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/106
 

@@ -83,6 +83,17 @@ def cerrar_todas():
             info["win"].destroy()
 
 
+def canal_privado(usuario_a, usuario_b):
+    """(v4.18.90) Id del chat privado entre dos personas, igual que lo forma el servidor del chat
+    (`_canal_privado_id`: «dm:» y los dos usuarios en minúsculas y en orden)."""
+    a, b = sorted([str(usuario_a).lower().strip(), str(usuario_b).lower().strip()])
+    return f"dm:{a}:{b}"
+
+
+def cliente_username():
+    return get_chat_client().username
+
+
 def procesar_evento(ev):
     """Llamado por poll_chat() en main_agenda.py para CADA evento del
     chat, haya o no burbujas abiertas ahora mismo."""
@@ -119,7 +130,12 @@ def procesar_evento(ev):
         return
     if ev.get("tipo") == EVT_ERROR and ev.get("codigo") in (DESTINO_DESACTIVADO, DESTINO_NO_EXISTE):
         # (v4.18.64) El mensaje de la burbuja no se envió: la otra persona está desactivada o ya no existe
-        info = _POPUPS.get(ev.get("canal_id"))
+        cid = ev.get("canal_id")
+        if not cid and ev.get("usuario") and cliente_username():
+            # (v4.18.90) Primer mensaje a alguien sin conversación todavía (enviado desde la ventana grande, que
+            # ya se cerró): el error no trae el canal; es el privado con esa persona.
+            cid = canal_privado(cliente_username(), ev["usuario"])
+        info = _POPUPS.get(cid)
         if info and info["win"].winfo_exists() and info.get("destino"):
             info["destino"](ev)
         return
@@ -131,11 +147,14 @@ def procesar_evento(ev):
         info["pintar"](m)
 
 
-def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador=""):
+def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="", enviado=None):
     """Abre una burbuja nueva para `canal_id`, o si ya existe la trae al
     frente — y en ambos casos pinta `mensaje_inicial` si se da uno.
     `borrador` (v4.18.16): texto a medio escribir en la ventana grande, que
-    se cerró para seguir la conversación aquí."""
+    se cerró para seguir la conversación aquí.
+    `enviado` (v4.18.90): mensaje de texto que se acaba de enviar desde la ventana grande
+    ({"contenido", "responde_a"}), que se cierra para seguir aquí: se pinta ya, sin esperar al eco del servidor,
+    y si el destino no está disponible vuelve a la caja de escribir de la burbuja."""
     cliente = get_chat_client()
 
     if canal_id in _POPUPS and _POPUPS[canal_id]["win"].winfo_exists():
@@ -144,6 +163,10 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
         info["win"].lift()
         if mensaje_inicial:
             info["pintar"](mensaje_inicial)
+        if enviado and info.get("enviado"):
+            info["enviado"](enviado)
+        if borrador and info.get("borrador"):
+            info["borrador"](borrador)
         return
 
     win = tk.Toplevel(ctx.app)
@@ -490,7 +513,34 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
     win.bind("<Button-1>", _forzar_foco)
     entry.focus_set()
 
-    _POPUPS[canal_id] = {"win": win, "pintar": _pintar, "foto": _pintar_foto}
+    # (v4.18.90) Lo que llega en directo mientras se carga el historial espera a que termine: si no, un
+    # mensaje nuevo quedaba pintado por encima de los anteriores (pasaba sobre todo al abrir la burbuja
+    # justo después de enviar desde la ventana grande, cuando el eco llega antes que el historial).
+    carga = {"lista": False, "cola": []}
+
+    def _pintar_en_vivo(m):
+        if not carga["lista"]:
+            carga["cola"].append(m)
+        elif "_enviado" in m:
+            _pintar_enviado(m["_enviado"])
+        else:
+            _pintar(m)
+
+    def _pintar_enviado(enviado):
+        """(v4.18.90) Mensaje propio enviado desde la ventana grande: pintado al momento y apuntado como
+        pendiente, para que el eco del servidor no lo repita y, si no se pudo enviar, vuelva a la caja."""
+        pendiente = {"canal_id": canal_id, "contenido": enviado.get("contenido", ""), "cv": None}
+        pendientes_propios.append(pendiente)
+        pendiente["cv"] = _pintar({"remitente": cliente.username, "contenido": pendiente["contenido"],
+                                   "responde_a": enviado.get("responde_a")}, propio=True)
+
+    def _poner_borrador(texto):
+        if texto and win.winfo_exists() and not entry.get().strip():
+            entry.insert(0, texto)
+
+    _POPUPS[canal_id] = {"win": win, "pintar": _pintar_en_vivo, "foto": _pintar_foto,
+                         "enviado": lambda e: _pintar_en_vivo({"_enviado": e}),
+                         "borrador": _poner_borrador}
     win.protocol("WM_DELETE_WINDOW", _cerrar)
 
     # Arrastrar archivos desde el Explorador sobre la burbuja (v4.18.16), como en la ventana
@@ -522,13 +572,35 @@ def mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=None, borrador="")
                 _pintar(m)
             if mensaje_inicial:
                 _pintar(mensaje_inicial)
+            # (v4.18.90) Después, lo que llegó mientras se cargaba, en su orden
+            carga["lista"] = True
+            cola, carga["cola"] = carga["cola"], []
+            for m in cola:
+                if "_enviado" in m:
+                    _enviado_tras_historial(m["_enviado"], mensajes)
+                else:
+                    _pintar(m)
         win.after(0, _pintar_todos)
+
+    def _enviado_tras_historial(enviado, historial):
+        """Si el historial ya trae el mensaje recién enviado (el servidor lo guardó antes de cargarlo), no se
+        pinta otra vez; si no, se pinta como pendiente hasta que llegue su eco."""
+        yo = (cliente.username or "").lower()
+        if any((m.get("remitente") or "").lower() == yo and m.get("contenido") == enviado.get("contenido")
+               for m in historial[-5:]):
+            return
+        _pintar_enviado(enviado)
+
+    if enviado:
+        carga["cola"].append({"_enviado": enviado})
+
     def _recargar():
         """(v4.18.46) Vuelve a cargar la conversación (p. ej. tras eliminar un mensaje)."""
         if not win.winfo_exists():
             return
         msgs.limpiar()
         ids_pintados.clear()
+        carga["lista"] = False
         threading.Thread(target=_cargar, daemon=True, name="ChatPopup-Historial").start()
 
     _POPUPS[canal_id]["recargar"] = _recargar

@@ -11,6 +11,8 @@ Aplicación de escritorio desarrollada en **Python + ttkbootstrap**, que combina
 
 - 📅 Agenda con eventos, avisos recurrentes y calendario con colores, imprimible por día/semana/mes.
 - 🏖 Gestión de Vacaciones y Festivos.
+- 🫧 (v4.18.90) Tras enviar un mensaje o un archivo desde la ventana grande del chat, la ventana se cierra y la conversación sigue en la burbuja (`_seguir_en_burbuja` en `app/ui/ventana_chat.py`; se desactiva con `"chat_seguir_en_burbuja": false` en `config.json`). La burbuja pinta lo que llega mientras carga el historial después de él.
+- 💬 (v4.18.88) El chat se vuelve a conectar solo tras cualquier corte (PC suspendido, red, servidor actualizado o arranque sin red), con login nuevo si la sesión es de otro día, y al volver avisa de los mensajes que llegaron durante el corte (`ChatClient._vigilar` y `_recuperar_perdidos` en `app/services/chat_client.py`, prueba `test_chat_reconexion.py`).
 - 🌙 (v4.18.84) Cierre automático cada día a las 22:00 (`app/services/cierre_diario.py`): antes de cerrarse deja en pantalla, por encima de todo, el aviso «Fin de la jornada: reinicia el equipo» (`app/ui/aviso_reinicio.py`, el mismo programa con `--aviso-reinicio`), con «Reiniciar ahora» y «Entendido». Se desactiva o cambia la hora en `config.json` → `cierre_diario`.
 - 🔄 (v4.18.82) «Actualizar ahora» sin el aviso de «no se puede borrar» el anterior: el instalador lo libera justo antes de copiar y el Organizador se cierra solo al empezar a instalarse.
 - 🔒 (v4.18.80) Los adjuntos del chat se guardan con la marca de Internet (`app/utils/marca_internet.py`): Office los abre en Vista protegida y Windows avisa antes de ejecutar nada. Los vídeos adjuntos se abren con el reproductor.

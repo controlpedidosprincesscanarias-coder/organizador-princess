@@ -1,11 +1,11 @@
 // Manual de usuario del Organizador Princess. Idea y desarrollo de la aplicación: Víctor Alejandro Martín Andrade.
 const L = require("./lib");
 const { p, vineta, pasos, h1, h2, imagen, leyenda, recuadro, tabla, portada, indice } = L;
-const V = process.env.VERSION || "v4.18.86";
+const V = process.env.VERSION || "v4.18.90";
 
 const s = [];
 s.push(portada({ rol: "Uso diario", subtitulo: "Abre tus accesos, apunta avisos, consulta el calendario y chatea con tus compañeros",
-  version: V, fecha: "Noviembre 2026", publico: "Para todas las personas de la Central de Compras que usan el Organizador en su PC con Windows" }));
+  version: V, fecha: "Diciembre 2026", publico: "Para todas las personas de la Central de Compras que usan el Organizador en su PC con Windows" }));
 s.push(indice([["1. El Organizador de un vistazo", "Qué puedes hacer y qué no"], ["2. Conoce la pantalla", "Menú principal, accesos y submenús"],
   ["3. Vista extendida y reducida", ""], ["4. Agenda de avisos", "Crear, editar, pausar y borrar avisos"],
   ["5. Calendario, vacaciones y festivos", "Mes, semana, detalle del día e impresión"], ["6. Avisos emergentes", "Agenda, vacaciones y festivos, pedidos y saludo del día"],
@@ -237,7 +237,7 @@ s.push(...recuadro("nota", "Límites de los archivos", ["Las imágenes se reduce
 s.push(h2("La burbuja flotante"));
 s.push(...imagen("u_chat_burbuja", 6, "Burbuja flotante con un mensaje nuevo."));
 s.push(p("Cuando te escriben aparece una **burbuja** pequeña abajo a la derecha de la pantalla, con un aviso sonoro. Muestra toda la conversación (sube para ver los mensajes anteriores). Desde ella puedes leer y responder, poner emoticonos con 😊, adjuntar con 📎, **arrastrar archivos** encima o pegarlos con **Ctrl+V**, y enviar con ➤. **🔔** cambia el sonido de esa conversación, **✕** la cierra y **⤢** abre la ventana completa del chat. Si te escriben varias personas, se apilan varias burbujas."));
-s.push(...recuadro("consejo", "La conversación sigue en la burbuja", ["Si tienes abierta la ventana grande del chat en una conversación y la otra persona contesta, la ventana grande se cierra y la conversación sigue en la burbuja. Lo que estuvieras escribiendo pasa a la burbuja, no se pierde. Para volver a la ventana grande, pulsa ⤢."]));
+s.push(...recuadro("consejo", "La conversación sigue en la burbuja", ["Si tienes abierta la ventana grande del chat en una conversación y la otra persona contesta, la ventana grande se cierra y la conversación sigue en la burbuja. Lo que estuvieras escribiendo pasa a la burbuja, no se pierde. Para volver a la ventana grande, pulsa ⤢.", "Lo mismo al escribir tú: en cuanto envías un mensaje o un archivo desde la ventana grande, se cierra y la conversación sigue en la burbuja, igual que en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar conversaciones."]));
 
 // 8
 s.push(h1("8. El chat en el móvil"));

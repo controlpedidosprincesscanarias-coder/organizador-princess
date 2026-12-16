@@ -1,6 +1,7 @@
 import os
 import sys
 import logging
+import queue
 
 # ── (v4.18.84) Aviso «Fin de la jornada: reinicia el equipo» ─────────────────────────────────────────────
 # A las 22:00 el Organizador se abre a sí mismo con «--aviso-reinicio» (services/cierre_diario.py) y se cierra:
@@ -115,7 +116,7 @@ NOMBRE_USUARIO_ACTUAL = get_nombre_usuario()
 
 GOLD  = "#C9A84C"
 LIGHT = "#D8E8F0"
-APP_VERSION  = "v4.18.86"   # ← actualizar en cada release (debe coincidir con el tag del release en GitHub)
+APP_VERSION  = "v4.18.90"   # ← actualizar en cada release (debe coincidir con el tag del release en GitHub)
 GITHUB_REPO  = "controlpedidosprincesscanarias-coder/organizador-princess"  # repo de releases
 _update_mod.APP_VERSION = APP_VERSION  # propagar a services/update_service.py
 _update_mod.GITHUB_REPO = GITHUB_REPO
@@ -1140,55 +1141,65 @@ _chat_cliente = get_chat_client()
 _chat_cliente.iniciar_conexion_en_segundo_plano()
 
 def poll_chat():
-    try:
-        while True:
+    # (v4.18.88) Un evento cada vez, con su propio control de errores. Antes todo el bucle iba en un
+    # try/except que se lo tragaba todo («queue.Empty — nada pendiente»): si fallaba la burbuja o el sonido de
+    # un mensaje, ese aviso se perdía sin dejar rastro en el registro.
+    while True:
+        try:
             ev = _chat_cliente.eventos.get_nowait()
-
-            if _ventana_chat_mod._HANDLER is not None:
-                try:
-                    _ventana_chat_mod._HANDLER(ev)
-                except Exception:
-                    logging.getLogger("chat").exception("Error actualizando la ventana de chat")
-
-            if _chat_popup_mod is not None:
-                try:
-                    _chat_popup_mod.procesar_evento(ev)
-                except Exception:
-                    logging.getLogger("chat").exception("Error actualizando una burbuja de chat")
-
-            if ev.get("tipo") == EVT_NUEVO_MENSAJE:
-                m = ev["mensaje"]
-                remitente = m.get("remitente", "")
-                if remitente and remitente != _chat_cliente.username:
-                    canal_id = m.get("canal_id", "")
-                    # (v4.18.76, petición de Víctor) El sonido es el elegido para ese chat o grupo, o el
-                    # general («🔔 Sonidos del chat»); antes era siempre el doble pitido de los avisos.
-                    _sonidos_chat.sonar_mensaje(config, canal_id)
-                    # Si ya se está viendo ese canal (ventana principal abierta
-                    # en ese canal, o ya hay una burbuja abierta para él), el
-                    # mensaje ya es visible ahí mismo — no hace falta nada más
-                    # que el sonido, para no duplicar avisos sobre lo mismo.
-                    # (v4.18.16, petición de Víctor) Si es la conversación que se ve en la
-                    # ventana grande, esa ventana se cierra y la conversación sigue en la
-                    # burbuja, con lo que se estuviera escribiendo.
-                    borrador = None
-                    if (_ventana_chat_mod._CANAL_VISIBLE == canal_id
-                            and canal_id not in _chat_popup_mod._POPUPS):
-                        borrador = _ventana_chat_mod.cerrar_para_seguir_en_burbuja()
-                    ya_visible = canal_id in _chat_popup_mod._POPUPS
-                    if not ya_visible:
-                        nombre_remitente = _chat_cliente.nombre_de(remitente)
-                        if canal_id == "general":
-                            titulo = "General"
-                        elif canal_id.startswith("grp:"):
-                            titulo = f"{nombre_remitente}  (grupo)"
-                        else:
-                            titulo = nombre_remitente
-                        _chat_popup_mod.mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=m,
-                                                           borrador=borrador or "")
-    except Exception:
-        pass  # queue.Empty — nada pendiente
+        except queue.Empty:
+            break
+        try:
+            _repartir_evento_chat(ev)
+        except Exception:  # noqa: BLE001 — un evento con fallo no debe parar los siguientes
+            logging.getLogger("chat").exception("Error procesando un evento del chat: %s", ev.get("tipo"))
     app.after(700, poll_chat)
+
+
+def _repartir_evento_chat(ev):
+    """Lleva un evento del chat a la ventana, a las burbujas y, si es un mensaje de otro, al sonido y la burbuja."""
+    if _ventana_chat_mod._HANDLER is not None:
+        try:
+            _ventana_chat_mod._HANDLER(ev)
+        except Exception:
+            logging.getLogger("chat").exception("Error actualizando la ventana de chat")
+
+    if _chat_popup_mod is not None:
+        try:
+            _chat_popup_mod.procesar_evento(ev)
+        except Exception:
+            logging.getLogger("chat").exception("Error actualizando una burbuja de chat")
+
+    if ev.get("tipo") == EVT_NUEVO_MENSAJE:
+        m = ev["mensaje"]
+        remitente = m.get("remitente", "")
+        if remitente and remitente != _chat_cliente.username:
+            canal_id = m.get("canal_id", "")
+            # (v4.18.76, petición de Víctor) El sonido es el elegido para ese chat o grupo, o el
+            # general («🔔 Sonidos del chat»); antes era siempre el doble pitido de los avisos.
+            _sonidos_chat.sonar_mensaje(config, canal_id)
+            # Si ya se está viendo ese canal (ventana principal abierta
+            # en ese canal, o ya hay una burbuja abierta para él), el
+            # mensaje ya es visible ahí mismo — no hace falta nada más
+            # que el sonido, para no duplicar avisos sobre lo mismo.
+            # (v4.18.16, petición de Víctor) Si es la conversación que se ve en la
+            # ventana grande, esa ventana se cierra y la conversación sigue en la
+            # burbuja, con lo que se estuviera escribiendo.
+            borrador = None
+            if (_ventana_chat_mod._CANAL_VISIBLE == canal_id
+                    and canal_id not in _chat_popup_mod._POPUPS):
+                borrador = _ventana_chat_mod.cerrar_para_seguir_en_burbuja()
+            ya_visible = canal_id in _chat_popup_mod._POPUPS
+            if not ya_visible:
+                nombre_remitente = _chat_cliente.nombre_de(remitente)
+                if canal_id == "general":
+                    titulo = "General"
+                elif canal_id.startswith("grp:"):
+                    titulo = f"{nombre_remitente}  (grupo)"
+                else:
+                    titulo = nombre_remitente
+                _chat_popup_mod.mostrar_popup_chat(ctx, canal_id, titulo, mensaje_inicial=m,
+                                                   borrador=borrador or "")
 
 app.after(700, poll_chat)
 

@@ -51,6 +51,22 @@
 
 ---
 
+## 2026-12-16 20:10 — [Organizador] El chat vuelve a conectarse solo y recupera los mensajes del corte (v4.18.88)
+- **Origen:** algunos equipos dejaban de recibir los mensajes del chat y los avisos de Control Pedidos (conversación «Control Pedidos») hasta cerrar y abrir el Organizador. Probado con un servidor de chat local, el Organizador anterior no volvía a conectarse en estos casos:
+  - Tras un corte con el día ya cambiado (PC suspendido por la noche): reintentaba siempre con la sesión del día anterior, que el chat rechaza (solo acepta sesiones del día).
+  - Cuando el servidor cerraba la conexión: no lo volvía a intentar.
+  - Si al arrancar no había red o fallaba el primer intento: no se conectaba en todo el día (salvo abriendo la ventana del chat).
+  - Además, cada reintento esperaba solo 1 segundo la respuesta del servidor, que a través del Worker y Render suele tardar más.
+  - Los mensajes enviados durante un corte no avisaban al volver.
+- **Qué cambia:**
+  - El Organizador vigila la conexión en segundo plano: al cortarse, vuelve a conectar enseguida y después cada vez más espaciado (como mucho, cada minuto).
+  - Si la sesión es de otro día o el servidor la rechaza, entra de nuevo con «Mi Usuario» antes de reintentar. Con una contraseña que Control Pedidos rechaza no insiste (8 fallos en 15 minutos bloquearían la cuenta también para las alertas de pedidos) hasta que se cambie en «Mi Usuario».
+  - Al volver, los mensajes sin leer enviados durante el corte salen con su burbuja y su sonido, una sola vez.
+  - Un error al procesar un mensaje del chat queda en el registro en vez de perderse en silencio.
+  - No cambia el servidor del chat ni la app del móvil.
+- **Probado en local:** prueba nueva `test_chat_reconexion.py`, con un servidor de chat en el propio equipo: arranque sin servidor, caída brusca y reinicio del servidor con un mensaje enviado durante el corte, cambio de día, rechazo de la sesión por el servidor y contraseña rechazada. Con el código anterior, los mismos casos no volvían a conectar. Pruebas del chat (fases 1 a 7), avatares, acceso y estructura, bien.
+- **No probado:** en Windows con el servidor real (a través del Worker y con WebSocket): conviene suspender un PC por la noche y comprobar por la mañana que llegan los mensajes sin reiniciar el Organizador.
+
 ## 2026-12-16 09:00 — [Consola Registro Info] RINFO exprés: «Crear desde cero» con un artículo sin proveedor en DALI (v10.4.80)
 Caso real de Víctor (10101644): no dejaba crear el Registro Info desde cero porque el artículo no tiene proveedor asignado en DALI. Ahora sí se puede: la ventana pide el código SAP del proveedor y, cuando se elige, busca su teléfono. En ese caso el precio del catálogo no cambia. Manual regenerado. Probado: las 641 pruebas de la Consola. Sin probar: en Windows con el material real. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/106
 

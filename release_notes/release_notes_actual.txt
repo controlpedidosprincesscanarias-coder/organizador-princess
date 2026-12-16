@@ -1,20 +1,18 @@
-✨ Organizador Princess v4.18.86
+✨ Organizador Princess v4.18.88
 ================================================================
 
-🔔 ALERTAS DE PEDIDOS EN UNA SOLA VENTANA
+💬 EL CHAT VUELVE A CONECTARSE SOLO
 
-• Los pedidos que llevan días sin respuesta o con la fecha de
-  entrega cerca o pasada ya no salen en una ventana cada uno:
-  llegan todos juntos en la ventana «Alertas de pedidos».
-• Arriba, cuántos son urgentes, avisos, de supervisión y cuántos
-  se han reclamado hoy al proveedor por correo.
-• Cada pedido en una tarjeta: proveedor, días, hotel, pedido,
-  estado y la causa de la alerta. «Abrir» lo abre en Control
-  de Pedidos.
-• Con muchos pedidos, la lista se desplaza con la rueda del
-  ratón. «Entendido» o Escape la cierran.
-• Es el mismo resumen que llega al chat, en la conversación
-  «Control Pedidos» (un solo mensaje en vez de uno por pedido).
+• Si se corta la conexión del chat (al despertar el PC, por un
+  corte de red o de Wi-Fi, al actualizarse el servidor o si al
+  encender el equipo aún no había red), el Organizador se vuelve
+  a conectar solo. Ya no hace falta cerrarlo y abrirlo.
+• Los mensajes y avisos de Control de Pedidos que lleguen
+  durante el corte salen al volver la conexión, con su burbuja
+  y su sonido.
+• Si cambias tu contraseña de Control de Pedidos, pon la nueva
+  en Administración → «Mi Usuario»: mientras tanto el chat no
+  insiste, para no bloquear tu cuenta.
 
 ================================================================
 La idea y el desarrollo de la aplicación Organizador Princess son de

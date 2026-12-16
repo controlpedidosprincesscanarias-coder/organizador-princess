@@ -109,6 +109,9 @@ if RAIZ:
 
         _cc.ChatClient.login = _login
         _cc.ChatClient.conectar = _conectar
+        # (v4.18.88) Sin el hilo que vigila la conexión (intentaría conectar con el servidor de verdad)
+        _cc.ChatClient.iniciar_conexion_en_segundo_plano = lambda self, username_win=None: (
+            self.login(username_win), self.conectar())
         _cc.ChatClient.conectado = property(lambda self: getattr(self, "_demo_conectado", False))
         _cc.ChatClient.desconectar = lambda self: None
         _cc.ChatClient.obtener_canales = lambda self: [dict(c) for c in CANALES]

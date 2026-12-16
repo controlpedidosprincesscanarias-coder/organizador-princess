@@ -1,3 +1,16 @@
+# ✨ Organizador Princess v4.18.88
+
+## 💬 El chat vuelve a conectarse solo
+
+Algunos equipos dejaban de recibir los mensajes del chat y los avisos de Control de Pedidos hasta cerrar y abrir el Organizador.
+
+- **Se reconecta solo** cuando se corta la conexión: al despertar el PC por la mañana, tras un corte de red o de Wi-Fi, cuando se actualiza el servidor del chat o si al encender el equipo todavía no había red. Antes, en esos casos, había que cerrar y abrir el Organizador.
+- **Los mensajes que llegan durante el corte ya no se pierden:** al volver la conexión salen con su burbuja y su sonido, como si hubieran llegado en su momento.
+- Si la sesión del día anterior ya no vale, el Organizador entra de nuevo solo con tu usuario de «Mi Usuario». Si tu contraseña de Control de Pedidos ha cambiado, no insiste (para no bloquear tu cuenta): basta con poner la nueva en Administración → «Mi Usuario».
+- No cambia nada de lo que se ve.
+
+---
+
 # ✨ Organizador Princess v4.18.86
 
 ## 🔔 Alertas de pedidos en una sola ventana

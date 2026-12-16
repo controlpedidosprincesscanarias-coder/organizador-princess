@@ -23,7 +23,7 @@ from tkinter import messagebox, filedialog
 from services.chat_client import get_chat_client, cuenta_chat_configurada, nombre_adjunto_seguro, es_canal_avisos, EVT_CONECTADO, EVT_DESCONECTADO, \
     EVT_NUEVO_MENSAJE, EVT_ERROR, EVT_AVATAR, EVT_ELIMINADO, EVT_GRUPO, EVT_OCULTA, DESTINO_DESACTIVADO, DESTINO_NO_EXISTE
 from services import voz
-from ui import avatares, miniaturas, acciones_chat, grupo_info, vista_previa, sonidos_chat
+from ui import avatares, miniaturas, acciones_chat, grupo_info, vista_previa, sonidos_chat, chat_popup
 from utils import enlaces
 from ui.chat_bubbles import BubbleList, fecha_hora_local
 from ui.emoticonos import abrir_panel, imagen as imagen_emoticono
@@ -364,11 +364,14 @@ def _ventana_chat(ctx):
         # _pendientes_propios y no se repinta (solo se le pone el menú completo).
         pendiente = {"canal_id": canal_envio, "contenido": contenido, "cv": None}
         _pendientes_propios.append(pendiente)
+        cita = ({"id": citado["id"], "remitente": citado.get("remitente"),
+                 "contenido": acciones_chat.texto_cita(citado)} if citado else None)
         pendiente["cv"] = _pintar_mensaje({
             "remitente": cliente.username, "contenido": contenido, "creado_en": "",
-            "responde_a": ({"id": citado["id"], "remitente": citado.get("remitente"),
-                            "contenido": acciones_chat.texto_cita(citado)} if citado else None)}, propio=True)
+            "responde_a": cita}, propio=True)
         _cancelar_respuesta()
+        # (v4.18.90) La conversación sigue en la burbuja, como en el equipo de quien lo recibe
+        _seguir_en_burbuja(enviado={"contenido": contenido, "responde_a": cita})
 
     entry_msg.bind("<Return>", _enviar)
 
@@ -382,12 +385,42 @@ def _ventana_chat(ctx):
                 if "captura_chat_" in ruta and ruta.startswith(_tempfile.gettempdir()):
                     try: os.remove(ruta)       # temporal de una captura pegada
                     except OSError: pass
-                if resultado.get("ok"):
-                    win.after(0, lambda r=resultado: _pintar_mensaje(r["mensaje"], propio=True))
-                else:
-                    error = resultado.get("error", "No se pudo enviar el archivo")
-                    win.after(0, lambda e=error: lbl_estado.configure(text=f"🔴 {e}", bootstyle="danger"))
+                # (v4.18.90) Con ctx.app: si la ventana ya se cerró para seguir en la burbuja (otro archivo de la
+                # misma tanda terminó antes), win.after fallaría desde este hilo.
+                ctx.app.after(0, lambda r=resultado: _archivo_enviado(r))
             threading.Thread(target=_hilo, daemon=True, name="Chat-EnviarArchivo").start()
+
+    def _archivo_enviado(resultado):
+        abierta = win.winfo_exists()
+        if resultado.get("ok"):
+            # Si la ventana ya se cerró, el archivo llega a la burbuja por el eco del servidor
+            if abierta:
+                _pintar_mensaje(resultado["mensaje"], propio=True)
+                canal = (resultado.get("mensaje") or {}).get("canal_id")
+                _seguir_en_burbuja(canal_id=canal, borrador=entry_msg.get())   # (v4.18.90)
+            return
+        error = resultado.get("error", "No se pudo enviar el archivo")
+        if abierta:
+            lbl_estado.configure(text=f"🔴 {error}", bootstyle="danger")
+        else:
+            messagebox.showerror("Chat", error, parent=ctx.app)
+
+    def _seguir_en_burbuja(canal_id=None, enviado=None, borrador=""):
+        """(v4.18.90) Tras enviar un mensaje o un archivo, la ventana grande se cierra y la conversación sigue en
+        la burbuja, igual que en el equipo de quien lo recibe: la ventana grande queda para buscar contactos y
+        empezar conversaciones. Se desactiva con "chat_seguir_en_burbuja": false en config.json."""
+        if not ctx.config.get("chat_seguir_en_burbuja", True) or not win.winfo_exists():
+            return
+        cid = canal_id or canal_actual["id"]
+        if not cid and canal_actual["otro"] and cliente.username:
+            cid = chat_popup.canal_privado(cliente.username, canal_actual["otro"])   # conversación nueva
+        if not cid or es_canal_avisos(cid):
+            return
+        titulo = lbl_titulo_chat.cget("text") or "General"
+        if str(cid).startswith("grp:") and not titulo.endswith("  (grupo)"):
+            titulo += "  (grupo)"       # como las burbujas que abre un mensaje recibido
+        _on_cerrar()
+        chat_popup.mostrar_popup_chat(ctx, cid, titulo, borrador=borrador, enviado=enviado)
 
     def _destino_texto():
         return "el chat General" if canal_actual["id"] == "general" else f"«{canal_actual['otro'] or 'esta conversación'}»"

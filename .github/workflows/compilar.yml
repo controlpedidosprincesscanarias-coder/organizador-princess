@@ -128,6 +128,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           python test_chat_reconexion.py
           if ($LASTEXITCODE -ne 0) { exit 1 }
+          python test_chat_seguir_burbuja.py
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Compilar con PyInstaller
         shell: pwsh

@@ -51,6 +51,18 @@
 
 ---
 
+## 2026-12-16 20:40 — [Organizador] Después de escribir, la conversación sigue en la burbuja (v4.18.90)
+- **Qué cambia:**
+  - Al enviar un mensaje o un archivo desde la ventana grande del chat, la ventana se cierra y la conversación sigue en la burbuja, como en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar o retomar conversaciones.
+  - Vale para chats privados, grupos y el General, también en una conversación nueva.
+  - Con un archivo, la ventana se cierra cuando el servidor confirma el envío. Lo que se estuviera escribiendo pasa a la burbuja. Un error de envío con la ventana ya cerrada sale en un aviso.
+  - Si el mensaje no se puede enviar porque la otra persona está desactivada, el texto vuelve a la caja de la burbuja.
+  - Se desactiva para un equipo con `"chat_seguir_en_burbuja": false` en `config.json`.
+  - Error corregido: un mensaje que llegaba mientras la burbuja cargaba la conversación se pintaba por encima de los anteriores. Ahora sale debajo.
+  - Manual de usuario regenerado (texto de «La burbuja flotante»; las capturas no cambian).
+- **Probado en local:** prueba nueva `test_chat_seguir_burbuja.py`, con la ventana del chat y las burbujas reales en una pantalla virtual y el servidor del chat simulado: mensaje en un grupo (también con el eco del servidor), conversación nueva con una persona, mensaje a una persona desactivada, archivo con texto a medio escribir, error del archivo con la ventana cerrada, interruptor desactivado y mensaje recibido durante la carga. Resto de pruebas del Organizador, bien.
+- **No probado:** en Windows (arrastrar y soltar y pegar con Ctrl+V, que usan el mismo envío de archivos).
+
 ## 2026-12-16 20:10 — [Organizador] El chat vuelve a conectarse solo y recupera los mensajes del corte (v4.18.88)
 - **Origen:** algunos equipos dejaban de recibir los mensajes del chat y los avisos de Control Pedidos (conversación «Control Pedidos») hasta cerrar y abrir el Organizador. Probado con un servidor de chat local, el Organizador anterior no volvía a conectarse en estos casos:
   - Tras un corte con el día ya cambiado (PC suspendido por la noche): reintentaba siempre con la sesión del día anterior, que el chat rechaza (solo acepta sesiones del día).

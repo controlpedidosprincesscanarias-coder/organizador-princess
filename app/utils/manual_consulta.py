@@ -108,6 +108,9 @@ APARTADOS = [
     ("🫧", "La burbuja flotante", [
         "Cuando te escriben aparece una burbuja abajo a la derecha, con sonido, para leer y responder sin abrir el chat.",
         "🔔 cambia el sonido de esa conversación, ✕ la cierra y ⤢ abre la ventana completa.",
+        "Al enviar un mensaje o un archivo desde la ventana grande, la ventana se cierra y la conversación sigue en "
+        "la burbuja, como en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar "
+        "conversaciones.",
     ]),
     ("📢", "Avisos de Control Pedidos en el chat", [
         "En la conversación «Control Pedidos» llegan tus avisos internos. En ella no se puede escribir.",

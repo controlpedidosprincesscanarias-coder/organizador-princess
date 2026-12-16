@@ -1,3 +1,17 @@
+# ✨ Organizador Princess v4.18.90
+
+## 🫧 Después de escribir, la conversación sigue en la burbuja
+
+- Al **enviar un mensaje o un archivo** desde la ventana grande del chat, la ventana se cierra sola y la conversación sigue en la **burbuja**, igual que en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar o retomar conversaciones.
+- Vale para chats con una persona, grupos y el General, también al empezar una conversación nueva.
+- Con un archivo, la ventana se cierra cuando ya se ha enviado; si se estaba escribiendo algo, pasa a la caja de la burbuja.
+- Si el mensaje no llega a enviarse (la otra persona está desactivada), el texto vuelve a la caja de la burbuja y se avisa.
+- Además, un mensaje que llega mientras la burbuja está cargando la conversación ya sale debajo, en su sitio (antes podía quedar por encima de los anteriores).
+- Para un equipo concreto se puede desactivar en `config.json` con `"chat_seguir_en_burbuja": false`.
+- Manual de usuario al día.
+
+---
+
 # ✨ Organizador Princess v4.18.88
 
 ## 💬 El chat vuelve a conectarse solo

@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-18 08:47 — [DALI] «Actualizado» con fecha y hora (v1.22.15)
+La barra de datos del catálogo muestra la fecha y la hora de la última actualización («17/12/2026 14:35»), en hora de Canarias; antes solo salía la fecha. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#69.
+
 ## 2026-12-16 20:40 — [Organizador] Después de escribir, la conversación sigue en la burbuja (v4.18.90)
 - **Qué cambia:**
   - Al enviar un mensaje o un archivo desde la ventana grande del chat, la ventana se cierra y la conversación sigue en la burbuja, como en el equipo de quien lo recibe. La ventana grande queda para buscar contactos y empezar o retomar conversaciones.

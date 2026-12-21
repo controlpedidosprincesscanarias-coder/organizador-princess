@@ -51,6 +51,9 @@
 
 ---
 
+## 2026-12-21 12:01 — [Consola Registro Info] La ventana de equivalencias, siempre delante de la Consola (v10.4.82)
+Con una tarifa real, la ventana «Equivalencias DALI → SAP» se quedó detrás de la Consola maximizada. Como es modal, la Consola parecía colgada hasta cambiarla de tamaño. Ahora la ventana es hija de la Consola desde que sale y se pone delante al completarse. Mientras está abierta, vuelve delante al activar, restaurar o pulsar la Consola. Probado: 646 pruebas en Linux. No probado: en Windows con la Consola maximizada. PR: controlpedidosprincesscanarias-coder/consola-registro-info#107.
+
 ## 2026-12-18 08:47 — [DALI] «Actualizado» con fecha y hora (v1.22.15)
 La barra de datos del catálogo muestra la fecha y la hora de la última actualización («17/12/2026 14:35»), en hora de Canarias; antes solo salía la fecha. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#69.
 

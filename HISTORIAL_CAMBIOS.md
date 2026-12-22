@@ -48,6 +48,20 @@
 >    recuadro "✅ RESUELTO" añadido) sigue existiendo fuera de este repo.
 >    A partir de aquí, las entradas de norma 5 pueden limitarse a "no
 >    existe en este repo" sin repetir la explicación completa.
+> 6. Excepción: un cambio **solo de documentación** (sin código ni
+>    pantallas) no sube versión ni lleva `CHANGELOG.md`: basta con la
+>    entrada de este historial (componente «Infra»).
+
+---
+
+## 2026-12-22 20:15 — [Infra] Los siete `CLAUDE.md`, revisados: sin contradicciones ni datos obsoletos y un 20 % más cortos
+
+- **Sección común «Forma de trabajar con Víctor»**, igual en los siete (comprobado con `diff`): las mismas reglas sin fechas, citas ni repeticiones (7.118 → 6.465 bytes). Novedades: si cambia una pantalla de un manual, se **regenera** (cinco `CLAUDE.md` decían «avisar»); un cambio **solo de documentación** no sube versión ni lleva CHANGELOG, solo esta entrada; la petición va solo en el cuerpo de la PR, no en CHANGELOG ni historiales; lista completa de componentes de este historial; «fusionar una PR» entre lo que nunca se hace sin confirmación. El párrafo sobre cómo abrir las sesiones pasa al `README.md` de Control Pedidos. Con esa misma regla, se añade al principio de este historial la norma 6 (excepción de los cambios solo de documentación).
+- **Contradicciones corregidas:** Organizador, Consola y chat móvil decían «no se borran ni se renombran Releases» y la sección común «solo con confirmación»: ahora los tres dicen «sin que Víctor lo confirme».
+- **Datos obsoletos corregidos** (comprobados contra el código): Control Pedidos (`app.py` ~120 líneas, componentes del historial); Organizador (`APP_VERSION` sin número de línea); Consola (Asignar SAP es la Acción 5, no la 8; sin «abrir resultado», también en el comentario de `interfaz.py`; `tarifa_app.py` ~240 líneas; de `HISTORIAL_REORGANIZACION_RINFO.md`, de más de 200 KB, se leen solo dos secciones); Catálogo Asignaciones (sin `requiereAgenteToken`, que ya no existe; rutas `descarga` y `manuales`; pruebas del frontend; enlaces antiguos ya caducados); Activo Operacional (fecha de los enlaces antiguos ya pasada; ruta `docs/HISTORIAL.md` en el README); chat (regla de numeración que ya se seguía); chat móvil (todos los eventos del contrato y regla de `versionCode`). En Control Pedidos, el README ya no dice «no hay suite de tests».
+- **Detalle histórico fuera de `CLAUDE.md`, sin cambiar el texto:** a `docs/FUNCIONAMIENTO.md` (nuevo en Control Pedidos, Organizador, Catálogo Asignaciones y chat; ampliado en la Consola) y, en el Organizador, sus pendientes a `PENDIENTES.md` (nuevo). En `CLAUDE.md` quedan las reglas. Comprobado con un script que ninguna línea antigua se ha perdido (cada una está en el `CLAUDE.md` nuevo o en el documento de destino, salvo las corregidas a propósito, listadas en cada PR).
+- **Tamaño** (bytes, antes → después): Control Pedidos 40.150 → 31.221; Organizador 33.968 → 21.675; Consola 31.813 → 26.865; Catálogo Asignaciones 29.608 → 24.163; Activo Operacional 15.314 → 14.655; chat 14.584 → 11.965; chat móvil 10.064 → 9.574. Total 175.501 → 140.118 (−20 %).
+- Solo documentación (y un comentario de la Consola): no cambia ninguna aplicación ni su versión. **Probado:** el script de líneas, `diff` de la sección común y de este historial, y las pruebas que leen documentación o tocan lo cambiado (Organizador `test_estructura.py`, Consola `test_renumeracion_acciones`). **No probado:** nada que dependa de Windows ni de producción (no aplica). Norma 5: `GUIA_DESPLIEGUE.md`, `PENDIENTES.md` e `INSTRUCCIONES_RESTAURACION.md` de Control Pedidos revisados, no aplica.
 
 ---
 

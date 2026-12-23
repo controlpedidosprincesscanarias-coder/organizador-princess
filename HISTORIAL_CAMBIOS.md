@@ -54,6 +54,22 @@
 
 ---
 
+## 2026-12-23 22:45 — [Catálogo Asignaciones] «Pedidos con código SAP»: lista de unidades por revisar (v1.22.20)
+
+**Causa:** la pantalla decía cuántas unidades estaban por revisar, pero no en qué pedidos, ni se podían resolver. Si DALI escribe «GARRAF» y el artículo va por litros, el listado no dice cuánto lleva.
+
+**Cambios:**
+- Lista «Unidades por revisar»: el artículo SAP, la unidad y los pedidos en los que sale (hotel, número, fecha, proveedor y lo pedido).
+- Casilla para poner el contenido («1 GARRAFA = 5 litros»). Se recuerda para ese artículo y esa unidad, y la cantidad sale calculada también en Control Pedidos.
+- «Contenidos puestos a mano», al pie, para quitarlos.
+- En el Excel detallado quedan fijas las columnas Hotel y Nº pedido.
+
+**Migración:** `2026-12-23_pedidos_sap_contenidos.sql` en Catálogo Asignaciones (tabla nueva, no cambia datos); añadida a `verificar_migraciones.sql` de Activo Operacional.
+
+**Probado:** pruebas de backend y frontend, la pantalla en el navegador con datos inventados y cuatro listados reales leídos en local (8.443 líneas: «GARRAF» es la única unidad que no se entiende). **No probado:** en Render.
+
+---
+
 ## 2026-12-23 22:10 — [Control Pedidos] «Cargar listados DALI / SAP» explica por qué se ha parado una carga (v12.34.86)
 
 **Causa:** las cargas se hacen en la memoria del servidor. Si Render publica una versión nueva a mitad, el trabajo se pierde y salía «El job no existe o ha caducado».

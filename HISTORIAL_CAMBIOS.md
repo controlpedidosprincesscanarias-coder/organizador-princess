@@ -54,6 +54,24 @@
 
 ---
 
+## 2026-12-23 23:45 — [Catálogo Asignaciones] [Control Pedidos] Pedidos con código SAP: PDF, pedido estándar y solo pendientes de recibir (v1.22.19 y v12.34.84)
+
+**Cambio:** «Pedidos con código SAP» se descarga en PDF o en Excel, y como «Listado detallado» o como «Pedido estándar», con el diseño de la copia de Control Pedidos (una página por pedido en PDF, una hoja por pedido en Excel). «Solo pendientes de recibir» deja en pantalla y en la descarga los pedidos y artículos que faltan por recibir, con el importe de lo que falta; un exceso no cuenta. Control Pedidos manda, cuando se le pide, los datos de cada hotel y las observaciones para la cabecera. Topes: 500 pedidos en estándar y 15.000 líneas en PDF. Manual de administración regenerado.
+
+**Probado:** pruebas de las dos aplicaciones, las dos juntas en local y los documentos revisados con datos inventados. **No probado:** en Render ni con pedidos reales.
+
+---
+
+## 2026-12-23 23:00 — [Control Pedidos] [Catálogo Asignaciones] Los pedidos salen en SAP, con las cantidades bien calculadas en todas las pantallas (v12.34.82 y v1.22.18)
+
+**Causa:** la copia que genera Control Pedidos cuando un pedido no tiene el PDF oficial, la ficha, «Buscar artículo» y las entregas pendientes repetían el listado de DALI: su código, su descripción y los envases sin contar su contenido.
+
+**Cambio:** código, descripción, unidad y cantidades de SAP en la copia en PDF (con el código del proveedor en la segunda columna), la ficha, «Buscar artículo», «Pedidos con entregas pendientes» (con su impresión y su Excel) y los correos. Lo pedido, lo entregado y lo pendiente se calculan igual (contenido × cantidad × equivalencia); el importe no cambia. Sin código SAP o sin equivalencia, sale lo que se pidió, marcado. Los correos al proveedor de un pedido con PDF oficial siguen como ese PDF. En «Referencias de la entrada» se escribe la cantidad del albarán y debajo sale la de SAP. El factor lo da Catálogo Asignaciones por una llamada firmada; si no responde, la copia no se genera y las pantallas lo avisan. Las líneas guardadas y el cruce con los albaranes no cambian. Manuales de Hotel y Comprador regenerados.
+
+**Probado:** todas las baterías de Control Pedidos (42 comprobaciones nuevas), las de Catálogo (7 nuevas) y las dos aplicaciones juntas en local. **No probado:** en Render ni con pedidos reales.
+
+---
+
 ## 2026-12-23 21:30 — [Catálogo Asignaciones] Pedidos con código SAP: cantidades bien calculadas cuando se pide por cajas (v1.22.17)
 
 **Causa:** el listado pide a menudo por envase («CAJA 2400UD») y la equivalencia va por la unidad base del catálogo. Se multiplicaba la cantidad por la equivalencia sin contar el contenido del envase: 16 cajas de 2.400 contaban como 16 unidades.

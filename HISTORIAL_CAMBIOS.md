@@ -54,13 +54,13 @@
 
 ---
 
-## 2026-12-23 23:00 — [Control Pedidos] [Catálogo Asignaciones] La copia del pedido sale en SAP, con las cantidades bien calculadas (v12.34.82 y v1.22.18)
+## 2026-12-23 23:00 — [Control Pedidos] [Catálogo Asignaciones] Los pedidos salen en SAP, con las cantidades bien calculadas en todas las pantallas (v12.34.82 y v1.22.18)
 
-**Causa:** la copia que genera Control Pedidos cuando un pedido no tiene el PDF oficial repetía el listado de DALI: su código (o el del proveedor), su descripción y los envases sin contar su contenido.
+**Causa:** la copia que genera Control Pedidos cuando un pedido no tiene el PDF oficial, la ficha, «Buscar artículo» y las entregas pendientes repetían el listado de DALI: su código, su descripción y los envases sin contar su contenido.
 
-**Cambio:** en los pedidos sin PDF oficial, la copia en PDF, los correos al proveedor y las líneas de la ficha salen con código SAP, código del proveedor, descripción, unidad y cantidad SAP (contenido × cantidad × equivalencia); el importe no cambia. Sin código SAP o sin equivalencia, sale lo que se pidió, marcado. La conversión la hace Catálogo Asignaciones por una llamada firmada; si no responde, no sale ninguna copia con códigos de DALI. Las líneas guardadas y el cruce con los albaranes no cambian.
+**Cambio:** código, descripción, unidad y cantidades de SAP en la copia en PDF (con el código del proveedor en la segunda columna), la ficha, «Buscar artículo», «Pedidos con entregas pendientes» (con su impresión y su Excel) y los correos. Lo pedido, lo entregado y lo pendiente se calculan igual (contenido × cantidad × equivalencia); el importe no cambia. Sin código SAP o sin equivalencia, sale lo que se pidió, marcado. Los correos al proveedor de un pedido con PDF oficial siguen como ese PDF. En «Referencias de la entrada» se escribe la cantidad del albarán y debajo sale la de SAP. El factor lo da Catálogo Asignaciones por una llamada firmada; si no responde, la copia no se genera y las pantallas lo avisan. Las líneas guardadas y el cruce con los albaranes no cambian. Manuales de Hotel y Comprador regenerados.
 
-**Probado:** todas las baterías de Control Pedidos (26 comprobaciones nuevas), las de Catálogo (6 nuevas) y las dos aplicaciones juntas en local. **No probado:** en Render ni con pedidos reales.
+**Probado:** todas las baterías de Control Pedidos (42 comprobaciones nuevas), las de Catálogo (7 nuevas) y las dos aplicaciones juntas en local. **No probado:** en Render ni con pedidos reales.
 
 ---
 

@@ -54,6 +54,19 @@
 
 ---
 
+## 2026-12-23 23:13 — [Catálogo Asignaciones] «Pedidos con código SAP» comprueba los importes con el precio del catálogo (v1.22.22)
+
+**Cambios:**
+- En cada línea se comprueba que el total de DALI es la cantidad SAP por el precio del catálogo. El resumen dice cuántas coinciden, cuántas no y cuántas no se pueden comprobar.
+- Lista nueva «Importes que no coinciden», con hotel, número de pedido, los dos importes y qué revisar: equivalencia (y con qué valor cuadraría), precio o descuento.
+- Se admite el redondeo del precio a céntimos. Se usa el precio del proveedor del pedido, también el de su asignación local vigente.
+- Solo para administradores. El importe que se enseña y se descarga sigue siendo el de DALI.
+- Manual de administración regenerado.
+
+**Probado:** pruebas de backend y frontend, y la pantalla en el navegador con datos inventados. **No probado:** con los precios y equivalencias reales del catálogo. Sin migraciones.
+
+---
+
 ## 2026-12-23 22:46 — [Catálogo Asignaciones] «Pedidos con código SAP» en el menú lateral, también para hoteles autorizados (v1.22.21)
 
 **Cambios:**

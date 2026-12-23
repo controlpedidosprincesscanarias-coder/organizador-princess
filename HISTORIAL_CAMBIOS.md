@@ -54,6 +54,21 @@
 
 ---
 
+## 2026-12-23 22:46 — [Catálogo Asignaciones] «Pedidos con código SAP» en el menú lateral, también para hoteles autorizados (v1.22.21)
+
+**Cambios:**
+- «Pedidos con código SAP» sale en el menú lateral, encima de las categorías, a quien lo tenga autorizado. Sigue también en «⚙ Administración».
+- En «Usuarios», el administrador principal puede autorizar a una cuenta de hotel. Ve y descarga solo los pedidos de los hoteles de su ficha, con precios, y no corrige nada. Lo comprueba el servidor.
+- Manuales de hotel y de administración regenerados.
+
+**Errores corregidos:**
+- Un administrador que no es el principal no podía abrir «Importar asignación local» ni «Asignaciones locales» aunque tuviera el permiso.
+- Al editar un administrador sin ningún permiso, el formulario los enseñaba todos marcados y al guardar se los concedía.
+
+**Probado:** pruebas de backend y frontend, y las pantallas en el navegador con datos inventados. **No probado:** en Render ni con una cuenta de hotel real. Sin migraciones.
+
+---
+
 ## 2026-12-23 22:45 — [Catálogo Asignaciones] «Pedidos con código SAP»: lista de unidades por revisar (v1.22.20)
 
 **Causa:** la pantalla decía cuántas unidades estaban por revisar, pero no en qué pedidos, ni se podían resolver. Si DALI escribe «GARRAF» y el artículo va por litros, el listado no dice cuánto lleva.

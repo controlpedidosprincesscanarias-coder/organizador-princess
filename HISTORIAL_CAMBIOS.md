@@ -54,6 +54,16 @@
 
 ---
 
+## 2026-12-23 23:00 — [Control Pedidos] [Catálogo Asignaciones] La copia del pedido sale en SAP, con las cantidades bien calculadas (v12.34.82 y v1.22.18)
+
+**Causa:** la copia que genera Control Pedidos cuando un pedido no tiene el PDF oficial repetía el listado de DALI: su código (o el del proveedor), su descripción y los envases sin contar su contenido.
+
+**Cambio:** en los pedidos sin PDF oficial, la copia en PDF, los correos al proveedor y las líneas de la ficha salen con código SAP, código del proveedor, descripción, unidad y cantidad SAP (contenido × cantidad × equivalencia); el importe no cambia. Sin código SAP o sin equivalencia, sale lo que se pidió, marcado. La conversión la hace Catálogo Asignaciones por una llamada firmada; si no responde, no sale ninguna copia con códigos de DALI. Las líneas guardadas y el cruce con los albaranes no cambian.
+
+**Probado:** todas las baterías de Control Pedidos (26 comprobaciones nuevas), las de Catálogo (6 nuevas) y las dos aplicaciones juntas en local. **No probado:** en Render ni con pedidos reales.
+
+---
+
 ## 2026-12-23 21:30 — [Catálogo Asignaciones] Pedidos con código SAP: cantidades bien calculadas cuando se pide por cajas (v1.22.17)
 
 **Causa:** el listado pide a menudo por envase («CAJA 2400UD») y la equivalencia va por la unidad base del catálogo. Se multiplicaba la cantidad por la equivalencia sin contar el contenido del envase: 16 cajas de 2.400 contaban como 16 unidades.

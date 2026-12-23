@@ -54,6 +54,16 @@
 
 ---
 
+## 2026-12-23 21:30 — [Catálogo Asignaciones] Pedidos con código SAP: cantidades bien calculadas cuando se pide por cajas (v1.22.17)
+
+**Causa:** el listado pide a menudo por envase («CAJA 2400UD») y la equivalencia va por la unidad base del catálogo. Se multiplicaba la cantidad por la equivalencia sin contar el contenido del envase: 16 cajas de 2.400 contaban como 16 unidades.
+
+**Cambio:** cantidad SAP = contenido de la unidad × cantidad × equivalencia; con una medida estándar (unidad, kilogramo, litro, metro), solo cantidad × equivalencia. El precio se corrige igual y el importe no cambia. El redondeo de la equivalencia ya no deja decimales (16 cajas, no 16,0128). Aviso nuevo «REVISAR UNIDAD», sin cantidad, cuando la unidad no dice su contenido o no es la medida del catálogo.
+
+**Probado:** pruebas de backend (3 nuevas) y frontend; pantalla con datos inventados; manual de administración regenerado. **No probado:** con todas las unidades del listado real.
+
+---
+
 ## 2026-12-23 20:20 — [Catálogo Asignaciones] Pedidos con código SAP: buscar y descargar en Excel los pedidos de DALI con código, descripción y cantidades SAP (v1.22.16)
 
 **Cambio:** opción nueva «Pedidos con código SAP» en «⚙ Administración» → Catálogo. Los listados detallados se siguen cargando solo en Control Pedidos; Catálogo los consulta allí y los cruza con su catálogo en cada búsqueda.

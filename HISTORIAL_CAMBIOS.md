@@ -54,6 +54,16 @@
 
 ---
 
+## 2026-12-23 22:10 — [Control Pedidos] «Cargar listados DALI / SAP» explica por qué se ha parado una carga (v12.34.86)
+
+**Causa:** las cargas se hacen en la memoria del servidor. Si Render publica una versión nueva a mitad, el trabajo se pierde y salía «El job no existe o ha caducado».
+
+**Cambio:** el mensaje dice si el servidor se ha reiniciado o si el resultado ha caducado (30 minutos), y qué hay que repetir. Lo ya guardado se conserva. La carga no continúa sola: hay que repetirla.
+
+**Probado:** prueba nueva sin base de datos y la e2e del navegador, en local. **No probado:** un reinicio real en Render durante una carga.
+
+---
+
 ## 2026-12-23 23:45 — [Catálogo Asignaciones] [Control Pedidos] Pedidos con código SAP: PDF, pedido estándar y solo pendientes de recibir (v1.22.19 y v12.34.84)
 
 **Cambio:** «Pedidos con código SAP» se descarga en PDF o en Excel, y como «Listado detallado» o como «Pedido estándar», con el diseño de la copia de Control Pedidos (una página por pedido en PDF, una hoja por pedido en Excel). «Solo pendientes de recibir» deja en pantalla y en la descarga los pedidos y artículos que faltan por recibir, con el importe de lo que falta; un exceso no cuenta. Control Pedidos manda, cuando se le pide, los datos de cada hotel y las observaciones para la cabecera. Topes: 500 pedidos en estándar y 15.000 líneas en PDF. Manual de administración regenerado.

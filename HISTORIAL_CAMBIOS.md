@@ -54,6 +54,14 @@
 
 ---
 
+## 2026-12-23 23:45 — [Catálogo Asignaciones] [Control Pedidos] Pedidos con código SAP: PDF, pedido estándar y solo pendientes de recibir (v1.22.19 y v12.34.84)
+
+**Cambio:** «Pedidos con código SAP» se descarga en PDF o en Excel, y como «Listado detallado» o como «Pedido estándar», con el diseño de la copia de Control Pedidos (una página por pedido en PDF, una hoja por pedido en Excel). «Solo pendientes de recibir» deja en pantalla y en la descarga los pedidos y artículos que faltan por recibir, con el importe de lo que falta; un exceso no cuenta. Control Pedidos manda, cuando se le pide, los datos de cada hotel y las observaciones para la cabecera. Topes: 500 pedidos en estándar y 15.000 líneas en PDF. Manual de administración regenerado.
+
+**Probado:** pruebas de las dos aplicaciones, las dos juntas en local y los documentos revisados con datos inventados. **No probado:** en Render ni con pedidos reales.
+
+---
+
 ## 2026-12-23 23:00 — [Control Pedidos] [Catálogo Asignaciones] Los pedidos salen en SAP, con las cantidades bien calculadas en todas las pantallas (v12.34.82 y v1.22.18)
 
 **Causa:** la copia que genera Control Pedidos cuando un pedido no tiene el PDF oficial, la ficha, «Buscar artículo» y las entregas pendientes repetían el listado de DALI: su código, su descripción y los envases sin contar su contenido.

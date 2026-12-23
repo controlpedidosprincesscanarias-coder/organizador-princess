@@ -54,6 +54,29 @@
 
 ---
 
+## 2026-12-23 20:20 — [Catálogo Asignaciones] Pedidos con código SAP: buscar y descargar en Excel los pedidos de DALI con código, descripción y cantidades SAP (v1.22.16)
+
+**Cambio:** opción nueva «Pedidos con código SAP» en «⚙ Administración» → Catálogo. Los listados detallados se siguen cargando solo en Control Pedidos; Catálogo los consulta allí y los cruza con su catálogo en cada búsqueda.
+- **Filtros:** fechas, hotel, número de pedido (uno o varios), proveedor, departamento y artículo SAP. Se descargan todos los pedidos encontrados o solo los marcados.
+- **Cruce:** por código DALI y, si no casa, por el código de ese proveedor; siempre comprobando la descripción. Si solo casa la descripción, vale si es exacta y de un único artículo. Lo dudoso va a «Por revisar»: se elige el artículo una vez y se recuerda.
+- **Cantidades:** cantidad SAP = cantidad DALI × equivalencia; el precio por unidad se divide por ella y el importe no cambia.
+- **Avisos en la línea:** «SIN CÓDIGO SAP», «NO ACTIVO», «SIN EQUIVALENCIA» (sin cantidad) y «CANTIDAD NO LEGIBLE». El Excel no lleva ningún dato DALI.
+- **Permiso nuevo** «Pedidos con código SAP»: al principio solo lo tiene el administrador principal.
+
+**Base de datos:** migración `2026-12-23_pedidos_sap_equivalencias.sql` (tabla nueva, no cambia datos), a mano. Añadida a `verificar_migraciones.sql` de Activo Operacional.
+
+**Probado:** pruebas de backend (15 nuevas) y frontend (3 nuevas); migración dos veces en PostgreSQL local; las dos aplicaciones juntas en local con 39.000 líneas inventadas; pantalla en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con listados y catálogo reales, ni en Render.
+
+---
+
+## 2026-12-23 20:15 — [Control Pedidos] Catálogo Asignaciones puede consultar los pedidos del listado detallado (v12.34.80)
+
+**Cambio:** ruta nueva del puente firmado, `POST /api/externo/dali-sap/listado-pedidos`, que devuelve las líneas del Listado de Pedidos detallado ya cargado, con filtros por hotel, pedidos, proveedor y fechas. Solo lectura; el hotel de pruebas no sale nunca. No cambia ninguna pantalla ni la carga de los listados.
+
+**Probado:** prueba nueva `tests/test_listado_pedidos_externo.py` (20 comprobaciones), huella de base de datos idéntica y consulta desde Catálogo en local. **No probado:** en Render ni con listados reales.
+
+---
+
 ## 2026-12-22 20:15 — [Infra] Los siete `CLAUDE.md`, revisados: sin contradicciones ni datos obsoletos y un 20 % más cortos
 
 - **Sección común «Forma de trabajar con Víctor»**, igual en los siete (comprobado con `diff`): las mismas reglas sin fechas, citas ni repeticiones (7.118 → 6.465 bytes). Novedades: si cambia una pantalla de un manual, se **regenera** (cinco `CLAUDE.md` decían «avisar»); un cambio **solo de documentación** no sube versión ni lleva CHANGELOG, solo esta entrada; la petición va solo en el cuerpo de la PR, no en CHANGELOG ni historiales; lista completa de componentes de este historial; «fusionar una PR» entre lo que nunca se hace sin confirmación. El párrafo sobre cómo abrir las sesiones pasa al `README.md` de Control Pedidos. Con esa misma regla, se añade al principio de este historial la norma 6 (excepción de los cambios solo de documentación).

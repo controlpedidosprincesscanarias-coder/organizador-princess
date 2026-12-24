@@ -54,7 +54,7 @@
 
 ---
 
-## 2026-12-24 13:05 — [Catálogo Asignaciones] Descuentos de proveedor al comprobar los importes (v1.22.24)
+## 2026-12-24 12:42 — [Catálogo Asignaciones] Descuentos de proveedor al comprobar los importes (v1.22.24)
 
 **Causa:** el catálogo guarda el precio con el descuento ya aplicado, y el listado de pedidos de DALI trae el importe sin él (el descuento solo se ve al abrir el pedido). Esos artículos salían en «Importes que no coinciden» sin estar mal.
 

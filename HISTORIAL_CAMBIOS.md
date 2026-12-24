@@ -54,6 +54,38 @@
 
 ---
 
+## 2026-12-24 13:04 — [Consola Registro Info] Precios con fechas de validez (v10.4.84)
+
+**Causa:** el precio de una tarifa pasaba al catálogo en cuanto se completaba, aunque empezara más adelante. Las fechas del Registro Info no se guardaban y las ofertas puntuales no llegaban a la web.
+
+**Qué cambia:** cada precio va a Catálogo Asignaciones con sus fechas. Al catálogo de Excel solo pasa el que vale hoy.
+
+- Acción 3: las fechas del periodo de la tarifa. Al guardar el Registro Info: las confirmadas en su ventana, para todos los precios de la tarifa.
+- RINFO exprés: la oferta puntual sale en la web solo durante sus fechas (no, si es de solo algunos hoteles). «Sustituir materiales» cambia los precios el día del cambio.
+- Si el periodo no se entiende, el precio pasa al momento, como antes.
+- Necesita Catálogo Asignaciones v1.22.26 y su migración. Hasta entonces, los precios con fechas quedan pendientes en RECURSOS y salen en el siguiente envío.
+
+**Probado:** 658 pruebas en Linux. Manual regenerado. **No probado:** en Windows, con tarifas reales y contra la web real.
+
+---
+
+## 2026-12-24 13:03 — [Catálogo Asignaciones] Precios con fechas de validez y ofertas puntuales (v1.22.26)
+
+**Causa:** el catálogo guardaba un solo precio por artículo, sin fechas. El precio de una tarifa de enero cargada en diciembre salía ya en diciembre.
+
+**Qué cambia:** el catálogo enseña solo el precio del periodo actual y lo cambia el día que empieza el siguiente.
+
+- Una oferta puntual sale durante sus fechas con «OFERTA» y después vuelve el precio anterior.
+- Si una tarifa acaba y no hay otra, sigue el último precio con «CADUCADO».
+- La ficha enseña las fechas y, a los administradores, el próximo precio.
+- Un precio cambiado después por otra vía (un presupuesto de Activo Operacional, «Importar Excel») se respeta.
+- Migración a mano: `2026-12-24_precios_por_periodo.sql`. No cambia datos. Añadida a la consulta de comprobación de Activo Operacional.
+- Los precios de hoy siguen igual, sin fechas, hasta que la Consola v10.4.84 las mande.
+
+**Probado:** pruebas de backend (218) y frontend (65), la migración y su función en PostgreSQL local y las pantallas con datos inventados. Manuales de hotel y de administración regenerados. **No probado:** en la base real, ni un cambio de día en Render.
+
+---
+
 ## 2026-12-24 12:50 — [Catálogo Asignaciones] Pedidos SAP: PDF y Excel con el descuento del proveedor (v1.22.25)
 
 **Causa:** el descuento anotado de un proveedor solo servía para comprobar importes. Las descargas seguían con el importe del listado, más alto que el del pedido de DALI.

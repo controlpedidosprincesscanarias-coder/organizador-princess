@@ -54,6 +54,35 @@
 
 ---
 
+## 2026-12-24 12:42 — [Catálogo Asignaciones] Descuentos de proveedor al comprobar los importes (v1.22.24)
+
+**Causa:** el catálogo guarda el precio con el descuento ya aplicado, y el listado de pedidos de DALI trae el importe sin él (el descuento solo se ve al abrir el pedido). Esos artículos salían en «Importes que no coinciden» sin estar mal.
+
+**Qué cambia:** en «Pedidos con código SAP» se anota el descuento de cada proveedor una sola vez y la comprobación lo tiene en cuenta en todos sus pedidos.
+
+- La aplicación propone el porcentaje cuando explica al menos dos artículos y la mitad de los que no cuadran de ese proveedor. Se puede escribir otro, y un proveedor puede tener varios.
+- El detalle del pedido dice «CON 2 % DTO.» con el importe neto. El importe del pedido, las descargas y Control Pedidos no cambian.
+- La equivalencia propuesta tiene en cuenta el descuento anotado.
+- **Migración a mano:** `2026-12-24_pedidos_sap_descuentos.sql` en Supabase (tabla nueva, no cambia datos). Sin ella la pantalla funciona, con un aviso. Añadida a `verificar_migraciones.sql` de Activo Operacional, que no cambia de versión.
+
+**Probado:** pruebas de backend (210) y frontend (63), la pantalla en Chromium con datos inventados y la migración dos veces en PostgreSQL local. Manual de administración regenerado. **No probado:** contra la base real ni en Render.
+
+---
+
+## 2026-12-24 12:35 — [Catálogo Asignaciones] Cambiar la equivalencia desde «Importes que no coinciden» (v1.22.23)
+
+**Qué cambia:** en «Pedidos con código SAP», cada artículo cuya diferencia apunta a la equivalencia lleva el botón «Cambiar la equivalencia a…», que la guarda en el catálogo. Pide confirmación, enseña cómo quedaría la cantidad de un pedido y después se puede deshacer.
+
+- La fila enseña las dos explicaciones posibles, la equivalencia o el precio del catálogo guardado por otra unidad, porque el importe solo no las distingue. Por eso va de una en una, sin «aceptar todas».
+- La equivalencia propuesta es la exacta cuando el redondeo del precio lo permite: 0,041667 (1/24) en lugar de 0,041656.
+- Pide dos permisos: el de la pantalla y «Escribir desde la Consola Registro Info». Si la equivalencia ha cambiado mientras tanto, no se pisa.
+- Control Pedidos usa la nueva en la siguiente consulta y la Consola la baja a su Excel en el siguiente envío. Ninguna de las dos cambia de versión.
+- ⚠️ Cada aceptación modifica la equivalencia del artículo en producción, siempre por una acción de quien pulsa el botón. Sin migraciones.
+
+**Probado:** pruebas de backend (208) y frontend (62), y el botón, la confirmación, «Deshacer», sin permiso y con error en Chromium con datos inventados. Manual de administración regenerado. **No probado:** contra la base real ni en Render.
+
+---
+
 ## 2026-12-23 23:13 — [Catálogo Asignaciones] «Pedidos con código SAP» comprueba los importes con el precio del catálogo (v1.22.22)
 
 **Cambios:**

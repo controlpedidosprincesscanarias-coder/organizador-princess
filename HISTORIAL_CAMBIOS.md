@@ -54,6 +54,20 @@
 
 ---
 
+## 2026-12-24 12:50 — [Catálogo Asignaciones] Pedidos SAP: PDF y Excel con el descuento del proveedor (v1.22.25)
+
+**Causa:** el descuento anotado de un proveedor solo servía para comprobar importes. Las descargas seguían con el importe del listado, más alto que el del pedido de DALI.
+
+**Qué cambia:** en «Pedidos con código SAP», las líneas que cuadran con un descuento anotado salen ya descontadas en la pantalla, el PDF y el Excel (detallado, pedido estándar y solo pendientes), también para los hoteles autorizados.
+
+- El pedido estándar añade la columna «Dto. %» solo en los pedidos que tienen algún descuento.
+- Las líneas que no cuadran con el catálogo siguen con el importe de DALI.
+- Control Pedidos no cambia. Sin migraciones.
+
+**Probado:** pruebas de backend (210) y frontend (63) y los documentos con datos inventados. Manual de administración regenerado. **No probado:** con pedidos reales.
+
+---
+
 ## 2026-12-24 12:42 — [Catálogo Asignaciones] Descuentos de proveedor al comprobar los importes (v1.22.24)
 
 **Causa:** el catálogo guarda el precio con el descuento ya aplicado, y el listado de pedidos de DALI trae el importe sin él (el descuento solo se ve al abrir el pedido). Esos artículos salían en «Importes que no coinciden» sin estar mal.

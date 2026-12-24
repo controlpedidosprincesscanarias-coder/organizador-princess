@@ -54,6 +54,20 @@
 
 ---
 
+## 2026-12-24 12:35 — [Catálogo Asignaciones] Cambiar la equivalencia desde «Importes que no coinciden» (v1.22.23)
+
+**Qué cambia:** en «Pedidos con código SAP», cada artículo cuya diferencia apunta a la equivalencia lleva el botón «Cambiar la equivalencia a…», que la guarda en el catálogo. Pide confirmación, enseña cómo quedaría la cantidad de un pedido y después se puede deshacer.
+
+- La fila enseña las dos explicaciones posibles, la equivalencia o el precio del catálogo guardado por otra unidad, porque el importe solo no las distingue. Por eso va de una en una, sin «aceptar todas».
+- La equivalencia propuesta es la exacta cuando el redondeo del precio lo permite: 0,041667 (1/24) en lugar de 0,041656.
+- Pide dos permisos: el de la pantalla y «Escribir desde la Consola Registro Info». Si la equivalencia ha cambiado mientras tanto, no se pisa.
+- Control Pedidos usa la nueva en la siguiente consulta y la Consola la baja a su Excel en el siguiente envío. Ninguna de las dos cambia de versión.
+- ⚠️ Cada aceptación modifica la equivalencia del artículo en producción, siempre por una acción de quien pulsa el botón. Sin migraciones.
+
+**Probado:** pruebas de backend (208) y frontend (62), y el botón, la confirmación, «Deshacer», sin permiso y con error en Chromium con datos inventados. Manual de administración regenerado. **No probado:** contra la base real ni en Render.
+
+---
+
 ## 2026-12-23 23:13 — [Catálogo Asignaciones] «Pedidos con código SAP» comprueba los importes con el precio del catálogo (v1.22.22)
 
 **Cambios:**

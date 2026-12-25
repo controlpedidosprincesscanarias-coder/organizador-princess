@@ -54,6 +54,21 @@
 
 ---
 
+## 2026-12-25 13:27 — [Catálogo Asignaciones] Pedidos SAP: guardar las correcciones de una vez (v1.22.27)
+
+**Causa:** en «Pedidos con código SAP», cada corrección tenía su botón y cada una repetía la búsqueda entera.
+
+**Qué cambia:** casillas y un solo botón por lista: artículos sin código SAP, unidades por revisar, equivalencias y descuentos de proveedor. La búsqueda se repite una sola vez.
+
+- Ninguna casilla viene marcada. Al elegir un artículo o escribir un valor, su fila se marca sola.
+- Las equivalencias enseñan un repaso antes de cambiarse, y «Deshacer» devuelve toda la tanda.
+- Si una fila no se puede guardar, las demás sí, y se dice cuál y por qué.
+- Las equivalencias bajan al Excel con el siguiente envío de la Consola, como hasta ahora. Sin migraciones; la Consola y Control Pedidos no cambian.
+
+**Probado:** pruebas de backend (219) y frontend (66), y las cuatro listas en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con pedidos reales.
+
+---
+
 ## 2026-12-24 13:04 — [Consola Registro Info] Precios con fechas de validez (v10.4.84)
 
 **Causa:** el precio de una tarifa pasaba al catálogo en cuanto se completaba, aunque empezara más adelante. Las fechas del Registro Info no se guardaban y las ofertas puntuales no llegaban a la web.

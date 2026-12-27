@@ -54,6 +54,22 @@
 
 ---
 
+## 2026-12-27 08:25 — [Catálogo Asignaciones] Pedidos SAP: guardar el precio del pedido con sus fechas (v1.22.28)
+
+**Causa:** muchos importes no coinciden porque la tarifa ha cambiado y el catálogo aún tiene el precio anterior, o porque el pedido es de antes del cambio. Solo se arreglaba cargando la tarifa desde la Consola.
+
+**Qué cambia:** en «Importes que no coinciden» se puede marcar que el precio bueno es el del pedido, con «Desde» y «Hasta». Se guarda en el catálogo como los precios con fechas de la Consola, varios a la vez y con «Deshacer».
+
+- Antes de guardar, un repaso dice si pasa a ser el precio de hoy o si solo vale para los pedidos de esos días. Un periodo ya terminado no toca el precio de hoy.
+- No sustituye a una tarifa que empiece el mismo día ni quita las futuras de la Consola.
+- El importe se compara con el precio de hoy y con el que valía el día del pedido.
+- Corregido: una tarifa ya terminada impedía que se aplicara otra que empezó antes y sigue en vigor.
+- Sin migraciones. La Consola y Control Pedidos no cambian; el precio nuevo baja al Excel como cualquier precio cambiado en la web. El Registro Info de SAP no se toca.
+
+**Probado:** pruebas de backend (223) y frontend (67), y la pantalla en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con pedidos reales ni la bajada del precio al Excel en Windows.
+
+---
+
 ## 2026-12-25 13:27 — [Catálogo Asignaciones] Pedidos SAP: guardar las correcciones de una vez (v1.22.27)
 
 **Causa:** en «Pedidos con código SAP», cada corrección tenía su botón y cada una repetía la búsqueda entera.

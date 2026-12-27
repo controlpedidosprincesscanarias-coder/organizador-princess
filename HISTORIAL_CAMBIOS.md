@@ -54,6 +54,18 @@
 
 ---
 
+## 2026-12-27 10:50 — [Control Pedidos] El administrador puede dar un pedido por entregado sin más datos y sin avisos (v12.34.88)
+
+- Botón «✅ Entregado» en cada fila de Alertas y «✅ Dar por entregado» en la ficha del pedido. Solo lo ve el administrador, solo en pedidos ENVIADO AL PROVEEDOR o en ENTREGA PARCIAL, y pide confirmación.
+- El pedido pasa a ENTREGADO en su totalidad sin pedir fecha de tramitación, albarán ni base imponible, y sin avisar a nadie: ni correo interno, ni al proveedor, ni chat, ni ventanas emergentes. Las reclamaciones de ese pedido que seguían en cola sin enviar se descartan.
+- Queda en el historial de estados con su nota y el nombre de quien lo hizo, y sale de Alertas, de las entregas pendientes y de las reclamaciones. No se tocan líneas, entradas ni techo de gastos.
+- El servidor comprueba que es administrador; desde otro estado no hace nada.
+- Manual de Administrador con la tarea nueva; los tres manuales regenerados con datos inventados.
+- Pruebas en local: prueba nueva por la API (20 comprobaciones: permisos, estados, historial, sin avisos, descarte de la cola y que sale de alertas y entregas pendientes), un paso nuevo en la e2e para los tres roles, y las pruebas de permisos, flujo, migraciones y las huellas. Queda por comprobar en Render.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/235 (historial en https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/227)
+
+---
+
 ## 2026-12-27 09:00 — [Catálogo Asignaciones] Pedidos SAP: marcar que el precio del pedido está mal (v1.22.29)
 
 **Causa:** en «Importes que no coinciden» solo se podía dar por bueno el precio del pedido; si el equivocado era el pedido, la fila seguía saliendo. Además, al cambiar una tarifa, los pedidos de antes salían como diferencia porque el precio anterior no quedaba guardado.

@@ -62,6 +62,7 @@
 - El servidor comprueba que es administrador; desde otro estado no hace nada.
 - Manual de Administrador con la tarea nueva; los tres manuales regenerados con datos inventados.
 - Pruebas en local: prueba nueva por la API (20 comprobaciones: permisos, estados, historial, sin avisos, descarte de la cola y que sale de alertas y entregas pendientes), un paso nuevo en la e2e para los tres roles, y las pruebas de permisos, flujo, migraciones y las huellas. Queda por comprobar en Render.
+- PR: https://github.com/controlpedidosprincesscanarias-coder/control-pedidos-princess/pull/235 (historial en https://github.com/controlpedidosprincesscanarias-coder/organizador-princess/pull/227)
 
 ---
 

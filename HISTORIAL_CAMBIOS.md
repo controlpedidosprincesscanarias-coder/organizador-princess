@@ -54,6 +54,22 @@
 
 ---
 
+## 2026-12-27 09:00 — [Catálogo Asignaciones] Pedidos SAP: marcar que el precio del pedido está mal (v1.22.29)
+
+**Causa:** en «Importes que no coinciden» solo se podía dar por bueno el precio del pedido; si el equivocado era el pedido, la fila seguía saliendo. Además, al cambiar una tarifa, los pedidos de antes salían como diferencia porque el precio anterior no quedaba guardado.
+
+**Qué cambia:**
+
+- Casilla «El precio del pedido está mal: vale el del catálogo». Esos pedidos salen con el precio y el importe del catálogo en la pantalla, el PDF y el Excel, aunque después cambie la tarifa. El catálogo y DALI no cambian. Con repaso, «Deshacer» y una lista al pie para quitarlo.
+- Al cambiar una tarifa, desde la Consola o desde esta pantalla, el precio anterior queda guardado para los pedidos de antes.
+- En los cambios de tarifa anteriores a esta versión, la fila lo avisa y propone «Hasta» el día anterior a la tarifa de hoy.
+
+**Migración a mano:** `database/migraciones/2026-12-27_pedidos_sap_precios_mal.sql` (tabla nueva; no cambia datos). Sin ella solo falta esa casilla. La consulta `verificar_migraciones.sql` de Activo Operacional ya la incluye.
+
+**Probado:** pruebas de backend (226) y frontend (68), la migración en un PostgreSQL local y la pantalla en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con pedidos reales.
+
+---
+
 ## 2026-12-27 08:25 — [Catálogo Asignaciones] Pedidos SAP: guardar el precio del pedido con sus fechas (v1.22.28)
 
 **Causa:** muchos importes no coinciden porque la tarifa ha cambiado y el catálogo aún tiene el precio anterior, o porque el pedido es de antes del cambio. Solo se arreglaba cargando la tarifa desde la Consola.

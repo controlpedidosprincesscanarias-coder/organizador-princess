@@ -54,6 +54,23 @@
 
 ---
 
+## 2026-12-28 09:06 — [Catálogo Asignaciones] Pedidos SAP: equivalencia propia de una línea elegida a mano (v1.22.31)
+
+**Causa:** un código SAP solo puede estar en un artículo del catálogo. Otro código DALI del mismo producto se enlaza en «Por revisar», pero usaba siempre la equivalencia del artículo elegido: una bolsa de 1 kilo salía como un saco de 5.
+
+**Qué cambia:**
+
+- Al elegir el artículo se puede poner cuántas unidades SAP es una unidad del código DALI de la línea. Vacía, se usa la del artículo elegido, como hasta ahora.
+- Se recuerda en todos los pedidos, también en las cantidades de Control Pedidos, y no cambia el catálogo.
+- Si el artículo de la línea cambia de unidad, deja de valer y la línea vuelve a «Por revisar».
+- Corregido: el código DALI de una línea elegida a mano salía como código del proveedor en el pedido estándar y en Control Pedidos.
+
+**⚠️ Migración:** `database/migraciones/2026-12-28_pedidos_sap_equivalencia_propia.sql` (tres columnas vacías; no cambia ningún dato). Sin ella todo sigue igual, pero no se puede guardar una equivalencia propia. Activo Operacional la comprueba en `verificar_migraciones.sql`.
+
+**Probado:** pruebas de backend (230) y frontend (70), la migración en PostgreSQL local y la pantalla en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con pedidos reales ni en el Supabase de producción.
+
+---
+
 ## 2026-12-28 07:50 — [Catálogo Asignaciones] Pedidos SAP: asignar el código SAP desde «Por revisar» (v1.22.30)
 
 **Causa:** a un artículo reconocido pero sin código SAP no se le podía poner desde esa lista, y el buscador solo respondía a Intro, sin ningún botón que lo indicara.

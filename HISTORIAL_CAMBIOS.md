@@ -54,6 +54,21 @@
 
 ---
 
+## 2026-12-28 07:50 — [Catálogo Asignaciones] Pedidos SAP: asignar el código SAP desde «Por revisar» (v1.22.30)
+
+**Causa:** a un artículo reconocido pero sin código SAP no se le podía poner desde esa lista, y el buscador solo respondía a Intro, sin ningún botón que lo indicara.
+
+**Qué cambia:**
+
+- «Asignar código SAP»: se escribe el código y su descripción de SAP, se marcan varios y se guardan de una vez, con «Deshacer». Es el mismo dato y el mismo permiso que en la ficha del artículo.
+- Si el código ya es de otro artículo, lo enseña para elegirlo: un código no puede estar en dos.
+- El buscador busca mientras se escribe, y un código recién puesto se ve en la siguiente búsqueda.
+- Sin migraciones. La Consola lo recibe como cualquier código SAP cambiado en la web.
+
+**Probado:** pruebas de backend (227) y frontend (69), y la pantalla en Chromium con datos inventados. Manual de administración regenerado. **No probado:** con artículos reales ni la bajada del código al Excel en Windows.
+
+---
+
 ## 2026-12-27 10:50 — [Control Pedidos] El administrador puede dar un pedido por entregado sin más datos y sin avisos (v12.34.88)
 
 - Botón «✅ Entregado» en cada fila de Alertas y «✅ Dar por entregado» en la ficha del pedido. Solo lo ve el administrador, solo en pedidos ENVIADO AL PROVEEDOR o en ENTREGA PARCIAL, y pide confirmación.

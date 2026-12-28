@@ -54,6 +54,21 @@
 
 ---
 
+## 2026-12-28 09:53 — [Catálogo Asignaciones] Pedidos SAP: Excel con todo lo pendiente de entrega (v1.22.32)
+
+**Causa:** para sacar lo pendiente había que buscar por fechas, y las líneas sin código SAP salían sin artículo ni cantidad.
+
+**Qué cambia:**
+
+- Botón «Excel: todo lo pendiente de entrega», junto a «Buscar»: todo lo que falta por recibir, de cualquier fecha, sin buscar antes. Los demás filtros (hotel, proveedor…) sí cuentan.
+- En el Excel detallado de pendientes, un artículo sin código SAP sale con el código, la descripción, la unidad, las cantidades y el precio de DALI, y con «SIN CÓDIGO SAP» en la última columna, «Observaciones».
+- A los usuarios de hotel y en las demás descargas siguen sin salir datos de DALI.
+- Lo pendiente es lo que dice el último listado detallado cargado en Control Pedidos. Sin migraciones.
+
+**Probado:** pruebas de backend (231) y frontend (70), y la pantalla en Chromium con datos inventados. Manuales de administración y de hotel regenerados. **No probado:** con todos los pedidos reales (cuánto tarda).
+
+---
+
 ## 2026-12-28 09:06 — [Catálogo Asignaciones] Pedidos SAP: equivalencia propia de una línea elegida a mano (v1.22.31)
 
 **Causa:** un código SAP solo puede estar en un artículo del catálogo. Otro código DALI del mismo producto se enlaza en «Por revisar», pero usaba siempre la equivalencia del artículo elegido: una bolsa de 1 kilo salía como un saco de 5.

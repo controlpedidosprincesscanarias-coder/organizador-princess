@@ -54,6 +54,16 @@
 
 ---
 
+## 2026-12-29 15:00 — [Catálogo Asignaciones] El código SAP de un artículo tiene que ser un número (v1.22.33)
+La ficha del artículo y las rutas que cambian el código SAP ya no aceptan un código con letras; si la descripción es un número, el aviso dice que parecen cambiados de sitio. Causa: un artículo quedó con la descripción en el código SAP y el código en la descripción, y la Consola lo bajó así a su catálogo. Los que ya estén así se corrigen en su ficha. Probado: pruebas del backend y del frontend y `vite build`. Sin probar: en la web desplegada. PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/85
+
+---
+
+## 2026-12-29 15:00 — [Consola Registro Info] Aviso de un código SAP que no es un número al traerlo de la web (v10.4.86)
+Al traer los cambios de Catálogo Asignaciones, la consola avisa de cada código SAP que no es un número, y si la descripción sí lo es, dice que parecen cambiados de sitio y que se corrija en la ficha de la web. No bloquea nada. Probado: prueba nueva y las 660 de la Consola. Sin probar: en Windows. PR: https://github.com/controlpedidosprincesscanarias-coder/consola-registro-info/pull/110
+
+---
+
 ## 2026-12-28 09:53 — [Catálogo Asignaciones] Pedidos SAP: Excel con todo lo pendiente de entrega (v1.22.32)
 
 **Causa:** para sacar lo pendiente había que buscar por fechas, y las líneas sin código SAP salían sin artículo ni cantidad.

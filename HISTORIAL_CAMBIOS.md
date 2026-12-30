@@ -54,6 +54,12 @@
 
 ---
 
+## 2026-12-30 11:15 — [Consola Registro Info] Asignaciones locales desde el RINFO de una tarifa con algunos hoteles (v10.4.88)
+Al guardar el RINFO de una tarifa que marca solo algunos hoteles (no los 10), los artículos cuyo proveedor asignado no es el de la tarifa pasan a Catálogo Asignaciones como asignación local de esos hoteles, con las fechas del RINFO. Ya no hace falta cargarla en «Importar asignación local», y no van al catálogo general: el resto de hoteles no ve ese proveedor ni ese precio. Los artículos que ya tienen ese proveedor siguen al precio general como siempre. Necesita Catálogo Asignaciones v1.22.37. PR: controlpedidosprincesscanarias-coder/consola-registro-info#111.
+
+## 2026-12-30 11:15 — [Catálogo Asignaciones] Asignaciones locales enviadas por la Consola (v1.22.37)
+Nueva entrada para que la Consola cree las asignaciones locales de una tarifa con algunos hoteles marcados, con las mismas reglas que «Importar asignación local». Si el periodo empieza más adelante, se guardan aparte y se aplican ese día; hasta entonces, los hoteles de la tarifa ven su precio en gris con «desde …» en los artículos que hoy no tienen precio. ⚠️ Migración a mano: `2026-12-30_asignaciones_locales_pendientes.sql` (tabla nueva, no cambia datos). PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#89 (y controlpedidosprincesscanarias-coder/activo-operacional-princess#23, la comprobación de migraciones).
+
 ## 2026-12-30 10:18 — [Catálogo Asignaciones] Sin precio hoy, se enseña el próximo o el anterior con su fecha (v1.22.36)
 Si un artículo no tiene precio hoy pero su proveedor tiene guardada una tarifa u oferta de otras fechas, el catálogo enseña ese precio en gris, con «desde» y la fecha en que empieza (el próximo) o, si no hay próximo, con «hasta» y la fecha en que terminó (el anterior). Lo ven todos los usuarios y sale igual en Exportar Excel, Exportar PDF e Imprimir. Solo se enseña: el precio del catálogo no cambia hasta su fecha. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#88.
 

@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 19:32 — [Catálogo Asignaciones] Motivos de fiesta en la pantalla principal (v1.22.38)
+Franja arriba de la pantalla principal del catálogo, para todos, según el día: fin de año hasta el 31/12/2026, Año Nuevo 2027 del 1 al 4 de enero, Reyes Magos el 5 y el 6, y bienvenida a SAP, el nuevo sistema de almacén, del 7 al 16 de enero. Se puede ocultar hasta el día siguiente, no sale al imprimir ni en las capturas de los manuales, y solo usa CSS y SVG. Probado: pruebas del frontend y del backend, compilación y vista en el navegador con cada fecha. No probado: en producción ni en el móvil. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#90.
+
 ## 2026-12-30 18:26 — [Consola Registro Info] La plantilla de la Acción 6 solo con datos de SAP (v10.4.94)
 La plantilla que se envía al proveedor («Generar plantilla Tarifa desde RINFO») ya no lleva el código DALI ni la descripción o el formato de DALI. Lleva código SAP, código del proveedor, descripción y unidad de SAP, precio, Registro Info y, en amarillo, PRECIO NUEVO y FECHA INICIO, con una fila por material; en «Código:» va el código SAP del proveedor. Al crear el RINFO, la Consola lee la tarifa por los títulos de sus columnas, y la TARIFA de la Acción 3 se sigue leyendo igual. Sin código DALI, el precio al catálogo y las asignaciones locales buscan los artículos por el código SAP. Error encontrado (commit propio): la nota de debajo de la tabla de la plantilla se leía como un material y el RINFO intentaba añadirla. Manual regenerado con datos inventados. Probado: 692 pruebas en Linux y las capturas del manual. No probado: en Windows, de ida y vuelta con un Purchasing real. PR: controlpedidosprincesscanarias-coder/consola-registro-info#114.
 

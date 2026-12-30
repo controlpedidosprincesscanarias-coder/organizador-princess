@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 12:33 — [Consola Registro Info] Aviso de la Acción 3 con tarifas de algunos hoteles y consola segura desde los hilos (v10.4.92)
+En la Acción 3, los artículos de otro proveedor de una tarifa con **algunos** hoteles marcados ya no salen como «CASO IRREGULAR». Ahora aparecen como información y dicen que irán como asignación local de esos hoteles al crear el Registro Info. Sin hoteles marcados, el aviso recuerda marcarlos; con los 10, sale como siempre. No cambia qué se escribe en el catálogo ni en la web. Error encontrado al regenerar el manual (commit propio): el hilo de «Buscar» escribía en la consola y movía la barra de progreso desde fuera del hilo principal, y las capturas se cerraban con «Segmentation fault». Ahora el separador, el borrado de la consola y la barra se pasan al hilo principal. Manual regenerado con datos inventados. Probado: 689 pruebas en Linux y las capturas completas. No probado: en Windows con una tarifa real. PR: controlpedidosprincesscanarias-coder/consola-registro-info#113.
+
 ## 2026-12-30 11:52 — [Consola Registro Info] Actualizar aunque no llegue directamente a GitHub (v10.4.90)
 Si la Consola no llega a GitHub para comprobar o descargar una versión nueva, lo reintenta esperando más y, en Windows, prueba a través de la conexión de Windows (el mismo proxy que el navegador). Lo descargado se sigue comprobando con su SHA-256. Si aun así falla, el aviso dice el motivo exacto y el enlace para descargarla a mano, y el detalle queda en RECURSOS/consola_errores.txt. Se nota a partir de la v10.4.90: el PC que no llega a GitHub tiene que instalarla a mano una vez. PR: controlpedidosprincesscanarias-coder/consola-registro-info#112.
 

@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 09:36 — [Catálogo Asignaciones] Al cambiar de proveedor, se pone el precio guardado del nuevo (v1.22.35)
+Cuando la Acción 2 de la Consola cambia el proveedor asignado de un artículo y el nuevo proveedor ya tiene guardada una oferta o una tarifa que vale hoy, se pone ese precio, con sus fechas, en lugar de dejar el artículo sin precio. Sin ninguna en vigor, el precio se vacía como antes. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#87.
+
 ## 2026-12-30 07:55 — [Catálogo Asignaciones] La ficha del artículo muestra los datos SAP (v1.22.34)
 Con código SAP, la ficha del artículo muestra el código SAP, la descripción SAP, la unidad y el grupo de productos SAP; los datos DALI (código, descripción, naturaleza, familia, subfamilia y unidad) salen aparte, en «Datos DALI», solo si el artículo está activo en DALI. Sin código SAP, la ficha sigue como antes. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#86.
 

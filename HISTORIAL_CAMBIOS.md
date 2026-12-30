@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 11:52 — [Consola Registro Info] Actualizar aunque no llegue directamente a GitHub (v10.4.90)
+Si la Consola no llega a GitHub para comprobar o descargar una versión nueva, lo reintenta esperando más y, en Windows, prueba a través de la conexión de Windows (el mismo proxy que el navegador). Lo descargado se sigue comprobando con su SHA-256. Si aun así falla, el aviso dice el motivo exacto y el enlace para descargarla a mano, y el detalle queda en RECURSOS/consola_errores.txt. Se nota a partir de la v10.4.90: el PC que no llega a GitHub tiene que instalarla a mano una vez. PR: controlpedidosprincesscanarias-coder/consola-registro-info#112.
+
 ## 2026-12-30 11:15 — [Consola Registro Info] Asignaciones locales desde el RINFO de una tarifa con algunos hoteles (v10.4.88)
 Al guardar el RINFO de una tarifa que marca solo algunos hoteles (no los 10), los artículos cuyo proveedor asignado no es el de la tarifa pasan a Catálogo Asignaciones como asignación local de esos hoteles, con las fechas del RINFO. Ya no hace falta cargarla en «Importar asignación local», y no van al catálogo general: el resto de hoteles no ve ese proveedor ni ese precio. Los artículos que ya tienen ese proveedor siguen al precio general como siempre. Necesita Catálogo Asignaciones v1.22.37. PR: controlpedidosprincesscanarias-coder/consola-registro-info#111.
 

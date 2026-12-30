@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 10:18 — [Catálogo Asignaciones] Sin precio hoy, se enseña el próximo o el anterior con su fecha (v1.22.36)
+Si un artículo no tiene precio hoy pero su proveedor tiene guardada una tarifa u oferta de otras fechas, el catálogo enseña ese precio en gris, con «desde» y la fecha en que empieza (el próximo) o, si no hay próximo, con «hasta» y la fecha en que terminó (el anterior). Lo ven todos los usuarios y sale igual en Exportar Excel, Exportar PDF e Imprimir. Solo se enseña: el precio del catálogo no cambia hasta su fecha. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#88.
+
 ## 2026-12-30 09:36 — [Catálogo Asignaciones] Al cambiar de proveedor, se pone el precio guardado del nuevo (v1.22.35)
 Cuando la Acción 2 de la Consola cambia el proveedor asignado de un artículo y el nuevo proveedor ya tiene guardada una oferta o una tarifa que vale hoy, se pone ese precio, con sus fechas, en lugar de dejar el artículo sin precio. Sin ninguna en vigor, el precio se vacía como antes. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#87.
 

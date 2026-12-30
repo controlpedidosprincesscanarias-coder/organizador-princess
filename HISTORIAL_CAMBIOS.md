@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-30 07:55 — [Catálogo Asignaciones] La ficha del artículo muestra los datos SAP (v1.22.34)
+Con código SAP, la ficha del artículo muestra el código SAP, la descripción SAP, la unidad y el grupo de productos SAP; los datos DALI (código, descripción, naturaleza, familia, subfamilia y unidad) salen aparte, en «Datos DALI», solo si el artículo está activo en DALI. Sin código SAP, la ficha sigue como antes. Manual de hotel regenerado. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#86.
+
 ## 2026-12-29 15:00 — [Catálogo Asignaciones] El código SAP de un artículo tiene que ser un número (v1.22.33)
 La ficha del artículo y las rutas que cambian el código SAP ya no aceptan un código con letras; si la descripción es un número, el aviso dice que parecen cambiados de sitio. Causa: un artículo quedó con la descripción en el código SAP y el código en la descripción, y la Consola lo bajó así a su catálogo. Los que ya estén así se corrigen en su ficha. Probado: pruebas del backend y del frontend y `vite build`. Sin probar: en la web desplegada. PR: https://github.com/controlpedidosprincesscanarias-coder/dali-sap-articulos-app/pull/85
 

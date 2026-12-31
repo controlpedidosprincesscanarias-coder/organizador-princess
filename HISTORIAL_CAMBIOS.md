@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-31 11:54 — [Catálogo Asignaciones] Hoteles de visionado solo de entre los asignados (v1.22.40)
+En «Hoteles: … ✎» cada usuario solo puede elegir entre sus hoteles asignados en Usuarios; el administrador principal, entre los 10. La elección se guarda en una columna nueva (`usuarios.hoteles_visionado`, migración `2026-12-31_hoteles_visionado.sql`, a mano) y ya no cambia los hoteles asignados, que usa también Activo Operacional. Corrige que un administrador pudiera darse hoteles no asignados. El botón sale a quien tiene más de un hotel asignado, también a los usuarios de hotel. Manual de administración regenerado. Probado: pruebas del backend y del frontend. No probado: con la base real (falta aplicar la migración). PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#92 y controlpedidosprincesscanarias-coder/activo-operacional-princess#24.
+
 ## 2026-12-31 11:34 — [Catálogo Asignaciones] El administrador principal también elige sus hoteles de visionado (v1.22.39)
 El botón «Hoteles: … ✎» del pie del menú sale también al administrador principal. Con todos los hoteles marcados sigue viendo el catálogo completo; si desmarca alguno, ve lo que ven esos hoteles: los proveedores con servicio en ellos (Rutómetro) y sus asignaciones locales. «Incluir no activos» y la gestión de artículos siguen enseñando todo. Manual de administración regenerado con datos inventados. Probado: pruebas del backend y del frontend. No probado: con la cuenta real en producción. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#91.
 

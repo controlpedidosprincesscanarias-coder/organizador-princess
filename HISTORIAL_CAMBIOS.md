@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-31 11:34 — [Catálogo Asignaciones] El administrador principal también elige sus hoteles de visionado (v1.22.39)
+El botón «Hoteles: … ✎» del pie del menú sale también al administrador principal. Con todos los hoteles marcados sigue viendo el catálogo completo; si desmarca alguno, ve lo que ven esos hoteles: los proveedores con servicio en ellos (Rutómetro) y sus asignaciones locales. «Incluir no activos» y la gestión de artículos siguen enseñando todo. Manual de administración regenerado con datos inventados. Probado: pruebas del backend y del frontend. No probado: con la cuenta real en producción. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#91.
+
 ## 2026-12-30 19:32 — [Catálogo Asignaciones] Motivos de fiesta en la pantalla principal (v1.22.38)
 Franja arriba de la pantalla principal del catálogo, para todos, según el día: fin de año hasta el 31/12/2026 (con «2026», el año que termina), Año Nuevo 2027 del 1 al 4 de enero, Reyes Magos el 5 y el 6, y bienvenida a SAP, el nuevo sistema de almacén, del 7 al 16 de enero; como SAP empieza el 1 de enero, del 1 al 6 sale además una nota pequeña de SAP junto a la felicitación. Se puede ocultar hasta el día siguiente, no sale al imprimir ni en las capturas de los manuales, y solo usa CSS y SVG. Probado: pruebas del frontend y del backend, compilación y vista en el navegador con cada fecha. No probado: en producción ni en el móvil. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#90.
 

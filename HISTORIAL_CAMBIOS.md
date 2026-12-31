@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-31 12:45 — [Catálogo Asignaciones] La columna de los hoteles de visionado se comprueba sola (v1.22.42)
+Si falta la columna `usuarios.hoteles_visionado` (migración sin aplicar), el servidor sigue funcionando sin ella y la vuelve a probar cada 5 minutos; en cuanto está, la usa. Antes no volvía a mirar hasta reiniciar el servidor, y una migración aplicada con la web en marcha no se notaba hasta reiniciar el backend en Render. Probado: prueba nueva con base falsa y reloj simulado, y el resto de pruebas. No probado: en Render. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#94.
+
 ## 2026-12-31 12:35 — [Catálogo Asignaciones] Selección de artículos para todos y plantillas propias (v1.22.41)
 Marcar artículos, «Marcar todo», «Ver solo marcados» y exportar o imprimir lo marcado lo pueden usar ya todos los usuarios, no solo los administradores. Para un usuario de hotel, la exportación de la selección solo saca artículos activos y de proveedores con servicio en sus hoteles, como en pantalla. Nuevo «Mis plantillas»: cada usuario guarda lo que tiene marcado con el nombre que quiera y lo vuelve a cargar, actualizar, renombrar o borrar; solo ve las suyas (tabla nueva `plantillas_usuario`, migración `2026-12-31_plantillas_usuario.sql`, a mano). Manuales de hotel y de administración regenerados con el detalle paso a paso. Probado: pruebas del backend y del frontend y prueba en el navegador como hotel. No probado: con la base real (falta aplicar la migración). PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#93 y controlpedidosprincesscanarias-coder/activo-operacional-princess#25.
 

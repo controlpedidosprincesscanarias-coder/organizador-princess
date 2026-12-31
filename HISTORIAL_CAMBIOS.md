@@ -54,6 +54,9 @@
 
 ---
 
+## 2026-12-31 12:35 — [Catálogo Asignaciones] Selección de artículos para todos y plantillas propias (v1.22.41)
+Marcar artículos, «Marcar todo», «Ver solo marcados» y exportar o imprimir lo marcado lo pueden usar ya todos los usuarios, no solo los administradores. Para un usuario de hotel, la exportación de la selección solo saca artículos activos y de proveedores con servicio en sus hoteles, como en pantalla. Nuevo «Mis plantillas»: cada usuario guarda lo que tiene marcado con el nombre que quiera y lo vuelve a cargar, actualizar, renombrar o borrar; solo ve las suyas (tabla nueva `plantillas_usuario`, migración `2026-12-31_plantillas_usuario.sql`, a mano). Manuales de hotel y de administración regenerados con el detalle paso a paso. Probado: pruebas del backend y del frontend y prueba en el navegador como hotel. No probado: con la base real (falta aplicar la migración). PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#93 y controlpedidosprincesscanarias-coder/activo-operacional-princess#25.
+
 ## 2026-12-31 11:54 — [Catálogo Asignaciones] Hoteles de visionado solo de entre los asignados (v1.22.40)
 En «Hoteles: … ✎» cada usuario solo puede elegir entre sus hoteles asignados en Usuarios; el administrador principal, entre los 10. La elección se guarda en una columna nueva (`usuarios.hoteles_visionado`, migración `2026-12-31_hoteles_visionado.sql`, a mano) y ya no cambia los hoteles asignados, que usa también Activo Operacional. Corrige que un administrador pudiera darse hoteles no asignados. El botón sale a quien tiene más de un hotel asignado, también a los usuarios de hotel. Manual de administración regenerado. Probado: pruebas del backend y del frontend. No probado: con la base real (falta aplicar la migración). PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#92 y controlpedidosprincesscanarias-coder/activo-operacional-princess#24.
 

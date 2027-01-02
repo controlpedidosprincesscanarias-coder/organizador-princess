@@ -54,6 +54,16 @@
 
 ---
 
+## 2027-01-02 11:00 — [Catálogo Asignaciones] Revisión completa: código sin uso, seguridad y manuales (v1.22.43)
+
+- **Código sin uso**: fuera importaciones, funciones, estilos y dos direcciones del servidor que no usaba ninguna pantalla. Las rutas públicas pasan de 13 a 11.
+- **Seguridad**: contar un envío de EmailJS pide sesión, el PDF de documentación faltante solo se abre con enlace firmado y ya no queda ningún correo de cuentas en el código. Dependencias sin avisos.
+- **Migraciones antiguas**: seis fallaban al montar una base nueva desde cero; corregidas. En producción no hay que aplicar nada.
+- **Pantallas**: la ficha ya no enseña el título «Fichas» vacío, y textos de ayuda al día en Usuarios y Asignaciones locales.
+- **Manuales de hotel y de administración** completados, corregidos y regenerados.
+- Los contratos con Control Pedidos, la Consola Registro Info y Activo Operacional no cambian.
+- **Probado** en local: 255 pruebas del backend y 85 del frontend, y las pantallas y rutas con datos inventados. **No probado**: envío real por EmailJS, subida real de imágenes y fichas y datos de producción.
+
 ## 2027-01-02 10:10 — [Consola Registro Info] Salto de versión a la v10.5.00
 La compilación siguiente a la v10.4.98 de la Consola será la v10.5.00 (no la 10.4.100) y después seguirán la 10.5.02, la 10.5.04… Se hace poniendo «v 10.5.00» en `APP_VERSION` de `tarifa_app.py`: como es mayor que todas las Releases, la compilación la usa tal cual. Probado: el cálculo de la versión y el aviso de actualización de la v10.4.98 a la v10.5.00 (701 pruebas). No probado: la compilación de la v10.5.00, que se verá en la próxima.
 

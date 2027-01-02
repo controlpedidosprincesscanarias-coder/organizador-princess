@@ -54,6 +54,9 @@
 
 ---
 
+## 2027-01-02 10:10 — [Consola Registro Info] Salto de versión a la v10.5.00
+La compilación siguiente a la v10.4.98 de la Consola será la v10.5.00 (no la 10.4.100) y después seguirán la 10.5.02, la 10.5.04… Se hace poniendo «v 10.5.00» en `APP_VERSION` de `tarifa_app.py`: como es mayor que todas las Releases, la compilación la usa tal cual. Probado: el cálculo de la versión y el aviso de actualización de la v10.4.98 a la v10.5.00 (701 pruebas). No probado: la compilación de la v10.5.00, que se verá en la próxima.
+
 ## 2027-01-02 09:55 — [Consola Registro Info] Auditoría de limpieza: código sin uso y dos errores pequeños (v10.4.98)
 Revisión completa de la Consola: código sin uso, orden de las carpetas, documentación y arranque. Errores corregidos, cada uno en su commit: en el RINFO nuevo, el aviso «Hoja2 rellenada» no decía cuántas filas se omitían por duplicado; el icono y las imágenes de las guías de SAP dejaban su archivo abierto después de leerlo. Se quitan cinco funciones que solo usaban las pruebas (entre ellas, restos de la descarga antigua del catálogo) y una decena de variables, parámetros e importaciones sueltas. `docs/FUNCIONAMIENTO.md` citaba funciones ya sustituidas y se pone al día. Comprobado sin cambios: se usan todos los módulos y todas las imágenes, no hay métodos repetidos y las dependencias entre carpetas son las previstas. Sin cambios en pantallas. Probado: 700 pruebas con Xvfb y arranque real sin avisos. No probado: en Windows.
 

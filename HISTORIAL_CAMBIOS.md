@@ -54,6 +54,9 @@
 
 ---
 
+## 2027-01-02 08:20 — [Consola Registro Info] Cabecera «SAP en producción» y ventana nueva de la Acción 1 (v10.4.96)
+La cabecera de la Consola lleva a la derecha un sello «SAP EN PRODUCCIÓN» (nuevo sistema de almacén desde el 01/01/2027, S/4HANA Cloud), dibujado sin imágenes. Error encontrado (commit propio): el logo de SAP que había nunca se pudo abrir (el archivo estaba dañado desde que se añadió) y siempre salía un texto de reserva; se quita. La Acción 1 sin un listado nuevo de DALI enseña una ventana con el estilo de la Consola en lugar de los mensajes antiguos: lo que falta, cómo descargarlo de DALI (un solo informe ARTICULOS.htm con 9 columnas en orden: Código, Descripción, Unidad, Familia, Subfamilia, Naturaleza, Impuesto Compra, Proveedor por Defecto y No permitir compra), el listado anterior con su fecha y «Usar el existente y actualizar» o «Abrir RECURSOS»; de paso, la opción de DALI correcta es la 131 (un mensaje decía 331). Manual regenerado con datos inventados. Probado: 701 pruebas en Linux y las capturas del manual. No probado: en Windows. PR: controlpedidosprincesscanarias-coder/consola-registro-info#115.
+
 ## 2026-12-31 12:45 — [Catálogo Asignaciones] La columna de los hoteles de visionado se comprueba sola (v1.22.42)
 Si falta la columna `usuarios.hoteles_visionado` (migración sin aplicar), el servidor sigue funcionando sin ella y la vuelve a probar cada 5 minutos; en cuanto está, la usa. Antes no volvía a mirar hasta reiniciar el servidor, y una migración aplicada con la web en marcha no se notaba hasta reiniciar el backend en Render. Probado: prueba nueva con base falsa y reloj simulado, y el resto de pruebas. No probado: en Render. PR: controlpedidosprincesscanarias-coder/dali-sap-articulos-app#94.
 
